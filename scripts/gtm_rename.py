@@ -123,11 +123,715 @@ EVENT_WRAPPERS = r'\b(?:ecom_event|elysiumEvent|custom_event|customEvent|PageLoa
 # ---------------------------------------------------------------- reference names (Myprotein GTM-TLLKQLXB, Lookfantastic GTM-NHWTTFSL)
 # the names the team set by hand in these two containers, keyed by a short hash of the set-up (same hash as the brand library):
 # a tag, trigger or variable with exactly the same set-up in any container gets the same name. 'MP|' / 'LF|' / '*|' (both) = where it comes from.
-REFERENCE = json.loads(r'''{
-"tag":{"032a0fe1":"*|Criteo - cHTML - View Item","047b5540":"*|Twitter - cHTML - Page View","04a5e873":"*|Dynamic Yield - cHTML - Newsletter Subscription","075fd13a":"*|GA4 - Event - Filter","07bcc71c":"*|RTB House - cHTML - Basket Page","094e89c1":"*|Listrak - cHTML - Cart Update - Remove From Cart","09863022":"*|Dynamic Yield - cHTML - Login","0a4a0894":"LF|Xandr - Image Pixel - Basket Page","0aaf11fd":"*|Dynamic Yield - cHTML - Remove From Cart","0b9342b2":"LF|Meta - cHTML - Organic Search Visit","0c42eddf":"LF|Bazaarvoice - cHTML - bvLoader","0cf04883":"LF|Bazaarvoice - cHTML - bvQuestions","0d761b77":"LF|Dynamic Yield - cHTML - Add To Wishlist","0e53171d":"LF|OneLink - cHTML - Update App Banner","0fd6a285":"LF|Floodlight - Counter - 2.Engage - KPI - Engage - Social Share","10e90648":"MP|AppsFlyer - cHTML - Smart Banners","117458d1":"LF|Floodlight - Counter - 5.Checkout Flow - Checkout - View Basket","117ba235":"*|Dynamic Yield - cHTML - Context Update - PDP","150041d3":"*|Pinterest - Pixel - Search","18c75152":"*|Criteo - cHTML - View Home","1a881c47":"LF|GA4 - Google Tag - Configuration - DC-4506810\tMP|GA4 - Google Tag - Configuration - DC-4507112","1b566b13":"*|TikTok - cHTML - Create Account","1c2cdbec":"LF|Yahoo - cHTML - Retargeting (Display)","1c7b1190":"LF|TTD - Template - Ecom Events","1cd79ae1":"MP|Baidu - cHTML - Tongji UET","1d752327":"*|Dynamic Yield - cHTML - Sync Cart","1dec959c":"MP|Listrak - cHTML - Manual Subscription - Email","1e35b925":"*|RTB House - cHTML - Category Page","1ead422d":"*|Meta - cHTML - Base","202cd3ab":"LF|TikTok - cHTML - View Content (en_GB)","20d3b47a":"*|GA4 - Google Tag - Configuration","21269bbb":"LF|Meta - cHTML - Loyalty","21660cc7":"*|Snapchat - Pixel - View Content","245b5e6a":"LF|Yahoo - cHTML - General Site Tag","24d0a945":"*|Criteo - cHTML - All Pages","25a088a6":"MP|GA4 - Event - Add To Wishlist","277aeb3f":"LF|Xandr - Image Pixel - Homepage","279ae4ba":"LF|Rokt - cHTML","27d45918":"*|GA4 - Event - Login","28d41386":"MP|SA360 - Floodlight - Counter - Account Log In","297d0f40":"MP|Xandr - cHTML - Pageview","297d2a67":"*|ChatGPT Ads - cHTML - Items Added","2a00308c":"LF|Listrak - cHTML - Sign Up For Alert","2af0dc62":"MP|Xandr - cHTML - MiQ/iPinYou - Cart Page","2b6c3436":"LF|Floodlight - Counter - 3.Micro - KPI - Micro - Newsletter","2c7b42fd":"MP|! Persist Campaign Data - Template","2ca3c4e3":"*|Pinterest - Pixel - Signup","2d0b3238":"*|Snapchat - Pixel - Add To Cart","2d5efdad":"MP|Listrak - cHTML - Supersize","2d782007":"*|GA4 - Event - View Item","2e304ee6":"MP|Line - cHTML - Pageview 10 Seconds","2f14db16":"LF|L'Oreal US - Image Pixel - Redken Clean Maniac Programmatic Basket View","2f392904":"MP|Pinterest - Pixel - Base","32f742ad":"LF|Regenerate Tag - cHTML","3305a63d":"*|Meta - cHTML - PageView","34c1be6d":"LF|Twitter - cHTML - Base","34cf93b2":"*|RTB House - cHTML - Listing","3648deea":"*|Dynamic Yield - cHTML - Keyword Search","3741c5d6":"LF|Narrativ - cHTML - All Pages","386494f5":"MP|Xandr - cHTML - Product Page GB","393bb814":"MP|SA360 - Floodlight - Counter - Pageview - Category","3a2a73b1":"*|CHEQ - cHTML","3a7a69ce":"LF|Floodlight - Counter - 4.Pages - KPI - Pages - Product Detail Page Consent Mode\tMP|SA360 - Floodlight - Counter - Pageview - Product","3aa1537f":"LF|Reddit - cHTML - Add To Cart","3ae3641e":"MP|Xandr - cHTML - Cart JP","3be8c603":"MP|Line - cHTML - (Vector)","3e4e1207":"MP|GA4 - Event - Ring Icon Viewed","3e82bf70":"LF|RingCentral - cHTML - Hide RingCentral","3f300a78":"LF|Floodlight - Counter - 2.Engage - KPI - Engage - Video Plays","3fff40f5":"MP|Xandr - cHTML - MiQ/iPinYou - Pageview - Landing Pages","40609781":"LF|Xandr - Image Pixel - Tracking","42ddbd5d":"LF|Floodlight - Counter - 3.Micro - KPI - Micro - User Login","439025b8":"MP|Xandr - cHTML - Product Page US","441a9a30":"MP|SA360 - Floodlight - Counter - Pageview - Homepage","444b2f4f":"MP|Listrak - cHTML - Loyalty Subscribe","44914da3":"MP|Line - cHTML - Add To Cart","475e9cc5":"LF|GA4 - Event - Widget Card","47617ba8":"MP|Consent - cHTML - OneTrust - Cookie Popup Opt In OT CDN","4830ee49":"LF|RingCentral - cHTML - Show RingCentral","48e8eaff":"LF|Xandr - Image Pixel - LF DM Home Page Tracking","496f9dcd":"LF|Pinterest - Pixel - Base","4a318139":"LF|Bazaarvoice - cHTML - bvReviews","4c325934":"MP|Xandr - cHTML - Product Page JP","4d10db2b":"*|Snapchat - Pixel - Pageview","4fc1ab33":"*|Listrak - cHTML - Manual Subscription - SMS","505815cf":"MP|Xandr - cHTML - All Pages JP","513942d8":"*|Dynamic Yield - cHTML - Base","51d669de":"*|GA4 - Event - Coupon Code","51f82c4e":"*|Criteo - cHTML - View Basket","52edb019":"MP|Google Ads - Remarketing - All Pages (PL)","54646c43":"LF|GA4 - Event - Organic Search Visit","5498436e":"MP|Xandr - cHTML - Homepage US","54d6fb8f":"*|RTB House - cHTML - Product Page","5644d890":"MP|RingCentral - cHTML","57494cf0":"*|GA4 - Event - Sign Up","58131246":"*|Listrak - cHTML - Cart Update - Add To Cart","594ecec2":"LF|HashPhoneNumber - Template","5ad72789":"MP|Contentsquare - cHTML - All Pages","5b299467":"LF|Yahoo - cHTML - Retargeting","5c71ba12":"LF|SDK With Integrity - cHTML","5c8b288a":"MP|Dynamic Yield - cHTML - Add To Wishlist","5cdbc40b":"*|Awin - Master (journey)","5d8dbb98":"LF|Google Ads - Remarketing - Smart Pixel - DRM Test","5e2d78a5":"*|Meta - cHTML - View Content","5ee1a29d":"MP|Google Ads - cHTML - Cuponation Basket Remarketing","6028c553":"*|TikTok - cHTML - Base","61e44ed4":"*|TikTok - cHTML - Search","629d29ec":"MP|AppsFlyer - cHTML - Advanced SDK","63ce642a":"MP|SA360 - Floodlight - Counter - Pageview - Cart - ACM","640afc29":"*|GA4 - Event - Generate Lead","64514482":"LF|Provenance - cHTML - SDK With Integrity (PDPs)","64d01901":"LF|SponsoredProductAddedToWishlist - cHTML","653d478d":"LF|Google Ads - Template - Conversion - 1067408938 - All Pages","6550a32a":"MP|A8 - cHTML - Affiliate Page Tag - JP Only","65cd5512":"LF|Criteo - cHTML - SponsoredAdsPDPRendered","6758d457":"MP|SA360 - Floodlight - Counter - Pageview ACM","6816b9ba":"*|Pinterest - Pixel - Page Visit","69386f15":"MP|Google Ads - Remarketing - All Pages (PT)","69c4712e":"MP|Xandr - cHTML - All Pages US","69cdc01d":"MP|Listrak - cHTML - Email Capture","6a643cba":"*|Dynamic Yield - cHTML - Consent Update","6bb0094f":"MP|Xandr - cHTML - MiQ/iPinYou - Homepage","6d7af660":"MP|Contentsquare - cHTML - Add To Cart Popup Dismissed","6d898eb5":"LF|Listrak - cHTML - Manual Subscription - Email","6eb6d8ed":"MP|RTB House - cHTML - Wishlist","6eff8aa6":"*|GA4 - Event - Page View - No Initial Consent For PV Then Consent","6f19217b":"MP|SA360 - Floodlight - Counter - Play Video","6f86f3e0":"*|GA4 - Event - View Cart","6fd01a50":"LF|Listrak - cHTML - Email Capture","708a5a2a":"*|CHEQ - cHTML - Meta","70961388":"MP|Microsoft Ads - cHTML - Base w/ Consent Signal","713c3bb5":"MP|Listrak - cHTML - Store SKU To Remove","715a3f43":"LF|Google Ads - Remarketing - Smart Pixel - Master\tMP|Google Ads - Remarketing","71c96fa2":"LF|Meta - cHTML - Add To Wishlist","73700ae8":"*|GA4 - Event - Empty List","739e4bff":"LF|Contentsquare - cHTML - All Pages","73c50995":"*|GA4 - Event - Add To Cart","74307077":"*|Dynamic Yield - cHTML - Signup","75cbdf0a":"LF|Consent - cHTML - OneTrust - Cookie Popup Opt In OT CDN","77041f51":"MP|Google Ads - Remarketing - All Pages (HR)","7749683e":"*|Dynamic Yield - cHTML - Page Context, Consent","7763ed2b":"LF|Floodlight - Counter - 4.Pages - KPI - Pages - Collection","7826251c":"LF|Contentsquare - cHTML - Add To Wishlist","79163f30":"*|Contentsquare - cHTML - Set Up","7c569d13":"*|Listrak - cHTML - Base","7f48197a":"MP|GA4 - Event - Organic Search Visit","817ca91e":"*|Pinterest - Pixel - View Content","81f56d16":"LF|Xandr - Image Pixel - LF DM Imedeen Brand Page Tracking","8234ab08":"LF|Criteo - cHTML - SponsoredAdsBannerRendered","8255b93a":"*|CHEQ - Image - All Pages","82f95713":"LF|Bazaarvoice - cHTML - bvRatingSummary","8377b632":"MP|Google Ads - Template - Youtube Microconversion - 735897452 - Pageview","83d3f5f0":"*|Contentsquare - cHTML - Base Tag (app)","84668880":"LF|L'Oreal US - Image Pixel - Redken Clean Maniac Programmatic Add To Cart Button","84e0d79a":"LF|Microsoft Ads - cHTML - Base w/ Consent Signal","86d219bc":"LF|Floodlight - Counter - 4.Pages - KPI - Pages - Homepage","8acaeb88":"MP|Google Ads - Template - YouTube Microconversion - 735897452 - Product Page","8b5edbd8":"*|Contentsquare - cHTML - Add To Cart","8bb9acca":"*|Consent - cHTML - OneTrust - Consent Updated","8c21dbb0":"*|GA4 - Event - Promotion Events","8d64cd01":"*|Contentsquare - cHTML - Dynamic Variables","8f20ae91":"*|GA4 - Event - Remove From Cart","8f583437":"*|Criteo - cHTML - View Search Result","8fbba041":"MP|Listrak - cHTML - Email Unsubscribe","90bb21d3":"LF|Line - cHTML - UTM Pass v2","937e25d7":"MP|Window Resize Tag - cHTML","94ea7a7a":"*|Consent Mode - Template - Update","965b2062":"*|GA4 - Event - Page Not Found","968ae7a3":"MP|Twitter - cHTML - Base","981269fa":"*|GA4 - Event - No Search Results","9a91eccf":"*|Contentsquare - cHTML - PII Masking","9af0b48d":"MP|Xandr - cHTML - Homepage GB","9bc5aefe":"LF|L'Oreal US - Image Pixel - Redken Clean Maniac Programmatic Page View","9ca2ef82":"*|Meta - cHTML - Lead","9d19e531":"*|Dynamic Yield - cHTML - Add To Cart","9f19fa06":"*|Dynamic Yield - cHTML - Promo Code Entered","9f97a0df":"MP|Meta - cHTML - Add To Wishlist","9fad7a51":"*|Google - Conversion Linker","a36ccef8":"LF|Google Ads - Template - Conversion - 719012514 - Product Page","a3fdd344":"*|Awin - Consent Signals","a430f34b":"MP|Google Ads - Remarketing - All Pages (RU)","a4c01f47":"LF|Contentsquare - cHTML - Add To Cart Popup Dismissed","a4c565b8":"LF|Floodlight - Counter - 4.Pages - KPI - Pages - Category","a62dc279":"MP|Xandr - cHTML - MiQ/iPinYou - Pageview","a972e8ca":"*|Consent - cHTML - Set Cookie - Actual Cookie Consent","aa77781b":"LF|Floodlight - Counter - 1.Global - Global Collector - All Pages","aa81c023":"LF|GA4 - Event - Add To Wishlist","aaa3ac82":"LF|Listrak - cHTML - Loyalty Subscribe","b18ce648":"*|RTB House - cHTML - Add To Cart","b1d85f54":"LF|Floodlight - Counter - 3.Micro - KPI - Micro - Sign Up","b2809539":"*|ChatGPT Ads - cHTML - Base","b2c79282":"MP|Line - cHTML - Pageview - Product","b2e46f0a":"MP|Xandr - cHTML - Homepage JP","b2ebcec6":"*|GA4 - Event - Ecommerce Events","b3b4be12":"MP|SA360 - Floodlight - Counter - Pageview - Product List Page","b78cd66d":"MP|ChatGPT Ads - cHTML - Content Viewed","b8188207":"MP|Sightmill - cHTML - Blogs Page Only","bbe08cc7":"LF|Xandr - Image Pixel - All Pages","bde4316f":"*|Contentsquare - cHTML - Begin Checkout (app)","bedc329f":"*|GA4 - Event - Out Of Stock","bfcc136e":"LF|ChatGPT Ads - cHTML - Content Viewed","c01a950a":"*|Consent Mode - Template - Default","c1642862":"LF|SponsoredProductAddedToBasket - cHTML","c216da4b":"LF|Provenance - cHTML - Brand Pages","c23e1279":"*|ChatGPT Ads - cHTML - Page Viewed","c31b9257":"MP|Google Ads - Remarketing - All Pages (RO)","c4e48479":"*|GA4 - Event - Page View","c6ffee48":"LF|RTB House - cHTML - Wishlist","c7208dbc":"LF|TTD - Template - Add To Cart","c7e23352":"LF|TTD - Template - View Item","c7fb0981":"MP|Listrak - cHTML - Sign Up For Alert","c86e0494":"LF|TikTok - cHTML - Add To Cart (en_GB)","c94f53a5":"MP|Xandr - cHTML - All Pages GB","c9575699":"LF|Listrak - cHTML - Clear Items After Purchase","cb41a419":"LF|Xandr - Image Pixel - Product Page","cbb220df":"MP|Line - cHTML - Complete Registration","cd44573d":"LF|Floodlight - Counter - 5.Checkout Flow - Checkout - Add To Basket\tMP|SA360 - Floodlight - Counter - Add To Cart","cd671981":"*|Criteo - cHTML - View List","cde3614f":"LF|Bazaarvoice - cHTML - bvInlineRatings","ce365a60":"*|Pinterest - Pixel - Add To Cart","cf7df8d7":"MP|Xandr - cHTML - Cart GB","cfa415bb":"LF|Criteo - cHTML - SponsoredAdsPLPRendered","cfdd2c50":"*|AppsFlyer - cHTML - Smart Script","d08379a6":"LF|Reddit - cHTML - View Content","d111af6a":"*|Clear View Item DL - cHTML","d2439dfc":"LF|A8 - cHTML - Affiliate Page Tag","d3114d9b":"LF|RingCentral - cHTML","d4e225bb":"*|RTB House - cHTML - Custom Brand Tag","d57632f6":"MP|SA360 - Floodlight - Counter - Create Account","d6ea4baa":"*|GA4 - Event - View Home","d7a776e7":"LF|SDK - cHTML","d971e032":"*|Criteo - cHTML - Add To Cart","d9b8072c":"*|TikTok - cHTML - View Content","da692c64":"MP|SA360 - Floodlight - Counter - Lead","da847b28":"*|GA4 - Event - View Item List","da9e7e53":"MP|Line - cHTML - Scroll Depth - 50","dafeb237":"*|RTB House - cHTML - Home Page","dcc24b91":"MP|Contentsquare - cHTML - Add To Wishlist","df890394":"LF|Criteo - cHTML - SponsoredAdsBasketRendered","dfb2d781":"LF|L'Oreal US - Image Pixel - Redken Clean Maniac Programmatic Shop Now Button","dfd8eb42":"LF|Reddit - cHTML - Page Visit","e0deca67":"MP|Google Ads - Remarketing - All Pages (NL)","e28dbff5":"*|CHEQ - cHTML - TikTok","e2abcc82":"LF|Intent.ly - Template - Intently","e63f10c4":"*|TikTok - cHTML - Pageview","e8ac4438":"MP|Listrak - cHTML - Clear Items After Purchase","eb88b5fa":"LF|GA4 - Event - Ring Icon Viewed","ebf9dcf1":"*|Contentsquare - cHTML - Add To Cart (app)","ec9e4d2f":"LF|TTD - Template - Page View","edae4a38":"MP|Apple Business Chat - cHTML","ee175bdf":"*|Listrak - cHTML - Product Browse","f35601d8":"*|Meta - cHTML - Add To Cart","f4437a05":"*|RTB House - cHTML - Other Pages","f6670ad9":"*|TikTok - cHTML - Add To Cart","f6f322a0":"LF|Reddit - cHTML - Base","fc3a5bba":"LF|Provenance - cHTML - Product Pages","fc9be152":"*|Dynamic Yield - cHTML - Context Update - Basket","fdb1f1a1":"LF|Flixmedia - cHTML - In-Page","fe0927bd":"MP|Line - cHTML - Base"},
-"trigger":{"0009f64f":"*|CHEQ - CE - Response (bots)","0049440d":"*|CE - OneTrustGroupsUpdated - Page Category","0106f011":"MP|Listrak - CE - customEvent - Loyalty Sign Up","02190268":"*|CE - OneTrustGroupsUpdated - All Pages (except basket)","04c6761f":"*|CE - PageLoad - Page Path - Basket","052b91be":"MP|WL - All Pages - URL (RU)","062eef3b":"*|Listrak - CAE - Click - Page Path - Email Contact Preferences (opt in) - MKT","074cabf9":"MP|Line - Scroll - 50","0b90948c":"LF|Xandr - CE - optanonConsentUpdated - Basket Page (UK, AU, US only) - MKT","0bb07a6a":"MP|RingCentral - Page Path - Account","0bd61656":"MP|RingCentral - Page View - User Details - Excl. WL App & AI Exp","0c719bca":"MP|Listrak - CAE - Click - Page Path - Contact Preferences - Loyalty - MKT","0d93937b":"*|WL - All Pages Except PDP","0d95c729":"*|Listrak - CAE - Click - Page Path - Login - MKT","0e2360b4":"LF|Line - WL - Fbclid Is Not Undefined","0e310868":"*|Exclude - CE - Visitor Location - CN","0f7a1247":"LF|Xandr - WL - Page Category - Homepage (UK, AU, US Only) - MKT","12adba17":"*|Exclude - CE - ecommerce.items.0.item_id s* - Basket","12c3f10c":"LF|CE - SponsoredAdsPLPRendered","132f20a3":"*|CE - OneTrustGroupsUpdated - Page Category - Product","153e3473":"MP|CE - OneTrustGroupsUpdated - URL (RO)","15bd5e16":"LF|Xandr - CE - optanonConsentUpdated - Product Page (UK, AU, US only)","15d8f46e":"LF|CE - SponsoredProductAddedToWishlist","16d57769":"MP|Xandr - WL - Page Path - Basket (CN only) - MKT","18170f76":"LF|Contentsquare - CE - elysiumEvent - ATC Modal Closed","199787ea":"MP|CE - optanonConsentUpdated (zh_CN)","19b45ef3":"MP|Line - Timer - 10 Seconds","1a1a6612":"*|Exclude - CE - Bot","1aba134a":"LF|DOM - Page Category - Home - MKT","1c07c3c1":"*|CE - Apply Coupon Success","1ca78bad":"*|CE - Page Not Found","1dfb1468":"LF|RingCentral - Exclude - CE - userDetails - Channel ID Undefined - User Agent - ecom_whitelabel_app","1ee87a9c":"*|Exclude - CE - Microsoft Advertising ID Undefined","1f1d61ec":"LF|Exclude - CE - Locale (en_GB)","20552714":"LF|CE - SponsoredAdsBannerRendered","20a55e6a":"*|Listrak - CAE - Click - Create Account - MKT","22e1ada4":"MP|Xandr - WL (zh_CN) - MKT","24436f37":"*|Exclude - CE - URL (.cn)","2468da48":"LF|L'Oreal US - WL - Redken Clean Maniac List Page View - MKT","25026fb5":"LF|Xandr - CE - optanonConsentUpdated - Homepage (UK, AU, US only) - MKT","254ef01d":"MP|WL - All Pages - URL (PL)","27108c73":"*|CE - OneTrustGroupsUpdated","28a000a9":"LF|Exclude - CE - Looks Like Social Circle Town Bot Traffic Undefined","296f5d8a":"*|Exclude - CE - optanonConsentUpdated - Is China","2a0a9ed8":"MP|WL - All Pages - URL (NL)","2e4541ec":"*|Exclude - CE - Performance & Analytics Cookies Allowed (true)","2f29cfe5":"LF|WL - Organic Search Visit","2fe9b591":"LF|L'Oreal US - CE - Redken Clean Maniac Basket View - MKT","300b9276":"LF|LINK - Social Outbound Click","305c6f2f":"*|CE - PageLoad - Category (brand name)","3069505c":"*|CE - gtm_consent_default - Listing (non-search)","30e5c3c1":"*|CE - ecom_event (remove_from_cart)","32a5a149":"LF|CE - SponsoredProductAddedToBasket","32e9e8e2":"MP|Exclude - WL - URL - myprotein.jp","362b41fd":"MP|Xandr - WL - Page Category - Homepage (US only) - MKT","36d3fb0c":"MP|CE - form_submit - Page URL - Log In - ACM","37d6e379":"LF|Yahoo - WL - All Pages (JP) - MKT","38bffa7c":"LF|Exclude - WL - Us.lookfantastic.com","39d934a3":"MP|Xandr - WL - Page Category - Home (zh_CN only) - MKT","3c43d370":"*|WL - Page Category - Home","3d70d651":"MP|Line - CE - OneTrustGroupsUpdated - All Pages (JP only) - MKT","3f80aefa":"*|CE - elysiumEvent - Filter Applied","40b1045c":"LF|CE - SponsoredAdsBasketRendered","40c47cd0":"LF|Exclude - CE - Experiment AI Chatbot True - Page Path - c/help-centre","417a4c91":"MP|Exclude - CE - Content Square Tag ID Undefined","4319fc7f":"*|WL - All Pages","439950aa":"*|PV - No Consent","45f8ae3b":"LF|Exclude - WL - User Agent","4737dd52":"MP|Xandr - WL - All Pages (GB only) - MKT","4766d886":"LF|YT - Youtube Video","4a137db4":"MP|Xandr - WL - Page Category - Product (GB only) - MKT","4a41fba0":"*|Exclude - CE - Listrak Merchant ID Undefined","4aafc34f":"LF|DOM - All Pages - No Basket","4b00daf7":"LF|OneLink - PV - /c/lookfantastic-app/","4cec78d3":"MP|Listrak - CAE - Click - Page Path - Account (opt-out)","4f073715":"LF|PV - All Pages (GB)","4ff557da":"LF|Exclude - CE - Www.lookfantastic.com - M.lookfantastic.com","51a07fa4":"LF|CAE - Click - Email","51ce0fe6":"*|Listrak - CAE - Click - Page Path - Contact Preferences - MKT","53021dbd":"*|CE - view_item_list (empty list)","53522c22":"LF|CE - ecom_event - add_to_cart (en_GB)","54308a65":"*|CE - custom_event - Login","543b1153":"MP|A8 - CE (JP only) - MKT","5573f8f1":"LF|Listrak - CAE - Click - Join The Waitlist Btn - MKT","558e1515":"MP|Xandr - CE - optanonConsentUpdated - Page Category - Home (zh_CN Only ) - MKT","56566238":"MP|Listrak - WL - Clear Cookie Flag","56f61af5":"LF|Xandr - CE - optanonConsentUpdated (UK, AU, US only) - MKT","58b39538":"MP|CE - OneTrustGroupsUpdated - URL (HR)","59867bf0":"*|RTB House - CE - PageLoad - Category","5adcd699":"MP|Xandr - WL - Page Category - Homepage (JP only) - MKT","5c4e9a4e":"LF|Exclude - Click - Marketing Cookies Allowed (true / granted)","5e0dc374":"LF|A8 - CE (JP only) - MKT","5eeac83e":"*|CE - optanonConsentUpdated","5ff20204":"LF|CE - SponsoredAdsPDPRendered","6033aa80":"*|CE - ecom_event (view_item)","605dcdce":"LF|Contentsquare - CE - Initiate Checkout (app)\tMP|Contentsquare - CE - Initiate Checkout (App)","60e0c4ae":"LF|CE - Brand Pages","634e48a1":"LF|Xandr - CE - PageLoad - Basket Page (UK, AU, US Only) - MKT","65f33b2f":"*|CE - OneTrust - Cookie Notification Closed","665061a8":"*|CHEQ - CE - Response (suspicious)","6799ca3f":"*|Listrak - CAE - Click - Page Path - Checkout (continue as guest btn) - MKT","690906a1":"*|CE - custom_event - Sign Up","69e218ff":"LF|WL - Log In - MKT","6dd202a8":"*|CE - ecom_event (add_to_cart) - Basket","6ff84499":"LF|Listrak - WL - Clear Cookie Flag","705bed6b":"MP|RingCentral - PV - AI Shopping Assistant Experiment Present","70969499":"LF|Exclude - Links - Marketing Cookies Allowed (true / granted)","70d8bbad":"MP|Listrak - CE - ecom_event (add_to_cart) - Supersize Button - MKT","738e902a":"MP|CE - OneTrustGroupsUpdated - Local (pt_PT)","74bc99f6":"*|Exclude - CE - ecom_event (view_item$|add_to_cart$|remove_from_cart$|add_to_wishlist)","74bdd500":"LF|RingCentral - CE - Ingenuity Chatbot Opened","74dff8f4":"MP|WL - Page Path - Basket","7678a041":"LF|Exclude - CE - .* - Page Path","7750a3e2":"LF|Xandr - CE - optanonConsentUpdated - Page URL - Home Only - MKT","77b1daef":"LF|Xandr - WL - Page Category - Home Only - MKT","78a6dfbb":"*|CE - User Agent - ecom_whitelabel_app","7a7ada9a":"LF|CE - OneTrustGroupsUpdated - Category Page - MKT","7ab0f92a":"LF|Contentsquare - History Change - UserAgent (app)\tMP|Contentsquare - History Change - UserAgent (App)","7c1df39f":"MP|CE - OneTrustGroupsUpdated - URL (NL)","7c49677b":"MP|WL - Functional - All Pages - Dom Ready - FUNC","7da72127":"MP|Listrak - CAE - Click - Page Path - Email Contact Preferences (opt out)","7dd093cb":"*|CE - Zero Search Results","7e542678":"LF|CE - ecom_event - select_item|view_search_results","7ec8811e":"LF|WL - Category Page - MKT","7f6cdb46":"MP|Xandr - CE - Page Category - Basket (zh_CN only ) - MKT","7fa4a6ff":"MP|Exclude - DOM - Query String - disabledTag - Ga","807ee007":"*|OneTrustGroupsUpdated - Home","80cacbcb":"*|WL - Page Path - Search","83f5c9a8":"LF|CE - ecom_event (add_to_wishlist)","850cf964":"*|CE - gtm_consent_default - Page Category - Other","873e51b3":"LF|WL - SignUp - MKT","87a1d396":"LF|Xandr - WL - Banner - Landing Pages","897f724d":"MP|CE - elysiumEvent (add_to_wishlist)","8b724ce1":"LF|CE - PageLoad","8c33d955":"MP|Sightmill - PV - Blog Page - ANL","8d26d5d0":"LF|Rokt - WL - Page Path (all-products-new/v2/)","908c8c8a":"MP|Xandr - WL - Page Category - Homepage (GB only) - MKT","90ca4af2":"LF|L'Oreal US - CE - Redken Clean Maniac Page View - MKT","917664e7":"MP|Xandr - WL - Page Path - Basket (JP only) - MKT","919a85e4":"*|CE - productView - Out Of Stock","92063986":"*|CE - gtm_consent_default - Basket","95391d41":"LF|Exclude - CE - OptanonConsentUpdated - Marketing Cookies Allowed True - Is Not UK","9569e3b7":"*|Listrak - CAE - Click - Page Path - Account - MKT","95a8d591":"MP|A8 - WL (JP only) - MKT","963205d7":"LF|CE - optanonConsentUpdated (US only) - MKT","96a96318":"LF|Flixmedia - CE - Content","98123956":"*|CE - OneTrustGroupsUpdated - MKT","99e0b49b":"*|CE - gtm_consent_default - Page Category - Home","9b47dcdb":"LF|CAE - Click - registation_submit_form","9e3eafd1":"MP|Xandr - WL - Page Category - Product (JP only) - MKT","9ef6f912":"LF|WL - URL Query - Utm Source Is Not Undefined","9fdc5ade":"*|CE - elysiumEvent (apply_coupon_fail/success)","a01e5885":"LF|Xandr - WL - Page URL - Imedeen Only - MKT","a05a4119":"LF|CE - OneTrustGroupsUpdated - Page Category - Home - MKT","a1ac8f2f":"*|CI - Page Category - Login","a3c14841":"MP|Sightmill - CE - Blog - ANL","a405c171":"MP|Xandr - WL - All Pages (JP GB US) - MKT","a4901ab3":"LF|WL - Page View - Checkout Start","a4aa5dfb":"MP|WL - All Pages - URL (HR)","a51f85c2":"MP|WL - All Pages (JP only) - MKT","a5387611":"*|CE - ecom_event","a6571229":"LF|Xandr - WL - URL - Has Affil URL - MKT","a69964cf":"LF|CE - ecom_event (view_item) (en_GB)","a76d75d1":"LF|Xandr - CE - optanonConsentUpdated - Page URL - Imedeen Only - MKT","a7c79b84":"MP|WL - All Pages (zh_CN)","ac1fc7c5":"MP|Xandr - WL - Page Category - Product (US only) - MKT","ac7b4721":"LF|Exclude - CE - Content Square Tag ID Undefined","acb1fbb5":"LF|WL - Gclid Is Not Undefined","ad23cb04":"MP|WL - All Pages - URL (RO)","ad2848da":"MP|Xandr - CE - optanonConsentUpdated (zh_CN ) - MKT","ade0b3aa":"MP|CE - gtm_consent_default - Page Category - Category","aedc8cd4":"*|CHEQ - TG - No Initial Consent For PV Then Consent + Cheq (sus)","b0355ae5":"LF|Listrak - CAE - Click - Click Text - Newsletter Signup - MKT","b2b1ea10":"MP|EV - Ring Central Icon Viewed","b3740a11":"LF|DOM - Category Page - MKT","b41d3456":"MP|Listrak - CAE - Click - Page Path - Contact Preferences (old opt out) - MKT","b491393e":"*|WL - Page Category - Product","b5117a2a":"LF|Exclude - CE - Lookfantastic - Debug Mode False","b7ba77dc":"*|CE - gtm_consent_default - Page Category - Search","b9755288":"MP|CE - gtm_consent_default - Page Path - Home","ba00fc42":"LF|Regenerate Tag - WL - Regenerate Product Purchase","bd352ac9":"MP|Listrak - CAE - Click - Click ID - Newsletter Signup - MKT","bd741dad":"*|Exclude - DYEnabled - False","be581bef":"LF|L'Oreal US - WL - Basket Page Contains Redken Clean Maniac - MKT","c0b62904":"LF|Xandr - WL - Product Page (UK, AU, US Only)","c0ffcf85":"LF|EV - Ring Central Icon Viewed","c16b70c1":"LF|WL - Newsletter Sign Up - MKT","c1aa113b":"LF|Exclude - CE - C/offers/all-products-new/v2","c1d560af":"*|CE - customEvent - Email Sign Up","c30fcd35":"*|WL - Locale (US only) - MKT","c3745d98":"LF|Bazaarvoice - CE - Product Item Ratings","c4b50aa8":"LF|Meta - CE - Loyalty/Lead Sign Up","c71b9586":"LF|A8 - WL (JP only) - MKT","c7aa08fb":"LF|Exclude - WL - URL - Lookfantastic.jp","c83cbec6":"*|RTB House - CE - OneTrustGroupsUpdated - Category","c8e657e1":"LF|WL - Create Account - MKT","c986bb67":"*|CE - Promotion","cd8e8114":"*|CE - OneTrustGroupsUpdated - Basket","cd90bb58":"LF|Xandr - CE - optanonConsentUpdated - AppNexus","ce3195b1":"MP|WL - All Pages - Locale (PT)","d010eb8b":"*|CE - ecom_event (add_to_cart)","d1d4f2c5":"MP|Exclude - CE - Host - Myprotein","d43dd756":"*|Exclude - CE - Marketing Cookies Allowed (true / granted)","d4e0621d":"*|CE - gtm_consent_default - Product Page","d65bb94d":"*|CE - OneTrustLoaded","d7617b4b":"LF|Xandr - WL - All Pages (UK, AU, US Only) - MKT","da42ed17":"MP|Contentsquare - CAE - Click - ATC Modal Closed","da7b5c2d":"*|CHEQ - CE - Response (malicious)","dc348e0f":"MP|CE - gtm_consent_default","df5d9e00":"*|CHEQ - Initialization - All Pages","dfd278ba":"*|CE - view_item_list","dff2f9ca":"LF|RingCentral - Page Path - Account","e04d4ba9":"MP|CE - OneTrustGroupsUpdated - URL (RU)","e17209ae":"MP|CE - OneTrustGroupsUpdated - URL (PL)","e19e9473":"LF|CAE - L'Oreal US - CLICK - L'Oreal Redken Clean Maniac - Add To Cart Button - MKT","e3264cfb":"*|WL - Page Path - /","e4fb7a11":"*|TG - No Initial Consent For PV Then Consent","e5f6107a":"LF|CAE - L'Oreal US - CLICK - L'Oreal Redken Clean Maniac - Shop Now Button - MKT","e7f96be0":"LF|Provenance - CE - Product Pages","ea6c43fa":"MP|Xandr - WL - Page Path - Basket (GB only) - MKT","ea9b1fae":"LF|Contentsquare - CE - add_to_cart (app)\tMP|Contentsquare - CE - add_to_cart (App)","ec11aa63":"LF|Bazaarvoice - CE - Product Item Ratings Update","ed8b0d91":"*|CE - OneTrustGroupsUpdated - Category (brand name)","ededdc70":"*|CI - OneTrust - Pop Up (opt in) CDN","ee42cd4e":"LF|CE - elysiumEvent - Widget Card Click - ANL","ef64ac6e":"MP|Listrak - CAE - Click - Join The Waitlist Btn - MKT","ef8258da":"LF|CE - OnetrustGroupsUpdated (GB)","efb4e769":"LF|Link - Referral Outbound Click","f1f3dc7d":"LF|Exclude - CE - .* - Server Side Google Ads","f4419bbb":"LF|Bazaarvoice - CE - PDP Reviews","f4bb9202":"LF|Exclude Product - 12636601","fb4d22c3":"*|CE - OneTrustGroupsUpdated - Product Page","fe8285ef":"MP|Listrak - CAE - Click - Loyalty (opt out)","feb94d0c":"MP|WL - Organic Search Visit","fef3321d":"*|CE - optanonConsentUpdated - MKT","fefb513d":"LF|Xandr - CE - optanonConsentUpdated - Has Affil URL - MKT","ff5da93b":"LF|RingCentral - CE - Ingenuity Chatbot Closed","ff6c52d3":"*|DOM - Listrak","ffd38041":"MP|YT - Youtube Video - ACM"},
-"variable":{"00914d46":"*|COOKIE - LtkClear","01593ad9":"LF|DLV - shippingDestination","01bec2e0":"*|DLV - pageTitle","0220366d":"*|JSV - window.location.href","026b4cde":"LF|DLV - subsite","05240cdc":"LF|DLV - enableSubscribeAndGain","05d8380e":"*|DLV - pageAttributes.0.listPage","05e95315":"LF|CJS - Is Mobile Viewport","062903b4":"MP|CJS - Page Currency","0a22a990":"*|CJS - Event - Event Category","0b702aab":"*|RT - Page Category","10183283":"*|DLV - transactionTotal","12240a43":"*|COOKIE - thgUserId","126c5eb4":"*|CJS - Child Product SKUs - RTB","12b6bf05":"*|CONST - Site Name_Site Locale","12f7bb55":"*|CJS - Page Category","130ebcf9":"MP|CONST - Google Ads - Label - ATC","13874d78":"LF|DLV - adsLimit","141f59d8":"*|CJS - Email Preference Toggle","141fd390":"*|CONST - FB Agent","1428491a":"*|DLV - visitorLocation","1478afb1":"LF|CJS - Child Product SKUs","17abd070":"LF|CONST - OneLink - App Banner Selector","181177f4":"LF|URL - Host (Strip www.)","18927461":"*|CJS - Meta - Content IDs CSV","191146e9":"LF|CONST - sdkHash","192265bc":"*|JSV - navigator.userAgent","1935c541":"MP|URL - Query - ranSiteID","1a312420":"LF|COOKIE - OptanonAlertBoxClosed","1a53a3d6":"LF|LT - first_party_collection","1ca1f90c":"LF|LT - Looks Like Social Circle Town Bot Traffic","21c72047":"*|CJS - Meta - Content IDs","21f3095b":"*|COOKIE - _dyid","2362c8a4":"MP|DOM - Loyalty Consent Value","24df221c":"*|CJS - Meta - Contents Array","258b1eb7":"*|DLV - filter","25a20d7a":"LF|CJS - Phone Number","25d374d2":"*|CJS - Google Ecomm Total Value","2658fac7":"*|CJS - DY - BasketItems","270583bf":"*|CJS - Product Page Product Type","271b1435":"MP|CONST - GA4 - Measurement ID","27693510":"LF|URL - Query - fbclid","27b9c66e":"*|DLV - pageCategory","288e869d":"*|CJS - Product Page Product ID - ProdId From URL","28dae443":"*|CJS - Google Ecomm Pagetype","2a25a06a":"*|DLV - pageAttributes.0.currency","2a86c6a8":"MP|CONST - Contentsquare Tag ID","2b96a874":"LF|CJS - Screenres","2e403e67":"*|DLV - gtm.start","308bb59a":"MP|CJS - Non-Consent Radio Checked.","31611145":"*|DLV - ecommerce.items.0.item_category","31a39cea":"*|DLV - productDetails","31f7e290":"MP|DLV - search_term - DY - Search Term","3252a7b3":"*|CJS - Event - Event Label","3267c3f7":"LF|CONST - bvInstance","353328a3":"LF|CJS - Criteo - Basket Array","36cbcf93":"LF|RT - ProdId From URL","36e83214":"MP|CJS - Event - Event Label Array","36f5c18a":"LF|DLV - flixDistributorId","3747de23":"MP|DLV - pageAttributes","3881fdee":"*|CJS - URL Snippet Start","3961f152":"*|DLV - optanonAction","3a1b7946":"*|CJS - Getting Brand Name","3a65943a":"LF|DLV - brandContentTarget","3c1c3db8":"*|CJS - Event - Event Action","3d459213":"LF|COOKIE - chumewe_sess","3fdeab3d":"*|CJS - Currency","40a76f40":"LF|DLV - productTrustBadgeTarget","415cd5d8":"*|CJS - ChatGPT Ads - Contents Array","4220e6ae":"*|CJS - URL Snippet End","4238ace4":"LF|CONST - Contentsquare Tag ID","43d53ad1":"LF|CONST - GA4 - Measurement ID","455e8d31":"MP|DLV - pageAttributes.0.experiments.0","4752db92":"*|CE - Event","477e94a1":"MP|DLV - ecommerce.currencyCode","4aefadd6":"MP|CJS - Meta - Content IDs CSV (Only For Wishlist)","4b199b26":"LF|CJS - Add To Basket Sku","4c3fc6c9":"LF|CJS - Experiment AI Chatbot","4d0716ab":"*|DLV - visitorLoginState","4d091502":"*|COOKIE - _derived_epik","4f5143c4":"*|COOKIE - en_currency_V6","4fe46a33":"LF|COOKIE - ab","50143994":"*|DLV - validation_errors","5101e5b9":"*|DLV - coupon_code","5278042d":"*|RT - Listrak - Merchant ID","56c3f25c":"*|CJS - items.length","5703529b":"*|COOKIE - affil_V6","581cade7":"LF|DLV - reviewsTarget","58b6696f":"LF|URL - Query - bvEnvironment","59459310":"LF|AEV - Url","5dc3bb61":"LF|LT - AppNexus - Banner Pixel ID","5fd33f89":"*|DLV - visitorType","5fe862ad":"LF|CJS - AB Test Cookie","62996151":"LF|URL - Query - utm_campaign","637c1178":"LF|DLV - ATBOEnabled","647033de":"*|LT - Meta - Lead Type","65aed72a":"*|URL - Query - utm_source","67346fa0":"*|DLV - visitorExistingCustomer","679707fd":"*|COOKIE - actualOptanonConsent","68795ac5":"*|DLV - OnetrustActiveGroups","6a5f09f7":"LF|DLV - pageAttributes.0.experiments","6d68b122":"*|DLV - ecommerce.items.0.item_name","6e37c494":"*|DLV - ecommerce.items.0.price","726b28be":"LF|CJS - Marketing Cookies Allowed","72dfbe13":"*|LT - Coupon Code Event","72e3af1a":"*|DLV - ecommerce.items.0.quantity","73a1b358":"MP|LT - Blog Subsite","74dda251":"*|COOKIE - nl_currency_V6","765adc06":"LF|CJS - Reddit Products","76f88082":"*|DOM - Marketing Consent Value","78cebdf6":"*|CJS - Event ID + Product ID","7a87c48b":"*|DLV - ecommerce","7fbc3acc":"*|COOKIE - de_currency_V6","809cfdad":"*|CJS - Product Page Product Status","811c0574":"*|DLV - ecommerce.value","81797ed0":"*|DLV - pageAttributes[0].server","8189317b":"LF|DLV - variantId","83f50d6e":"LF|COOKIE - ab_GTM","8597e4c1":"*|DLV - visitorEmailAddress","86eac013":"*|DLV - basketTotal","87b48ac8":"*|LT - DY - Section ID Table","8b937981":"*|URL - Full URL","8c8da82a":"*|DLV - pageAttributes.0.site","8cd0391d":"MP|CJS - Experiment Values","8d098170":"LF|DLV - productProofPointsTarget","8d113a18":"*|DLV - search_results","8dcd8233":"*|DLV - pageAttributes.0.locale","8e5e81ec":"*|CJS - DY - SDKUrl1","8e6388fb":"*|DLV - basketProducts","915e86a5":"*|CJS - DY - SDKUrl2","9330cc36":"LF|CJS - DY - Context Data","98ce1cec":"LF|DLV - siteSearchTerm","9b889c8d":"MP|CJS - Site Subsite","9e636516":"LF|DLV - summaryTarget","a2f8e482":"*|COOKIE - chumewe_user","a3cf9767":"*|DLV - eventData","a45b480f":"LF|DLV - quickBuyButtonText","a54501df":"*|DLV - productDetails.1.productBrand","a5e75fd7":"*|DLV - visitorId","a9c4f4cd":"LF|DLV - brandContentBarcode","af17fd5a":"LF|DLV - sku","af7b490e":"*|DLV - transactionId","b1144bac":"MP|CJS - Blog Short URL","b3c85554":"*|CJS - Is JS Enabled","b3f0bdbb":"*|CJS - Visit ID","b519adcb":"MP|CJS - AI Shopping Assistant Experiment Present - fuel_coach_experiment_wave_01","b722a8dc":"MP|UNDEF - Undefined","b7c813b7":"LF|CJS - User ID Top Domain v2\tMP|Custom JS - User ID Top Domain v2","b9944285":"*|URL - Query - gclid","ba82570a":"MP|CJS - Search Page Rel - Max 5","bacec832":"MP|URL - Query - disabledTag","bb029a39":"LF|DLV - brandContentLanguage","c363060d":"*|DLV - threat_group","c3d51fcc":"*|CJS - Performance And Analytics Tracking Allowed","c582cb4c":"*|DLV - ecommerce.items.0.item_id","c8ac34ab":"LF|DLV - transactionProducts","cb869151":"*|DLV - ecommerce.items","cd1e2b0d":"MP|RT - ProdId From URL","ce55c9a8":"LF|DLV - loadReviewsFromGTM","d0090cc8":"LF|CJS - Checkout Product Titles No Spaces","d1dc95e4":"LF|CONST - accessToken","d2012474":"MP|CJS - DY - Context Data","d2be5920":"LF|DLV - quickBuyButtonClass","d4b3124b":"*|DLV - pageCrumbs","d532750b":"MP|URL - Query - rctxt","d697d91d":"*|DLV - reEngagementUserId","d72cc64c":"LF|DLV - productImageRatio","d83e1c0f":"LF|DLV - flexPayTagEnabled","d87ae193":"LF|DLV - siteID","d909057d":"MP|CJS - Loyalty Preference Toggle","da680b0d":"*|CJS - User Agent Parser","dc1b2aaa":"MP|CJS - Criteo - Basket Array","dc71cbb4":"*|CJS - Google Ecomm Prodid","dd7fe3c1":"MP|RT - UserID Type","de31a5be":"*|DOM - Email Marketing Consent Value","de348482":"*|DLV - ecommerce.items.0.item_brand","dfc4bdcb":"*|CJS - Event ID","dfe67bdf":"*|CJS - Product Page Product ID","e13ac8da":"MP|CJS - AI Shopping Assistant Experiment Present","e1e8de90":"LF|CJS - Checkout Product Quantities","e210a8d7":"LF|DLV - locale","e2f7a288":"*|DLV - search_term","e6de8199":"*|CJS - Main Domain","e8e23d9d":"LF|CONST - TTD - Tracker ID","ebd49e76":"LF|DLV - path","ebe0a1f3":"*|URL - Path","eddf5d1d":"MP|CJS - YouTube Is Present","ef5114c4":"*|GA4 - Event Setting Variable","f071cfa3":"LF|CJS - Checkout Product SKUs","f08fb354":"LF|CJS - Is Regenerate Product","f15ce1c1":"LF|DLV - ecommerce.currencyCode","f2562ebf":"MP|COOKIE - platformTypeGTM","f32005c0":"*|DLV - pageCrumbs.0","f3423303":"LF|DLV - questionsTarget","f4200753":"*|DLV - pageCrumbs.1","f456b903":"*|DLV - event_name","f56e9adc":"*|CJS - visitorEmailAddress - SHA256","f5e69208":"*|CJS - TikTok Product Details","f8982cd7":"LF|DLV - inlineRatingsTarget","fa0b6d10":"*|DLV - pageAttributes.0.pageTemplatePrefix","fa996830":"MP|DLV - transactionCurrency","fbe6423a":"*|CJS - ecommerce.items.0.price","fd8c6cdf":"*|CJS - Basket Items QTY","fed13bc3":"LF|DLV - vipPricingEnabled","ffca573b":"*|DLV - eventData.eventAction"}
-}''')
+REFERENCE_LINES = r'''
+tag 032a0fe1 *|Criteo - cHTML - View Item
+tag 047b5540 *|Twitter - cHTML - Page View
+tag 04a5e873 *|Dynamic Yield - cHTML - Newsletter Subscription
+tag 075fd13a *|GA4 - Event - Filter
+tag 07bcc71c *|RTB House - cHTML - Basket Page
+tag 094e89c1 *|Listrak - cHTML - Cart Update - Remove From Cart
+tag 09863022 *|Dynamic Yield - cHTML - Login
+tag 0a4a0894 LF|Xandr - Image Pixel - Basket Page
+tag 0aaf11fd *|Dynamic Yield - cHTML - Remove From Cart
+tag 0b9342b2 LF|Meta - cHTML - Organic Search Visit
+tag 0c42eddf LF|Bazaarvoice - cHTML - bvLoader
+tag 0cf04883 LF|Bazaarvoice - cHTML - bvQuestions
+tag 0d761b77 LF|Dynamic Yield - cHTML - Add To Wishlist
+tag 0e53171d LF|OneLink - cHTML - Update App Banner
+tag 0fd6a285 LF|Floodlight - Counter - 2.Engage - KPI - Engage - Social Share
+tag 10e90648 MP|AppsFlyer - cHTML - Smart Banners
+tag 117458d1 LF|Floodlight - Counter - 5.Checkout Flow - Checkout - View Basket
+tag 117ba235 *|Dynamic Yield - cHTML - Context Update - PDP
+tag 150041d3 *|Pinterest - Pixel - Search
+tag 18c75152 *|Criteo - cHTML - View Home
+tag 1a881c47 LF|GA4 - Google Tag - Configuration - DC-4506810 || MP|GA4 - Google Tag - Configuration - DC-4507112
+tag 1b566b13 *|TikTok - cHTML - Create Account
+tag 1c2cdbec LF|Yahoo - cHTML - Retargeting (Display)
+tag 1c7b1190 LF|TTD - Template - Ecom Events
+tag 1cd79ae1 MP|Baidu - cHTML - Tongji UET
+tag 1d752327 *|Dynamic Yield - cHTML - Sync Cart
+tag 1dec959c MP|Listrak - cHTML - Manual Subscription - Email
+tag 1e35b925 *|RTB House - cHTML - Category Page
+tag 1ead422d *|Meta - cHTML - Base
+tag 202cd3ab LF|TikTok - cHTML - View Content (en_GB)
+tag 20d3b47a *|GA4 - Google Tag - Configuration
+tag 21269bbb LF|Meta - cHTML - Loyalty
+tag 21660cc7 *|Snapchat - Pixel - View Content
+tag 245b5e6a LF|Yahoo - cHTML - General Site Tag
+tag 24d0a945 *|Criteo - cHTML - All Pages
+tag 25a088a6 MP|GA4 - Event - Add To Wishlist
+tag 277aeb3f LF|Xandr - Image Pixel - Homepage
+tag 279ae4ba LF|Rokt - cHTML
+tag 27d45918 *|GA4 - Event - Login
+tag 28d41386 MP|SA360 - Floodlight - Counter - Account Log In
+tag 297d0f40 MP|Xandr - cHTML - Pageview
+tag 297d2a67 *|ChatGPT Ads - cHTML - Items Added
+tag 2a00308c LF|Listrak - cHTML - Sign Up For Alert
+tag 2af0dc62 MP|Xandr - cHTML - MiQ/iPinYou - Cart Page
+tag 2b6c3436 LF|Floodlight - Counter - 3.Micro - KPI - Micro - Newsletter
+tag 2c7b42fd MP|! Persist Campaign Data - Template
+tag 2ca3c4e3 *|Pinterest - Pixel - Signup
+tag 2d0b3238 *|Snapchat - Pixel - Add To Cart
+tag 2d5efdad MP|Listrak - cHTML - Supersize
+tag 2d782007 *|GA4 - Event - View Item
+tag 2e304ee6 MP|Line - cHTML - Pageview 10 Seconds
+tag 2f14db16 LF|L'Oreal US - Image Pixel - Redken Clean Maniac Programmatic Basket View
+tag 2f392904 MP|Pinterest - Pixel - Base
+tag 32f742ad LF|Regenerate Tag - cHTML
+tag 3305a63d *|Meta - cHTML - PageView
+tag 34c1be6d LF|Twitter - cHTML - Base
+tag 34cf93b2 *|RTB House - cHTML - Listing
+tag 3648deea *|Dynamic Yield - cHTML - Keyword Search
+tag 3741c5d6 LF|Narrativ - cHTML - All Pages
+tag 386494f5 MP|Xandr - cHTML - Product Page GB
+tag 393bb814 MP|SA360 - Floodlight - Counter - Pageview - Category
+tag 3a2a73b1 *|CHEQ - cHTML
+tag 3a7a69ce LF|Floodlight - Counter - 4.Pages - KPI - Pages - Product Detail Page Consent Mode || MP|SA360 - Floodlight - Counter - Pageview - Product
+tag 3aa1537f LF|Reddit - cHTML - Add To Cart
+tag 3ae3641e MP|Xandr - cHTML - Cart JP
+tag 3be8c603 MP|Line - cHTML - (Vector)
+tag 3e4e1207 MP|GA4 - Event - Ring Icon Viewed
+tag 3e82bf70 LF|RingCentral - cHTML - Hide RingCentral
+tag 3f300a78 LF|Floodlight - Counter - 2.Engage - KPI - Engage - Video Plays
+tag 3fff40f5 MP|Xandr - cHTML - MiQ/iPinYou - Pageview - Landing Pages
+tag 40609781 LF|Xandr - Image Pixel - Tracking
+tag 42ddbd5d LF|Floodlight - Counter - 3.Micro - KPI - Micro - User Login
+tag 439025b8 MP|Xandr - cHTML - Product Page US
+tag 441a9a30 MP|SA360 - Floodlight - Counter - Pageview - Homepage
+tag 444b2f4f MP|Listrak - cHTML - Loyalty Subscribe
+tag 44914da3 MP|Line - cHTML - Add To Cart
+tag 475e9cc5 LF|GA4 - Event - Widget Card
+tag 47617ba8 MP|Consent - cHTML - OneTrust - Cookie Popup Opt In OT CDN
+tag 4830ee49 LF|RingCentral - cHTML - Show RingCentral
+tag 48e8eaff LF|Xandr - Image Pixel - LF DM Home Page Tracking
+tag 496f9dcd LF|Pinterest - Pixel - Base
+tag 4a318139 LF|Bazaarvoice - cHTML - bvReviews
+tag 4c325934 MP|Xandr - cHTML - Product Page JP
+tag 4d10db2b *|Snapchat - Pixel - Pageview
+tag 4fc1ab33 *|Listrak - cHTML - Manual Subscription - SMS
+tag 505815cf MP|Xandr - cHTML - All Pages JP
+tag 513942d8 *|Dynamic Yield - cHTML - Base
+tag 51d669de *|GA4 - Event - Coupon Code
+tag 51f82c4e *|Criteo - cHTML - View Basket
+tag 52edb019 MP|Google Ads - Remarketing - All Pages (PL)
+tag 54646c43 LF|GA4 - Event - Organic Search Visit
+tag 5498436e MP|Xandr - cHTML - Homepage US
+tag 54d6fb8f *|RTB House - cHTML - Product Page
+tag 5644d890 MP|RingCentral - cHTML
+tag 57494cf0 *|GA4 - Event - Sign Up
+tag 58131246 *|Listrak - cHTML - Cart Update - Add To Cart
+tag 594ecec2 LF|HashPhoneNumber - Template
+tag 5ad72789 MP|Contentsquare - cHTML - All Pages
+tag 5b299467 LF|Yahoo - cHTML - Retargeting
+tag 5c71ba12 LF|SDK With Integrity - cHTML
+tag 5c8b288a MP|Dynamic Yield - cHTML - Add To Wishlist
+tag 5cdbc40b *|Awin - Master (journey)
+tag 5d8dbb98 LF|Google Ads - Remarketing - Smart Pixel - DRM Test
+tag 5e2d78a5 *|Meta - cHTML - View Content
+tag 5ee1a29d MP|Google Ads - cHTML - Cuponation Basket Remarketing
+tag 6028c553 *|TikTok - cHTML - Base
+tag 61e44ed4 *|TikTok - cHTML - Search
+tag 629d29ec MP|AppsFlyer - cHTML - Advanced SDK
+tag 63ce642a MP|SA360 - Floodlight - Counter - Pageview - Cart - ACM
+tag 640afc29 *|GA4 - Event - Generate Lead
+tag 64514482 LF|Provenance - cHTML - SDK With Integrity (PDPs)
+tag 64d01901 LF|SponsoredProductAddedToWishlist - cHTML
+tag 653d478d LF|Google Ads - Template - Conversion - 1067408938 - All Pages
+tag 6550a32a MP|A8 - cHTML - Affiliate Page Tag - JP Only
+tag 65cd5512 LF|Criteo - cHTML - SponsoredAdsPDPRendered
+tag 6758d457 MP|SA360 - Floodlight - Counter - Pageview ACM
+tag 6816b9ba *|Pinterest - Pixel - Page Visit
+tag 69386f15 MP|Google Ads - Remarketing - All Pages (PT)
+tag 69c4712e MP|Xandr - cHTML - All Pages US
+tag 69cdc01d MP|Listrak - cHTML - Email Capture
+tag 6a643cba *|Dynamic Yield - cHTML - Consent Update
+tag 6bb0094f MP|Xandr - cHTML - MiQ/iPinYou - Homepage
+tag 6d7af660 MP|Contentsquare - cHTML - Add To Cart Popup Dismissed
+tag 6d898eb5 LF|Listrak - cHTML - Manual Subscription - Email
+tag 6eb6d8ed MP|RTB House - cHTML - Wishlist
+tag 6eff8aa6 *|GA4 - Event - Page View - No Initial Consent For PV Then Consent
+tag 6f19217b MP|SA360 - Floodlight - Counter - Play Video
+tag 6f86f3e0 *|GA4 - Event - View Cart
+tag 6fd01a50 LF|Listrak - cHTML - Email Capture
+tag 708a5a2a *|CHEQ - cHTML - Meta
+tag 70961388 MP|Microsoft Ads - cHTML - Base w/ Consent Signal
+tag 713c3bb5 MP|Listrak - cHTML - Store SKU To Remove
+tag 715a3f43 LF|Google Ads - Remarketing - Smart Pixel - Master || MP|Google Ads - Remarketing
+tag 71c96fa2 LF|Meta - cHTML - Add To Wishlist
+tag 73700ae8 *|GA4 - Event - Empty List
+tag 739e4bff LF|Contentsquare - cHTML - All Pages
+tag 73c50995 *|GA4 - Event - Add To Cart
+tag 74307077 *|Dynamic Yield - cHTML - Signup
+tag 75cbdf0a LF|Consent - cHTML - OneTrust - Cookie Popup Opt In OT CDN
+tag 77041f51 MP|Google Ads - Remarketing - All Pages (HR)
+tag 7749683e *|Dynamic Yield - cHTML - Page Context, Consent
+tag 7763ed2b LF|Floodlight - Counter - 4.Pages - KPI - Pages - Collection
+tag 7826251c LF|Contentsquare - cHTML - Add To Wishlist
+tag 79163f30 *|Contentsquare - cHTML - Set Up
+tag 7c569d13 *|Listrak - cHTML - Base
+tag 7f48197a MP|GA4 - Event - Organic Search Visit
+tag 817ca91e *|Pinterest - Pixel - View Content
+tag 81f56d16 LF|Xandr - Image Pixel - LF DM Imedeen Brand Page Tracking
+tag 8234ab08 LF|Criteo - cHTML - SponsoredAdsBannerRendered
+tag 8255b93a *|CHEQ - Image - All Pages
+tag 82f95713 LF|Bazaarvoice - cHTML - bvRatingSummary
+tag 8377b632 MP|Google Ads - Template - Youtube Microconversion - 735897452 - Pageview
+tag 83d3f5f0 *|Contentsquare - cHTML - Base Tag (app)
+tag 84668880 LF|L'Oreal US - Image Pixel - Redken Clean Maniac Programmatic Add To Cart Button
+tag 84e0d79a LF|Microsoft Ads - cHTML - Base w/ Consent Signal
+tag 86d219bc LF|Floodlight - Counter - 4.Pages - KPI - Pages - Homepage
+tag 8acaeb88 MP|Google Ads - Template - YouTube Microconversion - 735897452 - Product Page
+tag 8b5edbd8 *|Contentsquare - cHTML - Add To Cart
+tag 8bb9acca *|Consent - cHTML - OneTrust - Consent Updated
+tag 8c21dbb0 *|GA4 - Event - Promotion Events
+tag 8d64cd01 *|Contentsquare - cHTML - Dynamic Variables
+tag 8f20ae91 *|GA4 - Event - Remove From Cart
+tag 8f583437 *|Criteo - cHTML - View Search Result
+tag 8fbba041 MP|Listrak - cHTML - Email Unsubscribe
+tag 90bb21d3 LF|Line - cHTML - UTM Pass v2
+tag 937e25d7 MP|Window Resize Tag - cHTML
+tag 94ea7a7a *|Consent Mode - Template - Update
+tag 965b2062 *|GA4 - Event - Page Not Found
+tag 968ae7a3 MP|Twitter - cHTML - Base
+tag 981269fa *|GA4 - Event - No Search Results
+tag 9a91eccf *|Contentsquare - cHTML - PII Masking
+tag 9af0b48d MP|Xandr - cHTML - Homepage GB
+tag 9bc5aefe LF|L'Oreal US - Image Pixel - Redken Clean Maniac Programmatic Page View
+tag 9ca2ef82 *|Meta - cHTML - Lead
+tag 9d19e531 *|Dynamic Yield - cHTML - Add To Cart
+tag 9f19fa06 *|Dynamic Yield - cHTML - Promo Code Entered
+tag 9f97a0df MP|Meta - cHTML - Add To Wishlist
+tag 9fad7a51 *|Google - Conversion Linker
+tag a36ccef8 LF|Google Ads - Template - Conversion - 719012514 - Product Page
+tag a3fdd344 *|Awin - Consent Signals
+tag a430f34b MP|Google Ads - Remarketing - All Pages (RU)
+tag a4c01f47 LF|Contentsquare - cHTML - Add To Cart Popup Dismissed
+tag a4c565b8 LF|Floodlight - Counter - 4.Pages - KPI - Pages - Category
+tag a62dc279 MP|Xandr - cHTML - MiQ/iPinYou - Pageview
+tag a972e8ca *|Consent - cHTML - Set Cookie - Actual Cookie Consent
+tag aa77781b LF|Floodlight - Counter - 1.Global - Global Collector - All Pages
+tag aa81c023 LF|GA4 - Event - Add To Wishlist
+tag aaa3ac82 LF|Listrak - cHTML - Loyalty Subscribe
+tag b18ce648 *|RTB House - cHTML - Add To Cart
+tag b1d85f54 LF|Floodlight - Counter - 3.Micro - KPI - Micro - Sign Up
+tag b2809539 *|ChatGPT Ads - cHTML - Base
+tag b2c79282 MP|Line - cHTML - Pageview - Product
+tag b2e46f0a MP|Xandr - cHTML - Homepage JP
+tag b2ebcec6 *|GA4 - Event - Ecommerce Events
+tag b3b4be12 MP|SA360 - Floodlight - Counter - Pageview - Product List Page
+tag b78cd66d MP|ChatGPT Ads - cHTML - Content Viewed
+tag b8188207 MP|Sightmill - cHTML - Blogs Page Only
+tag bbe08cc7 LF|Xandr - Image Pixel - All Pages
+tag bde4316f *|Contentsquare - cHTML - Begin Checkout (app)
+tag bedc329f *|GA4 - Event - Out Of Stock
+tag bfcc136e LF|ChatGPT Ads - cHTML - Content Viewed
+tag c01a950a *|Consent Mode - Template - Default
+tag c1642862 LF|SponsoredProductAddedToBasket - cHTML
+tag c216da4b LF|Provenance - cHTML - Brand Pages
+tag c23e1279 *|ChatGPT Ads - cHTML - Page Viewed
+tag c31b9257 MP|Google Ads - Remarketing - All Pages (RO)
+tag c4e48479 *|GA4 - Event - Page View
+tag c6ffee48 LF|RTB House - cHTML - Wishlist
+tag c7208dbc LF|TTD - Template - Add To Cart
+tag c7e23352 LF|TTD - Template - View Item
+tag c7fb0981 MP|Listrak - cHTML - Sign Up For Alert
+tag c86e0494 LF|TikTok - cHTML - Add To Cart (en_GB)
+tag c94f53a5 MP|Xandr - cHTML - All Pages GB
+tag c9575699 LF|Listrak - cHTML - Clear Items After Purchase
+tag cb41a419 LF|Xandr - Image Pixel - Product Page
+tag cbb220df MP|Line - cHTML - Complete Registration
+tag cd44573d LF|Floodlight - Counter - 5.Checkout Flow - Checkout - Add To Basket || MP|SA360 - Floodlight - Counter - Add To Cart
+tag cd671981 *|Criteo - cHTML - View List
+tag cde3614f LF|Bazaarvoice - cHTML - bvInlineRatings
+tag ce365a60 *|Pinterest - Pixel - Add To Cart
+tag cf7df8d7 MP|Xandr - cHTML - Cart GB
+tag cfa415bb LF|Criteo - cHTML - SponsoredAdsPLPRendered
+tag cfdd2c50 *|AppsFlyer - cHTML - Smart Script
+tag d08379a6 LF|Reddit - cHTML - View Content
+tag d111af6a *|Clear View Item DL - cHTML
+tag d2439dfc LF|A8 - cHTML - Affiliate Page Tag
+tag d3114d9b LF|RingCentral - cHTML
+tag d4e225bb *|RTB House - cHTML - Custom Brand Tag
+tag d57632f6 MP|SA360 - Floodlight - Counter - Create Account
+tag d6ea4baa *|GA4 - Event - View Home
+tag d7a776e7 LF|SDK - cHTML
+tag d971e032 *|Criteo - cHTML - Add To Cart
+tag d9b8072c *|TikTok - cHTML - View Content
+tag da692c64 MP|SA360 - Floodlight - Counter - Lead
+tag da847b28 *|GA4 - Event - View Item List
+tag da9e7e53 MP|Line - cHTML - Scroll Depth - 50
+tag dafeb237 *|RTB House - cHTML - Home Page
+tag dcc24b91 MP|Contentsquare - cHTML - Add To Wishlist
+tag df890394 LF|Criteo - cHTML - SponsoredAdsBasketRendered
+tag dfb2d781 LF|L'Oreal US - Image Pixel - Redken Clean Maniac Programmatic Shop Now Button
+tag dfd8eb42 LF|Reddit - cHTML - Page Visit
+tag e0deca67 MP|Google Ads - Remarketing - All Pages (NL)
+tag e28dbff5 *|CHEQ - cHTML - TikTok
+tag e2abcc82 LF|Intent.ly - Template - Intently
+tag e63f10c4 *|TikTok - cHTML - Pageview
+tag e8ac4438 MP|Listrak - cHTML - Clear Items After Purchase
+tag eb88b5fa LF|GA4 - Event - Ring Icon Viewed
+tag ebf9dcf1 *|Contentsquare - cHTML - Add To Cart (app)
+tag ec9e4d2f LF|TTD - Template - Page View
+tag edae4a38 MP|Apple Business Chat - cHTML
+tag ee175bdf *|Listrak - cHTML - Product Browse
+tag f35601d8 *|Meta - cHTML - Add To Cart
+tag f4437a05 *|RTB House - cHTML - Other Pages
+tag f6670ad9 *|TikTok - cHTML - Add To Cart
+tag f6f322a0 LF|Reddit - cHTML - Base
+tag fc3a5bba LF|Provenance - cHTML - Product Pages
+tag fc9be152 *|Dynamic Yield - cHTML - Context Update - Basket
+tag fdb1f1a1 LF|Flixmedia - cHTML - In-Page
+tag fe0927bd MP|Line - cHTML - Base
+tri 0009f64f *|CHEQ - CE - Response (bots)
+tri 0049440d *|CE - OneTrustGroupsUpdated - Page Category
+tri 0106f011 MP|Listrak - CE - customEvent - Loyalty Sign Up
+tri 02190268 *|CE - OneTrustGroupsUpdated - All Pages (except basket)
+tri 04c6761f *|CE - PageLoad - Page Path - Basket
+tri 052b91be MP|WL - All Pages - URL (RU)
+tri 062eef3b *|Listrak - CAE - Click - Page Path - Email Contact Preferences (opt in) - MKT
+tri 074cabf9 MP|Line - Scroll - 50
+tri 0b90948c LF|Xandr - CE - optanonConsentUpdated - Basket Page (UK, AU, US only) - MKT
+tri 0bb07a6a MP|RingCentral - Page Path - Account
+tri 0bd61656 MP|RingCentral - Page View - User Details - Excl. WL App & AI Exp
+tri 0c719bca MP|Listrak - CAE - Click - Page Path - Contact Preferences - Loyalty - MKT
+tri 0d93937b *|WL - All Pages Except PDP
+tri 0d95c729 *|Listrak - CAE - Click - Page Path - Login - MKT
+tri 0e2360b4 LF|Line - WL - Fbclid Is Not Undefined
+tri 0e310868 *|Exclude - CE - Visitor Location - CN
+tri 0f7a1247 LF|Xandr - WL - Page Category - Homepage (UK, AU, US Only) - MKT
+tri 12adba17 *|Exclude - CE - ecommerce.items.0.item_id s* - Basket
+tri 12c3f10c LF|CE - SponsoredAdsPLPRendered
+tri 132f20a3 *|CE - OneTrustGroupsUpdated - Page Category - Product
+tri 153e3473 MP|CE - OneTrustGroupsUpdated - URL (RO)
+tri 15bd5e16 LF|Xandr - CE - optanonConsentUpdated - Product Page (UK, AU, US only)
+tri 15d8f46e LF|CE - SponsoredProductAddedToWishlist
+tri 16d57769 MP|Xandr - WL - Page Path - Basket (CN only) - MKT
+tri 18170f76 LF|Contentsquare - CE - elysiumEvent - ATC Modal Closed
+tri 199787ea MP|CE - optanonConsentUpdated (zh_CN)
+tri 19b45ef3 MP|Line - Timer - 10 Seconds
+tri 1a1a6612 *|Exclude - CE - Bot
+tri 1aba134a LF|DOM - Page Category - Home - MKT
+tri 1c07c3c1 *|CE - Apply Coupon Success
+tri 1ca78bad *|CE - Page Not Found
+tri 1dfb1468 LF|RingCentral - Exclude - CE - userDetails - Channel ID Undefined - User Agent - ecom_whitelabel_app
+tri 1ee87a9c *|Exclude - CE - Microsoft Advertising ID Undefined
+tri 1f1d61ec LF|Exclude - CE - Locale (en_GB)
+tri 20552714 LF|CE - SponsoredAdsBannerRendered
+tri 20a55e6a *|Listrak - CAE - Click - Create Account - MKT
+tri 22e1ada4 MP|Xandr - WL (zh_CN) - MKT
+tri 24436f37 *|Exclude - CE - URL (.cn)
+tri 2468da48 LF|L'Oreal US - WL - Redken Clean Maniac List Page View - MKT
+tri 25026fb5 LF|Xandr - CE - optanonConsentUpdated - Homepage (UK, AU, US only) - MKT
+tri 254ef01d MP|WL - All Pages - URL (PL)
+tri 27108c73 *|CE - OneTrustGroupsUpdated
+tri 28a000a9 LF|Exclude - CE - Looks Like Social Circle Town Bot Traffic Undefined
+tri 296f5d8a *|Exclude - CE - optanonConsentUpdated - Is China
+tri 2a0a9ed8 MP|WL - All Pages - URL (NL)
+tri 2e4541ec *|Exclude - CE - Performance & Analytics Cookies Allowed (true)
+tri 2f29cfe5 LF|WL - Organic Search Visit
+tri 2fe9b591 LF|L'Oreal US - CE - Redken Clean Maniac Basket View - MKT
+tri 300b9276 LF|LINK - Social Outbound Click
+tri 305c6f2f *|CE - PageLoad - Category (brand name)
+tri 3069505c *|CE - gtm_consent_default - Listing (non-search)
+tri 30e5c3c1 *|CE - ecom_event (remove_from_cart)
+tri 32a5a149 LF|CE - SponsoredProductAddedToBasket
+tri 32e9e8e2 MP|Exclude - WL - URL - myprotein.jp
+tri 362b41fd MP|Xandr - WL - Page Category - Homepage (US only) - MKT
+tri 36d3fb0c MP|CE - form_submit - Page URL - Log In - ACM
+tri 37d6e379 LF|Yahoo - WL - All Pages (JP) - MKT
+tri 38bffa7c LF|Exclude - WL - Us.lookfantastic.com
+tri 39d934a3 MP|Xandr - WL - Page Category - Home (zh_CN only) - MKT
+tri 3c43d370 *|WL - Page Category - Home
+tri 3d70d651 MP|Line - CE - OneTrustGroupsUpdated - All Pages (JP only) - MKT
+tri 3f80aefa *|CE - elysiumEvent - Filter Applied
+tri 40b1045c LF|CE - SponsoredAdsBasketRendered
+tri 40c47cd0 LF|Exclude - CE - Experiment AI Chatbot True - Page Path - c/help-centre
+tri 417a4c91 MP|Exclude - CE - Content Square Tag ID Undefined
+tri 4319fc7f *|WL - All Pages
+tri 439950aa *|PV - No Consent
+tri 45f8ae3b LF|Exclude - WL - User Agent
+tri 4737dd52 MP|Xandr - WL - All Pages (GB only) - MKT
+tri 4766d886 LF|YT - Youtube Video
+tri 4a137db4 MP|Xandr - WL - Page Category - Product (GB only) - MKT
+tri 4a41fba0 *|Exclude - CE - Listrak Merchant ID Undefined
+tri 4aafc34f LF|DOM - All Pages - No Basket
+tri 4b00daf7 LF|OneLink - PV - /c/lookfantastic-app/
+tri 4cec78d3 MP|Listrak - CAE - Click - Page Path - Account (opt-out)
+tri 4f073715 LF|PV - All Pages (GB)
+tri 4ff557da LF|Exclude - CE - Www.lookfantastic.com - M.lookfantastic.com
+tri 51a07fa4 LF|CAE - Click - Email
+tri 51ce0fe6 *|Listrak - CAE - Click - Page Path - Contact Preferences - MKT
+tri 53021dbd *|CE - view_item_list (empty list)
+tri 53522c22 LF|CE - ecom_event - add_to_cart (en_GB)
+tri 54308a65 *|CE - custom_event - Login
+tri 543b1153 MP|A8 - CE (JP only) - MKT
+tri 5573f8f1 LF|Listrak - CAE - Click - Join The Waitlist Btn - MKT
+tri 558e1515 MP|Xandr - CE - optanonConsentUpdated - Page Category - Home (zh_CN Only ) - MKT
+tri 56566238 MP|Listrak - WL - Clear Cookie Flag
+tri 56f61af5 LF|Xandr - CE - optanonConsentUpdated (UK, AU, US only) - MKT
+tri 58b39538 MP|CE - OneTrustGroupsUpdated - URL (HR)
+tri 59867bf0 *|RTB House - CE - PageLoad - Category
+tri 5adcd699 MP|Xandr - WL - Page Category - Homepage (JP only) - MKT
+tri 5c4e9a4e LF|Exclude - Click - Marketing Cookies Allowed (true / granted)
+tri 5e0dc374 LF|A8 - CE (JP only) - MKT
+tri 5eeac83e *|CE - optanonConsentUpdated
+tri 5ff20204 LF|CE - SponsoredAdsPDPRendered
+tri 6033aa80 *|CE - ecom_event (view_item)
+tri 605dcdce LF|Contentsquare - CE - Initiate Checkout (app) || MP|Contentsquare - CE - Initiate Checkout (App)
+tri 60e0c4ae LF|CE - Brand Pages
+tri 634e48a1 LF|Xandr - CE - PageLoad - Basket Page (UK, AU, US Only) - MKT
+tri 65f33b2f *|CE - OneTrust - Cookie Notification Closed
+tri 665061a8 *|CHEQ - CE - Response (suspicious)
+tri 6799ca3f *|Listrak - CAE - Click - Page Path - Checkout (continue as guest btn) - MKT
+tri 690906a1 *|CE - custom_event - Sign Up
+tri 69e218ff LF|WL - Log In - MKT
+tri 6dd202a8 *|CE - ecom_event (add_to_cart) - Basket
+tri 6ff84499 LF|Listrak - WL - Clear Cookie Flag
+tri 705bed6b MP|RingCentral - PV - AI Shopping Assistant Experiment Present
+tri 70969499 LF|Exclude - Links - Marketing Cookies Allowed (true / granted)
+tri 70d8bbad MP|Listrak - CE - ecom_event (add_to_cart) - Supersize Button - MKT
+tri 738e902a MP|CE - OneTrustGroupsUpdated - Local (pt_PT)
+tri 74bc99f6 *|Exclude - CE - ecom_event (view_item$|add_to_cart$|remove_from_cart$|add_to_wishlist)
+tri 74bdd500 LF|RingCentral - CE - Ingenuity Chatbot Opened
+tri 74dff8f4 MP|WL - Page Path - Basket
+tri 7678a041 LF|Exclude - CE - .* - Page Path
+tri 7750a3e2 LF|Xandr - CE - optanonConsentUpdated - Page URL - Home Only - MKT
+tri 77b1daef LF|Xandr - WL - Page Category - Home Only - MKT
+tri 78a6dfbb *|CE - User Agent - ecom_whitelabel_app
+tri 7a7ada9a LF|CE - OneTrustGroupsUpdated - Category Page - MKT
+tri 7ab0f92a LF|Contentsquare - History Change - UserAgent (app) || MP|Contentsquare - History Change - UserAgent (App)
+tri 7c1df39f MP|CE - OneTrustGroupsUpdated - URL (NL)
+tri 7c49677b MP|WL - Functional - All Pages - Dom Ready - FUNC
+tri 7da72127 MP|Listrak - CAE - Click - Page Path - Email Contact Preferences (opt out)
+tri 7dd093cb *|CE - Zero Search Results
+tri 7e542678 LF|CE - ecom_event - select_item|view_search_results
+tri 7ec8811e LF|WL - Category Page - MKT
+tri 7f6cdb46 MP|Xandr - CE - Page Category - Basket (zh_CN only ) - MKT
+tri 7fa4a6ff MP|Exclude - DOM - Query String - disabledTag - Ga
+tri 807ee007 *|OneTrustGroupsUpdated - Home
+tri 80cacbcb *|WL - Page Path - Search
+tri 83f5c9a8 LF|CE - ecom_event (add_to_wishlist)
+tri 850cf964 *|CE - gtm_consent_default - Page Category - Other
+tri 873e51b3 LF|WL - SignUp - MKT
+tri 87a1d396 LF|Xandr - WL - Banner - Landing Pages
+tri 897f724d MP|CE - elysiumEvent (add_to_wishlist)
+tri 8b724ce1 LF|CE - PageLoad
+tri 8c33d955 MP|Sightmill - PV - Blog Page - ANL
+tri 8d26d5d0 LF|Rokt - WL - Page Path (all-products-new/v2/)
+tri 908c8c8a MP|Xandr - WL - Page Category - Homepage (GB only) - MKT
+tri 90ca4af2 LF|L'Oreal US - CE - Redken Clean Maniac Page View - MKT
+tri 917664e7 MP|Xandr - WL - Page Path - Basket (JP only) - MKT
+tri 919a85e4 *|CE - productView - Out Of Stock
+tri 92063986 *|CE - gtm_consent_default - Basket
+tri 95391d41 LF|Exclude - CE - OptanonConsentUpdated - Marketing Cookies Allowed True - Is Not UK
+tri 9569e3b7 *|Listrak - CAE - Click - Page Path - Account - MKT
+tri 95a8d591 MP|A8 - WL (JP only) - MKT
+tri 963205d7 LF|CE - optanonConsentUpdated (US only) - MKT
+tri 96a96318 LF|Flixmedia - CE - Content
+tri 98123956 *|CE - OneTrustGroupsUpdated - MKT
+tri 99e0b49b *|CE - gtm_consent_default - Page Category - Home
+tri 9b47dcdb LF|CAE - Click - registation_submit_form
+tri 9e3eafd1 MP|Xandr - WL - Page Category - Product (JP only) - MKT
+tri 9ef6f912 LF|WL - URL Query - Utm Source Is Not Undefined
+tri 9fdc5ade *|CE - elysiumEvent (apply_coupon_fail/success)
+tri a01e5885 LF|Xandr - WL - Page URL - Imedeen Only - MKT
+tri a05a4119 LF|CE - OneTrustGroupsUpdated - Page Category - Home - MKT
+tri a1ac8f2f *|CI - Page Category - Login
+tri a3c14841 MP|Sightmill - CE - Blog - ANL
+tri a405c171 MP|Xandr - WL - All Pages (JP GB US) - MKT
+tri a4901ab3 LF|WL - Page View - Checkout Start
+tri a4aa5dfb MP|WL - All Pages - URL (HR)
+tri a51f85c2 MP|WL - All Pages (JP only) - MKT
+tri a5387611 *|CE - ecom_event
+tri a6571229 LF|Xandr - WL - URL - Has Affil URL - MKT
+tri a69964cf LF|CE - ecom_event (view_item) (en_GB)
+tri a76d75d1 LF|Xandr - CE - optanonConsentUpdated - Page URL - Imedeen Only - MKT
+tri a7c79b84 MP|WL - All Pages (zh_CN)
+tri ac1fc7c5 MP|Xandr - WL - Page Category - Product (US only) - MKT
+tri ac7b4721 LF|Exclude - CE - Content Square Tag ID Undefined
+tri acb1fbb5 LF|WL - Gclid Is Not Undefined
+tri ad23cb04 MP|WL - All Pages - URL (RO)
+tri ad2848da MP|Xandr - CE - optanonConsentUpdated (zh_CN ) - MKT
+tri ade0b3aa MP|CE - gtm_consent_default - Page Category - Category
+tri aedc8cd4 *|CHEQ - TG - No Initial Consent For PV Then Consent + Cheq (sus)
+tri b0355ae5 LF|Listrak - CAE - Click - Click Text - Newsletter Signup - MKT
+tri b2b1ea10 MP|EV - Ring Central Icon Viewed
+tri b3740a11 LF|DOM - Category Page - MKT
+tri b41d3456 MP|Listrak - CAE - Click - Page Path - Contact Preferences (old opt out) - MKT
+tri b491393e *|WL - Page Category - Product
+tri b5117a2a LF|Exclude - CE - Lookfantastic - Debug Mode False
+tri b7ba77dc *|CE - gtm_consent_default - Page Category - Search
+tri b9755288 MP|CE - gtm_consent_default - Page Path - Home
+tri ba00fc42 LF|Regenerate Tag - WL - Regenerate Product Purchase
+tri bd352ac9 MP|Listrak - CAE - Click - Click ID - Newsletter Signup - MKT
+tri bd741dad *|Exclude - DYEnabled - False
+tri be581bef LF|L'Oreal US - WL - Basket Page Contains Redken Clean Maniac - MKT
+tri c0b62904 LF|Xandr - WL - Product Page (UK, AU, US Only)
+tri c0ffcf85 LF|EV - Ring Central Icon Viewed
+tri c16b70c1 LF|WL - Newsletter Sign Up - MKT
+tri c1aa113b LF|Exclude - CE - C/offers/all-products-new/v2
+tri c1d560af *|CE - customEvent - Email Sign Up
+tri c30fcd35 *|WL - Locale (US only) - MKT
+tri c3745d98 LF|Bazaarvoice - CE - Product Item Ratings
+tri c4b50aa8 LF|Meta - CE - Loyalty/Lead Sign Up
+tri c71b9586 LF|A8 - WL (JP only) - MKT
+tri c7aa08fb LF|Exclude - WL - URL - Lookfantastic.jp
+tri c83cbec6 *|RTB House - CE - OneTrustGroupsUpdated - Category
+tri c8e657e1 LF|WL - Create Account - MKT
+tri c986bb67 *|CE - Promotion
+tri cd8e8114 *|CE - OneTrustGroupsUpdated - Basket
+tri cd90bb58 LF|Xandr - CE - optanonConsentUpdated - AppNexus
+tri ce3195b1 MP|WL - All Pages - Locale (PT)
+tri d010eb8b *|CE - ecom_event (add_to_cart)
+tri d1d4f2c5 MP|Exclude - CE - Host - Myprotein
+tri d43dd756 *|Exclude - CE - Marketing Cookies Allowed (true / granted)
+tri d4e0621d *|CE - gtm_consent_default - Product Page
+tri d65bb94d *|CE - OneTrustLoaded
+tri d7617b4b LF|Xandr - WL - All Pages (UK, AU, US Only) - MKT
+tri da42ed17 MP|Contentsquare - CAE - Click - ATC Modal Closed
+tri da7b5c2d *|CHEQ - CE - Response (malicious)
+tri dc348e0f MP|CE - gtm_consent_default
+tri df5d9e00 *|CHEQ - Initialization - All Pages
+tri dfd278ba *|CE - view_item_list
+tri dff2f9ca LF|RingCentral - Page Path - Account
+tri e04d4ba9 MP|CE - OneTrustGroupsUpdated - URL (RU)
+tri e17209ae MP|CE - OneTrustGroupsUpdated - URL (PL)
+tri e19e9473 LF|CAE - L'Oreal US - CLICK - L'Oreal Redken Clean Maniac - Add To Cart Button - MKT
+tri e3264cfb *|WL - Page Path - /
+tri e4fb7a11 *|TG - No Initial Consent For PV Then Consent
+tri e5f6107a LF|CAE - L'Oreal US - CLICK - L'Oreal Redken Clean Maniac - Shop Now Button - MKT
+tri e7f96be0 LF|Provenance - CE - Product Pages
+tri ea6c43fa MP|Xandr - WL - Page Path - Basket (GB only) - MKT
+tri ea9b1fae LF|Contentsquare - CE - add_to_cart (app) || MP|Contentsquare - CE - add_to_cart (App)
+tri ec11aa63 LF|Bazaarvoice - CE - Product Item Ratings Update
+tri ed8b0d91 *|CE - OneTrustGroupsUpdated - Category (brand name)
+tri ededdc70 *|CI - OneTrust - Pop Up (opt in) CDN
+tri ee42cd4e LF|CE - elysiumEvent - Widget Card Click - ANL
+tri ef64ac6e MP|Listrak - CAE - Click - Join The Waitlist Btn - MKT
+tri ef8258da LF|CE - OnetrustGroupsUpdated (GB)
+tri efb4e769 LF|Link - Referral Outbound Click
+tri f1f3dc7d LF|Exclude - CE - .* - Server Side Google Ads
+tri f4419bbb LF|Bazaarvoice - CE - PDP Reviews
+tri f4bb9202 LF|Exclude Product - 12636601
+tri fb4d22c3 *|CE - OneTrustGroupsUpdated - Product Page
+tri fe8285ef MP|Listrak - CAE - Click - Loyalty (opt out)
+tri feb94d0c MP|WL - Organic Search Visit
+tri fef3321d *|CE - optanonConsentUpdated - MKT
+tri fefb513d LF|Xandr - CE - optanonConsentUpdated - Has Affil URL - MKT
+tri ff5da93b LF|RingCentral - CE - Ingenuity Chatbot Closed
+tri ff6c52d3 *|DOM - Listrak
+tri ffd38041 MP|YT - Youtube Video - ACM
+var 00914d46 *|COOKIE - LtkClear
+var 01593ad9 LF|DLV - shippingDestination
+var 01bec2e0 *|DLV - pageTitle
+var 0220366d *|JSV - window.location.href
+var 026b4cde LF|DLV - subsite
+var 05240cdc LF|DLV - enableSubscribeAndGain
+var 05d8380e *|DLV - pageAttributes.0.listPage
+var 05e95315 LF|CJS - Is Mobile Viewport
+var 062903b4 MP|CJS - Page Currency
+var 0a22a990 *|CJS - Event - Event Category
+var 0b702aab *|RT - Page Category
+var 10183283 *|DLV - transactionTotal
+var 12240a43 *|COOKIE - thgUserId
+var 126c5eb4 *|CJS - Child Product SKUs - RTB
+var 12b6bf05 *|CONST - Site Name_Site Locale
+var 12f7bb55 *|CJS - Page Category
+var 130ebcf9 MP|CONST - Google Ads - Label - ATC
+var 13874d78 LF|DLV - adsLimit
+var 141f59d8 *|CJS - Email Preference Toggle
+var 141fd390 *|CONST - FB Agent
+var 1428491a *|DLV - visitorLocation
+var 1478afb1 LF|CJS - Child Product SKUs
+var 17abd070 LF|CONST - OneLink - App Banner Selector
+var 181177f4 LF|URL - Host (Strip www.)
+var 18927461 *|CJS - Meta - Content IDs CSV
+var 191146e9 LF|CONST - sdkHash
+var 192265bc *|JSV - navigator.userAgent
+var 1935c541 MP|URL - Query - ranSiteID
+var 1a312420 LF|COOKIE - OptanonAlertBoxClosed
+var 1a53a3d6 LF|LT - first_party_collection
+var 1ca1f90c LF|LT - Looks Like Social Circle Town Bot Traffic
+var 21c72047 *|CJS - Meta - Content IDs
+var 21f3095b *|COOKIE - _dyid
+var 2362c8a4 MP|DOM - Loyalty Consent Value
+var 24df221c *|CJS - Meta - Contents Array
+var 258b1eb7 *|DLV - filter
+var 25a20d7a LF|CJS - Phone Number
+var 25d374d2 *|CJS - Google Ecomm Total Value
+var 2658fac7 *|CJS - DY - BasketItems
+var 270583bf *|CJS - Product Page Product Type
+var 271b1435 MP|CONST - GA4 - Measurement ID
+var 27693510 LF|URL - Query - fbclid
+var 27b9c66e *|DLV - pageCategory
+var 288e869d *|CJS - Product Page Product ID - ProdId From URL
+var 28dae443 *|CJS - Google Ecomm Pagetype
+var 2a25a06a *|DLV - pageAttributes.0.currency
+var 2a86c6a8 MP|CONST - Contentsquare Tag ID
+var 2b96a874 LF|CJS - Screenres
+var 2e403e67 *|DLV - gtm.start
+var 308bb59a MP|CJS - Non-Consent Radio Checked.
+var 31611145 *|DLV - ecommerce.items.0.item_category
+var 31a39cea *|DLV - productDetails
+var 31f7e290 MP|DLV - search_term - DY - Search Term
+var 3252a7b3 *|CJS - Event - Event Label
+var 3267c3f7 LF|CONST - bvInstance
+var 353328a3 LF|CJS - Criteo - Basket Array
+var 36cbcf93 LF|RT - ProdId From URL
+var 36e83214 MP|CJS - Event - Event Label Array
+var 36f5c18a LF|DLV - flixDistributorId
+var 3747de23 MP|DLV - pageAttributes
+var 3881fdee *|CJS - URL Snippet Start
+var 3961f152 *|DLV - optanonAction
+var 3a1b7946 *|CJS - Getting Brand Name
+var 3a65943a LF|DLV - brandContentTarget
+var 3c1c3db8 *|CJS - Event - Event Action
+var 3d459213 LF|COOKIE - chumewe_sess
+var 3fdeab3d *|CJS - Currency
+var 40a76f40 LF|DLV - productTrustBadgeTarget
+var 415cd5d8 *|CJS - ChatGPT Ads - Contents Array
+var 4220e6ae *|CJS - URL Snippet End
+var 4238ace4 LF|CONST - Contentsquare Tag ID
+var 43d53ad1 LF|CONST - GA4 - Measurement ID
+var 455e8d31 MP|DLV - pageAttributes.0.experiments.0
+var 4752db92 *|CE - Event
+var 477e94a1 MP|DLV - ecommerce.currencyCode
+var 4aefadd6 MP|CJS - Meta - Content IDs CSV (Only For Wishlist)
+var 4b199b26 LF|CJS - Add To Basket Sku
+var 4c3fc6c9 LF|CJS - Experiment AI Chatbot
+var 4d0716ab *|DLV - visitorLoginState
+var 4d091502 *|COOKIE - _derived_epik
+var 4f5143c4 *|COOKIE - en_currency_V6
+var 4fe46a33 LF|COOKIE - ab
+var 50143994 *|DLV - validation_errors
+var 5101e5b9 *|DLV - coupon_code
+var 5278042d *|RT - Listrak - Merchant ID
+var 56c3f25c *|CJS - items.length
+var 5703529b *|COOKIE - affil_V6
+var 581cade7 LF|DLV - reviewsTarget
+var 58b6696f LF|URL - Query - bvEnvironment
+var 59459310 LF|AEV - Url
+var 5dc3bb61 LF|LT - AppNexus - Banner Pixel ID
+var 5fd33f89 *|DLV - visitorType
+var 5fe862ad LF|CJS - AB Test Cookie
+var 62996151 LF|URL - Query - utm_campaign
+var 637c1178 LF|DLV - ATBOEnabled
+var 647033de *|LT - Meta - Lead Type
+var 65aed72a *|URL - Query - utm_source
+var 67346fa0 *|DLV - visitorExistingCustomer
+var 679707fd *|COOKIE - actualOptanonConsent
+var 68795ac5 *|DLV - OnetrustActiveGroups
+var 6a5f09f7 LF|DLV - pageAttributes.0.experiments
+var 6d68b122 *|DLV - ecommerce.items.0.item_name
+var 6e37c494 *|DLV - ecommerce.items.0.price
+var 726b28be LF|CJS - Marketing Cookies Allowed
+var 72dfbe13 *|LT - Coupon Code Event
+var 72e3af1a *|DLV - ecommerce.items.0.quantity
+var 73a1b358 MP|LT - Blog Subsite
+var 74dda251 *|COOKIE - nl_currency_V6
+var 765adc06 LF|CJS - Reddit Products
+var 76f88082 *|DOM - Marketing Consent Value
+var 78cebdf6 *|CJS - Event ID + Product ID
+var 7a87c48b *|DLV - ecommerce
+var 7fbc3acc *|COOKIE - de_currency_V6
+var 809cfdad *|CJS - Product Page Product Status
+var 811c0574 *|DLV - ecommerce.value
+var 81797ed0 *|DLV - pageAttributes[0].server
+var 8189317b LF|DLV - variantId
+var 83f50d6e LF|COOKIE - ab_GTM
+var 8597e4c1 *|DLV - visitorEmailAddress
+var 86eac013 *|DLV - basketTotal
+var 87b48ac8 *|LT - DY - Section ID Table
+var 8b937981 *|URL - Full URL
+var 8c8da82a *|DLV - pageAttributes.0.site
+var 8cd0391d MP|CJS - Experiment Values
+var 8d098170 LF|DLV - productProofPointsTarget
+var 8d113a18 *|DLV - search_results
+var 8dcd8233 *|DLV - pageAttributes.0.locale
+var 8e5e81ec *|CJS - DY - SDKUrl1
+var 8e6388fb *|DLV - basketProducts
+var 915e86a5 *|CJS - DY - SDKUrl2
+var 9330cc36 LF|CJS - DY - Context Data
+var 98ce1cec LF|DLV - siteSearchTerm
+var 9b889c8d MP|CJS - Site Subsite
+var 9e636516 LF|DLV - summaryTarget
+var a2f8e482 *|COOKIE - chumewe_user
+var a3cf9767 *|DLV - eventData
+var a45b480f LF|DLV - quickBuyButtonText
+var a54501df *|DLV - productDetails.1.productBrand
+var a5e75fd7 *|DLV - visitorId
+var a9c4f4cd LF|DLV - brandContentBarcode
+var af17fd5a LF|DLV - sku
+var af7b490e *|DLV - transactionId
+var b1144bac MP|CJS - Blog Short URL
+var b3c85554 *|CJS - Is JS Enabled
+var b3f0bdbb *|CJS - Visit ID
+var b519adcb MP|CJS - AI Shopping Assistant Experiment Present - fuel_coach_experiment_wave_01
+var b722a8dc MP|UNDEF - Undefined
+var b7c813b7 LF|CJS - User ID Top Domain v2 || MP|Custom JS - User ID Top Domain v2
+var b9944285 *|URL - Query - gclid
+var ba82570a MP|CJS - Search Page Rel - Max 5
+var bacec832 MP|URL - Query - disabledTag
+var bb029a39 LF|DLV - brandContentLanguage
+var c363060d *|DLV - threat_group
+var c3d51fcc *|CJS - Performance And Analytics Tracking Allowed
+var c582cb4c *|DLV - ecommerce.items.0.item_id
+var c8ac34ab LF|DLV - transactionProducts
+var cb869151 *|DLV - ecommerce.items
+var cd1e2b0d MP|RT - ProdId From URL
+var ce55c9a8 LF|DLV - loadReviewsFromGTM
+var d0090cc8 LF|CJS - Checkout Product Titles No Spaces
+var d1dc95e4 LF|CONST - accessToken
+var d2012474 MP|CJS - DY - Context Data
+var d2be5920 LF|DLV - quickBuyButtonClass
+var d4b3124b *|DLV - pageCrumbs
+var d532750b MP|URL - Query - rctxt
+var d697d91d *|DLV - reEngagementUserId
+var d72cc64c LF|DLV - productImageRatio
+var d83e1c0f LF|DLV - flexPayTagEnabled
+var d87ae193 LF|DLV - siteID
+var d909057d MP|CJS - Loyalty Preference Toggle
+var da680b0d *|CJS - User Agent Parser
+var dc1b2aaa MP|CJS - Criteo - Basket Array
+var dc71cbb4 *|CJS - Google Ecomm Prodid
+var dd7fe3c1 MP|RT - UserID Type
+var de31a5be *|DOM - Email Marketing Consent Value
+var de348482 *|DLV - ecommerce.items.0.item_brand
+var dfc4bdcb *|CJS - Event ID
+var dfe67bdf *|CJS - Product Page Product ID
+var e13ac8da MP|CJS - AI Shopping Assistant Experiment Present
+var e1e8de90 LF|CJS - Checkout Product Quantities
+var e210a8d7 LF|DLV - locale
+var e2f7a288 *|DLV - search_term
+var e6de8199 *|CJS - Main Domain
+var e8e23d9d LF|CONST - TTD - Tracker ID
+var ebd49e76 LF|DLV - path
+var ebe0a1f3 *|URL - Path
+var eddf5d1d MP|CJS - YouTube Is Present
+var ef5114c4 *|GA4 - Event Setting Variable
+var f071cfa3 LF|CJS - Checkout Product SKUs
+var f08fb354 LF|CJS - Is Regenerate Product
+var f15ce1c1 LF|DLV - ecommerce.currencyCode
+var f2562ebf MP|COOKIE - platformTypeGTM
+var f32005c0 *|DLV - pageCrumbs.0
+var f3423303 LF|DLV - questionsTarget
+var f4200753 *|DLV - pageCrumbs.1
+var f456b903 *|DLV - event_name
+var f56e9adc *|CJS - visitorEmailAddress - SHA256
+var f5e69208 *|CJS - TikTok Product Details
+var f8982cd7 LF|DLV - inlineRatingsTarget
+var fa0b6d10 *|DLV - pageAttributes.0.pageTemplatePrefix
+var fa996830 MP|DLV - transactionCurrency
+var fbe6423a *|CJS - ecommerce.items.0.price
+var fd8c6cdf *|CJS - Basket Items QTY
+var fed13bc3 LF|DLV - vipPricingEnabled
+var ffca573b *|DLV - eventData.eventAction
+'''   # <tag|tri|var> <set-up hash> <MP|LF|*>|<name>  (two brands with different names: ' || ' between them)
+REFERENCE = {}
+for _l in REFERENCE_LINES.strip().splitlines():
+    _k, _h, _v = _l.split(' ', 2)
+    REFERENCE.setdefault({'tag': 'tag', 'tri': 'trigger', 'var': 'variable'}[_k], {})[_h] = _v
 REFERENCE_BRAND = {'MP': 'Myprotein', 'LF': 'Lookfantastic', '*': 'Myprotein and Lookfantastic'}
 
 def split_camel(w):
@@ -1167,7 +1871,7 @@ def main():
         for k, it in items.items():  # reference names (Myprotein / Lookfantastic) for set-ups the brand library did not name
             f = fps[kind][k]; r_ = (REF.get(kind) or {}).get(fnv(f))
             if it[1] in ('override', 'library') or not r_ or n_fp[f] > 1: continue
-            cands = dict(x.split('|', 1) for x in r_.split('\t'))
+            cands = dict(x.split('|', 1) for x in r_.split(' || '))
             own = {'GTM-TLLKQLXB': 'MP', 'GTM-NHWTTFSL': 'LF'}.get(brand_id)
             if own: src_, rname = (own, cands[own]) if own in cands else ('*', cands.get('*', ''))   # Myprotein / Lookfantastic: their own names
             else:
