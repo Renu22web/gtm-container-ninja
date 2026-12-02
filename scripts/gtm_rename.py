@@ -26,9 +26,9 @@ VENDORS = [
     ('Snapchat', r'snapchat|snaptr|sc-static\.net|\bsnap pixel'),
     ('Criteo', r'criteo|sponsoredads'),
     ('RTB House', r'rtb ?house|creativecdn'),
+    ('Twitter', r'twitter|\btwq\(|ads-twitter|static\.ads-twitter'),
     ('Baidu', r'baidu'),   # before Microsoft Ads: Baidu Tongji code says 'UET' too
     ('Microsoft Ads', r'microsoft (ads|advertising)|\bbing\b|\buetq\b|bat\.bing|\buet\b'),
-    ('X', r'twitter|\btwq\(|ads-twitter|static\.ads-twitter'),
     ('Reddit', r'reddit|\brdt\('),
     ('Listrak', r'listrak|_ltk\b'),
     ('Dynamic Yield', r'dynamic ?yield|\bDY\b|DY\.API|dy - '),
@@ -58,7 +58,7 @@ ALIASES = {
     'Floodlight': ['Floodlight', 'FloodLight', 'SA360'], 'Awin': ['AWIN', 'AWin', 'Awin'], 'CHEQ': ['CHEQ', 'Cheq'],
     'GA4': ['GA4 Event', 'GA4', 'Google Analytics 4', 'GA'], 'Google Ads': ['Google Ads', 'AdWords', 'Adwords', 'GAds'],
     'Microsoft Ads': ['Microsoft Advertising', 'Microsoft Ads', 'Bing Ads', 'Bing', 'UET'], 'TTD': ['The Trade Desk', 'Trade Desk Pixel', 'Trade Desk', 'TTD'],
-    'Xandr': ['MiQ/Xandr', 'Xandr', 'AppNexus', 'MiQ'], 'X': ['Twitter', 'X'], 'Bazaarvoice': ['Bazaar Voice', 'Bazaarvoice', 'BV'],
+    'Xandr': ['MiQ/Xandr', 'Xandr', 'AppNexus', 'MiQ'], 'Twitter': ['Twitter', 'X'], 'Bazaarvoice': ['Bazaar Voice', 'Bazaarvoice', 'BV'],
     'RTB House': ['RTB House', 'RTBHouse', 'RTB'], 'Line': ['LINE', 'Line'], 'RingCentral': ['Ring Central', 'RingCentral'],
     'Snapchat': ['Snapchat', 'Snap'], 'Consent': ['Consent', 'OneTrust', 'Onetrust', 'OT'], 'CJ': ['Commission Junction', 'CJ'],
 }
@@ -66,7 +66,7 @@ BASE_ALIASES = copy.deepcopy(ALIASES)
 NORM = [(r'\bTik ?Tok\b', 'TikTok'), (r'\bTiktok\b', 'TikTok'), (r'\bContent ?Square\b', 'Contentsquare'), (r'\bAW[Ii][Nn]\b', 'Awin'),
         (r'\bFloodLight\b', 'Floodlight'), (r'\bOnetrust\b', 'OneTrust'), (r'\bFacebook\b', 'Meta'), (r'\bBazaar Voice\b', 'Bazaarvoice'),
         (r'\bRing Central\b', 'RingCentral'), (r'\bCheq\b', 'CHEQ')]
-GOOGLE = {'GA4', 'Google Ads', 'Floodlight'}
+GOOGLE = {'GA4', 'Google Ads', 'Floodlight', 'Google'}
 
 # ---------------------------------------------------------------- type codes
 TAG_TYPES = {'html': 'Custom HTML', 'img': 'Custom Image', 'gaawe': 'GA4 Event', 'googtag': 'Google Tag', 'gaawc': 'GA4 Config',
@@ -109,8 +109,8 @@ JUNK = {'', 'undefined', 'true', 'false', 'null', '0', '1', '.*', 'none', 'no', 
 VAR_PREFIX += sorted(set(VAR_CODE.values()) - set(VAR_PREFIX))
 
 # ---------------------------------------------------------------- re-runs: names already in the standard format
-VENDOR_NAMES = sorted({v for v, _ in VENDORS} | {'Utility', 'Consent', 'Snapchat'}, key=len, reverse=True)
-TYPE_WORDS = sorted(set(TAG_TYPE_SHORT.values()) | {'Template', 'Tag', 'HTML'}, key=len, reverse=True)
+VENDOR_NAMES = sorted({v for v, _ in VENDORS} | {'Utility', 'Consent', 'Snapchat', 'Google'}, key=len, reverse=True)
+TYPE_WORDS = sorted(set(TAG_TYPE_SHORT.values()) | {'Template', 'Tag', 'HTML', 'Image'}, key=len, reverse=True)
 STD_TAG = re.compile(r'^(' + '|'.join(map(re.escape, VENDOR_NAMES)) + r') - (' + '|'.join(map(re.escape, TYPE_WORDS)) + r')(?: - |$)')
 STD_TRIG = re.compile(r'^(?:Exclude - )?(?:[^-]{2,40}? - )?(?:Consent Initialization|Initialization|' + '|'.join(sorted(set(TRIG_CODE.values()) | set(OLD_TRIG_CODES), key=len, reverse=True)) + r') - ')  # [Vendor - ]Type - 
 NUM_SUFFIX = re.compile(r'\s*\(\d+\)$')
@@ -136,7 +136,7 @@ def tc_word(x):
 
 def title_case(s):
     """'Sign up for alert - add to cart (opt in)' -> 'Sign Up For Alert - Add To Cart (opt in)': text inside brackets is kept as written"""
-    s = str(s).replace('\u2013', '-').replace('\u2014', '-')
+    s = str(s).replace('–', '-').replace('—', '-')
     out = []
     for part in re.split(r'(\([^()]*\))', s):
         if part.startswith('(') and part.endswith(')'): out.append(part)
@@ -259,6 +259,7 @@ CONSENT_TAIL = re.compile(r'(?:(?:^|\s*-\s*)(?:MKT|ANL|FUNC))+$')
 def std_core(old, kind):
     """strip the parts this script adds, so a renamed file renamed again gives the same names"""
     s = NUM_SUFFIX.sub('', str(old)).strip()
+    if kind == 'tag': s = re.sub(r'^([^-]{1,39}[^-\s])- (?=\S)', r'\1 - ', s)
     if kind == 'tag':
         m = STD_TAG.match(s)
         if m: s = s[m.end():]
@@ -304,6 +305,7 @@ def std_tag_kept(old, new, vendor):
 
 def std_tag_name(name):
     """an older standard tag name brought up to date: HTML -> cHTML, no consent ending"""
+    name = re.sub(r'^([^-]{1,39}[^-\s])- (?=\S)', r'\1 - ', str(name))
     s = re.sub(r'^([^-]{2,40}?) - (?:HTML|cHTML)(?= - |$)', lambda m: m.group(1) + ' - ' + TAG_TYPE_SHORT['html'], str(name))
     return re.sub(r'\s*-\s*(?:MKT|ANL|FUNC)(?=\s*-|\s*\(\d+\)$|$)', '', s).strip()
 
@@ -456,7 +458,7 @@ def merge_identical(cv):
 
 # ---------------------------------------------------------------- helpers
 def norm(s):
-    s = str(s).replace('\u2013', '-').replace('\u2014', '-')   # long dashes count as '-'
+    s = str(s).replace('–', '-').replace('—', '-')   # long dashes count as '-'
     s = re.sub(r'\s*\|\s*(?![^()]*\))', ' - ', str(s)).replace(' > ', ' - ')  # '|' inside (...) is kept
     for a, b in NORM:
         s = re.sub(a, b, s)
@@ -726,7 +728,7 @@ def set_vendors(custom):
         VENDOR_RX.append((name, re.compile('|'.join(map(word_rx, words)), re.I)))
         ALIASES[name] = list(dict.fromkeys(ALIASES.get(name, []) + words))
     VENDOR_RX.extend(BASE_VENDOR_RX)
-    VENDOR_NAMES = sorted({v for v, _ in VENDOR_RX} | {'Utility', 'Consent', 'Snapchat'}, key=len, reverse=True)
+    VENDOR_NAMES = sorted({v for v, _ in VENDOR_RX} | {'Utility', 'Consent', 'Snapchat', 'Google'}, key=len, reverse=True)
     STD_TAG = re.compile(r'^(' + '|'.join(map(re.escape, VENDOR_NAMES)) + r') - (' + '|'.join(map(re.escape, TYPE_WORDS)) + r')(?: - |$)')
 
 RULES = {}
@@ -741,7 +743,7 @@ def set_rules(r):
     words = list(dict.fromkeys([w.strip() for w in DEFAULT_RULES['removeWords'] + list(r.get('removeWords') or []) if str(w).strip()]))
     RULES.clear(); RULES.update({'labels': lab, 'folders': fol, 'removeWords': words})
     TAG_TYPE_SHORT['html'] = lab['html']; TAG_TYPE_SHORT['img'] = lab['img']
-    TYPE_WORDS = sorted(set(TAG_TYPE_SHORT.values()) | {lab['template'], 'Template', 'Tag', 'HTML', 'cHTML', 'Image Pixel'}, key=len, reverse=True)
+    TYPE_WORDS = sorted(set(TAG_TYPE_SHORT.values()) | {lab['template'], 'Template', 'Tag', 'HTML', 'cHTML', 'Image Pixel', 'Image'}, key=len, reverse=True)
     pix = '|'.join(map(re.escape, sorted(set(TYPE_WORDS) - {'Tag'}, key=len, reverse=True)))
     STD_ANY = re.compile(r'^([^-]{2,40}?) - (' + pix + r')(?: - |$)')
     STD_UTIL = re.compile(r'^(' + pix + r') - ')
@@ -790,8 +792,8 @@ def main():
     for tg in tags:
         t = tg.get('type', ''); tn = tmpl_name(t)
         tag_type_name[tg['tagId']] = TAG_TYPES.get(t) or (f'Template: {tn}' if tn else t)
-        fixed = {'gaawe': 'GA4', 'googtag': 'GA4', 'gaawc': 'GA4', 'awct': 'Google Ads', 'sp': 'Google Ads', 'gclidw': 'Google Ads', 'awud': 'Google Ads',
-                 'flc': 'Floodlight', 'fls': 'Floodlight', 'baut': 'Microsoft Ads', 'crto': 'Criteo', 'twitter_website_tag': 'X', 'hjtc': 'Hotjar', 'bzi': 'LinkedIn'}.get(t)
+        fixed = {'gaawe': 'GA4', 'googtag': 'GA4', 'gaawc': 'GA4', 'awct': 'Google Ads', 'sp': 'Google Ads', 'gclidw': 'Google', 'awud': 'Google Ads',
+                 'flc': 'Floodlight', 'fls': 'Floodlight', 'baut': 'Microsoft Ads', 'crto': 'Criteo', 'twitter_website_tag': 'Twitter', 'hjtc': 'Hotjar', 'bzi': 'LinkedIn'}.get(t)
         code = ' '.join(all_strings(tg.get('parameter', [])))[:20000]
         mstd = STD_TAG.match(tg['name'])
         many = STD_ANY.match(tg['name']) if not mstd else None
@@ -847,11 +849,18 @@ def main():
         act = strip_words(re.sub(r'\s*-\s*(?:MKT|ANL|FUNC)(?=\s*-|$)', '', act).strip(' -'))   # consent endings live on triggers only
         if t in ('googtag', 'gaawc'): act = re.sub(r'(?i)\bGoogle Tag\s*', '', act).strip(' -')
         act = tidy_tag_action(act)
+        if v != 'Meta': act = re.sub(r'\bPageView\b', 'Page View', act)
         typ = 'Pixel' if t.startswith('cvt_') and re.search(r'\bpixel\b', tmpl_name(t), re.I) else \
             RULES['labels']['template'] if t.startswith('cvt_') or t == 'awct' else TAG_TYPE_SHORT.get(t, 'Tag')  # a pixel template (Snap Pixel) is a Pixel
         if t.startswith('cvt_') and re.search(r'consent mode', tmpl_name(t) + ' ' + tg['name'], re.I) and v in ('Consent', 'GA4', 'Utility'):
             mode = 'Update' if re.search(r'update', tg['name'] + ' ' + ' '.join(all_strings(tg.get('parameter', []))), re.I) and not re.search(r'default', tg['name'], re.I) else 'Default'
             new_tag[tg['tagId']] = [f"Consent Mode - {RULES['labels']['template']} - {mode}", 'config', old_rest]; continue
+        if v == 'Awin' and (t == 'awj' or (t.startswith('cvt_') and re.search(r'master|journey', tmpl_name(t), re.I))):
+            new_tag[tg['tagId']] = ['Awin - Master (journey)', 'config', old_rest]; continue
+        if v == 'Awin' and t.startswith('cvt_') and act == 'Consent Signals':
+            new_tag[tg['tagId']] = ['Awin - Consent Signals', 'config', old_rest]; continue
+        if v == 'CHEQ' and t == 'img':
+            new_tag[tg['tagId']] = [f"CHEQ - Image - {act or 'All Pages'}", 'config', old_rest]; continue
         if v == 'Utility':  # no vendor found: the old name's first part is the vendor ('Hearst - cHTML - Add To Cart')
             first, _, more = act.partition(' - ')
             name = (f'{first} - {typ} - {more}' if more else f'{act} - {typ}') if act else typ
@@ -1196,7 +1205,7 @@ def main():
     for k, v in new_trig.items(): v[0] = title_case(v[0])
     for k, v in new_var.items():
         t = var_type.get(k, '')
-        if t in RAW_VAR or (t == 'u' and params(var_by_id[k]).get('queryKey')) or (t == 'aev' and params(var_by_id[k]).get('attribute')): v[0] = v[0].replace('\u2013', '-')
+        if t in RAW_VAR or (t == 'u' and params(var_by_id[k]).get('queryKey')) or (t == 'aev' and params(var_by_id[k]).get('attribute')): v[0] = v[0].replace('–', '-')
         else: v[0] = title_case(v[0])
     for items in (new_tag, new_trig, new_var):
         for v in items.values(): v[0] = safe_name(v[0])
