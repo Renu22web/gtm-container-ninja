@@ -1167,7 +1167,7 @@ def main():
         for k, it in items.items():  # reference names (Myprotein / Lookfantastic) for set-ups the brand library did not name
             f = fps[kind][k]; r_ = (REF.get(kind) or {}).get(fnv(f))
             if it[1] in ('override', 'library') or not r_ or n_fp[f] > 1: continue
-            cands = dict(x.split('|', 1) for x in r_.split('	'))
+            cands = dict(x.split('|', 1) for x in r_.split('\t'))
             own = {'GTM-TLLKQLXB': 'MP', 'GTM-NHWTTFSL': 'LF'}.get(brand_id)
             if own: src_, rname = (own, cands[own]) if own in cands else ('*', cands.get('*', ''))   # Myprotein / Lookfantastic: their own names
             else:
