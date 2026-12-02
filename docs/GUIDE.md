@@ -109,7 +109,7 @@ Each feature below says what it does, how it works, and shows an example.
 
 **What:** nothing is said twice in a name.
 
-**Example:** `WL - DY - All pages except PDP - Dynamic Yield` → `Dynamic Yield - WL - All pages except PDP`.
+**Example:** `WL - DY - All pages except PDP - Dynamic Yield` → `WL - All Pages Except PDP`.
 
 ### 4.5 Consent check
 
