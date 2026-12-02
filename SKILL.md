@@ -72,41 +72,55 @@ The page exports the same files (Brand library, My vendors, Team rules, Fix list
 | GTM: "template_data: Missing section ___INFO___" | Import check flags templates with no code (export the container again). The page's sample container is importable. |
 | Exclude names only showed the value (`Exclude - CE - CN`, `Exclude - CE - .cn`) | The variable tested is added: `Exclude - CE - Visitor Location - CN`, `Exclude - CE - url - .cn`. |
 | Snapchat tags named `Snapchat - Template - …` | Pixel templates use the type `Pixel`: `Snapchat - Pixel - Add To Cart`, `Snapchat - Pixel - Pageview`. |
+| Names had mixed case (`Add to cart`, `Product page US`, `CJS - Main domain`) | **Title Case everywhere**, every word with a capital first letter (`Add To Cart`, `Sign Up For Alert`, `Out Of Stock`). Codes, keys and acronyms stay as written (`ecom_event`, `optanonConsentUpdated`, `DC-4506810`, `GA4`); text in brackets stays as written (`(app)`, `(en_GB)`, `(opt in)`); `Id` → `ID`. DLV, cookie, JS variable, URL query, event data and element-attribute names keep their key exactly. |
+| Pixel events from code kept as written (`Criteo - cHTML - viewBasket`, `Meta - cHTML - AddToCart`, `ChatGPT Ads - cHTML - items_added`) | Written in words: `View Basket`, `Add To Cart`, `Items Added`; `ATC` → `Add To Cart`, `Cat Page` → `Category Page`, `App (add_to_cart)` → `Add To Cart (app)`; the same words twice only once (`Page View - page_view` → `Page View`). Meta base + PageView → `Meta - cHTML - PageView`. |
+| Trigger codes `CLICK`, `VIS`, `HIST`, `SCROLL`, `TIMER`, `Consent Initialization` | `CAE - Click`, `EV`, `History Change`, `Scroll`, `Timer`, `CI`; Exclude click triggers are `Exclude - Click - …`. Earlier codes are still read on a re-run. |
+| Trigger action taken from the old name | **Read from the set-up first** – the raw event name, then the sub-event, page and locale conditions: `CE - ecom_event (add_to_cart)`, `CE - custom_event - Sign Up`, `Xandr - WL - Page Category - Product (US only) - MKT`, `Exclude - CE - TikTok ID Undefined`. The old name is used only when the set-up says nothing readable. |
+| A re-run changed names the user had already fixed by hand | On a renamed file (re-run), a trigger or tag name already in the format with the same type (same vendor, or no vendor) keeps the user's words – only Title Case is applied. |
+| `CHEQ - cHTML - ViewContent`, `Microsoft Ads - cHTML - … Baidu Tongji UET`, `Consent - Template - Consent Mode - Default` | `CHEQ - cHTML - TikTok` (the platform it guards), `Baidu - cHTML - …`, `Consent Mode - Template - Default` / `Update`. Google Ads conversions add what they count: `Google Ads - Template - Conversion - 1067408938 - Add To Cart`, `… - YouTube Microconversion - 735897452 - Add To Cart`. |
+| Variables `LT - TikTok - ID`, `URL - Url`, `AEV - Attribute`, `DOM – Marketing Consent Value` | `LT - TikTok ID`, `URL - Full URL` (`URL - Host (Strip www.)`), `AEV - Element Attribute - data-e2e`, `DOM - Marketing Consent Value` (long dashes become ` - `). |
 | Import showed renames as Deleted + Added | Documented: GTM import matches by name; use the rename-in-place script to see *Modified*. |
 
 ## Naming convention
 
 Every name says what kind of item it is and what it does. Separator is always ` - `. Vendor names are fixed: Meta (not Facebook), TikTok, Awin, Contentsquare, Floodlight, CHEQ, Microsoft Ads, X (not Twitter), RTB House, Dynamic Yield, TTD, Xandr. Consent endings `MKT` (marketing), `ANL` (analytics), `FUNC` (functional) are used on **triggers only, never on tags**.
 
+**Text case – Title Case, every word with a capital first letter** (tags, triggers and every variable except the key-named ones):
+- `Add To Cart`, `Sign Up For Alert`, `Out Of Stock`, `WL - Page View Add To Cart` – small words (to, of, for, and…) get a capital too.
+- Kept exactly as written: codes and raw names with `_`, `.`, digits or inner capitals (`ecom_event`, `optanonConsentUpdated`, `OneTrustGroupsUpdated`, `DC-4506810`), acronyms (`GA4`, `PDP`, `URL`), and **text in brackets** (`(app)`, `(en_GB)`, `(opt in)`, `(brand name)`). `Id` becomes `ID`.
+- Variables named after a key keep the key exactly: `DLV - ecommerce.value`, `COOKIE - _dyid`, `JSV - navigator.userAgent`, `URL - Query - utm_source`, `ED - consent_given`, `AEV - Element Attribute - data-e2e`.
+
 ### Tags – `Vendor - Tag type - Action`
 
 - **Vendor** first, then the **tag type**, then the **action** (what the tag does). No consent ending on a tag – the consent lives in its trigger.
 - **Tag types:** `cHTML` (Custom HTML – never "HTML"), `Image Pixel`, `Template` (custom templates and the Google Ads conversion tag), `Event` (GA4), `Google Tag`, `Remarketing`, `Conversion Linker`, `Counter` / `Sales` (Floodlight), `UET`, `OneTag`, `Pixel` (Pinterest, and any template whose name contains "Pixel", e.g. Snap Pixel → `Snapchat - Pixel - Add To Cart`, never `Snapchat - Template - …`).
 - **Action** comes from the tag itself first (GA4 event name, the pixel's track call, Criteo's event, the Listrak call, the Google Ads conversion ID), the old name only as a fallback.
-- **GA4 actions are written in words:** first letter of each word capital, no underscores, small words (to, and, of, for…) lower case: `add_to_cart` → `GA4 - Event - Add to Cart`. Never "Events", "errors", "ecom_event", "elysiumEvent" or an event name in brackets. A generic `errors` event is named from its `type` parameter (`GA4 - Event - Page Not Found`).
+- **GA4 actions are written in words:** first letter of every word capital, no underscores: `add_to_cart` → `GA4 - Event - Add To Cart`. Never "Events", "errors", "ecom_event", "elysiumEvent" or an event name in brackets. A generic `errors` event is named from its `type` parameter (`GA4 - Event - Page Not Found`).
+- **Pixel / code events are written in words too:** `viewBasket` → `View Basket`, `AddToCart` → `Add To Cart`, `PageVisit` → `Page Visit`, `items_added` → `Items Added`, `ATC` → `Add To Cart`, `Cat Page` → `Category Page`. Brand words with inner capitals stay (`OneTrust`, `RingCentral`, `bvReviews`, `SponsoredAdsBannerRendered`), and Meta's `PageView` stays as written. App-only tags put `(app)` last: `Content Square App (add_to_cart)` → `Contentsquare - cHTML - Add To Cart (app)`, `App Base tag` → `Base Tag (app)`. Words said twice are written once (`Page View - page_view` → `Page View`).
 - **No vendor found:** never "Utility" – the first part of the old name is the vendor and `cHTML` goes after it: `Hearst - Add To Cart` → `Hearst - cHTML - Add To Cart`; a one-part name becomes `<name> - cHTML` (`Humankind - cHTML`).
 - **Agency names** (iCrossing) are never kept: `Floodlight - Counter - iCrossing - Blog` → `Floodlight - Counter - Blog`.
 
 | Variation | Format | Example |
 | --- | --- | --- |
-| GA4 event | `GA4 - Event - <Event In Words>` | `GA4 - Event - Add to Cart`, `GA4 - Event - View Item List` |
+| GA4 event | `GA4 - Event - <Event In Words>` | `GA4 - Event - Add To Cart`, `GA4 - Event - View Item List`, `GA4 - Event - Page View` |
 | GA4 event sent from a variable | `GA4 - Event - <group>` | `GA4 - Event - Ecommerce Events` |
-| GA4 configuration | `GA4 - Google Tag - Configuration` | `GA4 - Google Tag - Configuration` |
-| Google Ads conversion (built-in tag) | `Google Ads - Template - Conversion - <conversion ID>` | `Google Ads - Template - Conversion - 1072666629` |
+| GA4 configuration | `GA4 - Google Tag - Configuration[ - <tag ID>]` | `GA4 - Google Tag - Configuration`, `GA4 - Google Tag - Configuration - DC-4506810` ("Google Tag" is never repeated in the action) |
+| Google Ads conversion (built-in tag) | `Google Ads - Template - Conversion - <conversion ID> - <what it counts>` (from the old name) | `Google Ads - Template - Conversion - 1067408938 - Add To Cart`, `Google Ads - Template - YouTube Microconversion - 735897452 - Add To Cart` |
 | Google Ads conversion (Custom HTML) | `Google Ads - cHTML - Conversion - <conversion ID>` | `Google Ads - cHTML - Conversion - 1009160399` |
 | Google Ads remarketing | `Google Ads - Remarketing - <page / event>` · `Google Ads - cHTML - Remarketing - <what>` | `Google Ads - Remarketing - View Item`, `Google Ads - cHTML - Remarketing - All Pages - SEM` |
 | Google Ads linker | `Google Ads - Conversion Linker` | `Google Ads - Conversion Linker` |
 | Floodlight | `Floodlight - Counter - <activity>` · `Floodlight - Sales - <activity>` | `Floodlight - Counter - Blog` |
-| Pixel base / set-up tag | `<Vendor> - cHTML - Base` | `TikTok - cHTML - Base` |
-| Pixel event | `<Vendor> - cHTML / Template - <VendorEventName>` | `Meta - cHTML - AddToCart`, `TikTok - cHTML - Conversion` |
-| Criteo | `Criteo - cHTML - <Criteo event>` (`viewPage` = All pages, `trackTransaction` = trackTransaction (Conversion)) | `Criteo - cHTML - viewBasket`, `Criteo - cHTML - trackTransaction (Conversion)` |
-| Contentsquare | `Contentsquare - cHTML - <action from the old name>` – the `_uxa` command (trackPageview, setPIISelectors, trackDynamicVariable, ec, setOption) is never used as the action | `Content Square - Add to Cart Popup Dismissed` → `Contentsquare - cHTML - Add to Cart Popup Dismissed`, `Content Square App Base tag` → `Contentsquare - cHTML - App Base tag` |
+| Pixel base / set-up tag | `<Vendor> - cHTML - Base` (init only) · `Meta - cHTML - PageView` (init + PageView) | `TikTok - cHTML - Base`, `Meta - cHTML - PageView` |
+| Pixel event | `<Vendor> - cHTML / Template / Pixel - <Event In Words>` | `Meta - cHTML - Add To Cart`, `Reddit - cHTML - Page Visit`, `Snapchat - Pixel - View Content`, `TTD - Template - Add To Cart` |
+| Criteo | `Criteo - cHTML - <Criteo event in words>` (`viewPage` = All pages, `trackTransaction` = trackTransaction (Conversion)) | `Criteo - cHTML - View Basket`, `Criteo - cHTML - trackTransaction (Conversion)` |
+| CHEQ | `CHEQ - cHTML - <platform it guards>` (found in the code) | `CHEQ - cHTML - Meta`, `CHEQ - cHTML - TikTok` |
+| Contentsquare | `Contentsquare - cHTML - <action from the old name>` – the `_uxa` command (trackPageview, setPIISelectors, trackDynamicVariable, ec, setOption) is never used as the action | `Content Square - Add to Cart Popup Dismissed` → `Contentsquare - cHTML - Add To Cart Popup Dismissed`, `Content Square App Base tag` → `Contentsquare - cHTML - Base Tag (app)` |
 | Listrak | `Listrak - cHTML - <action>` | `Listrak - cHTML - Product Browse`, `Listrak - cHTML - Email Capture` |
 | Image pixel | `<Vendor> - Image Pixel - <What>` | `Awin - Image Pixel - Conversion` |
 | Awin | `Awin - Template - MasterTag` · `Awin - Template - Consent Signals` · `Awin - cHTML - Conversion` | `Awin - cHTML - Conversion` |
-| Consent | `Consent - <Tag type> - <what>` | `Consent - Template - Consent Mode - Default` |
+| Consent | `Consent - <Tag type> - <what>` · Consent Mode template: `Consent Mode - Template - Default` / `Update` | `Consent - cHTML - OneTrust - Consent Updated`, `Consent Mode - Template - Default` |
 | No vendor found | `<first part of old name> - cHTML - <rest>` | `Hearst - cHTML - Add To Cart`, `Narrativ - cHTML - All Pages` |
-| Duplicate set-up | numbered `(2)`, highlighted red | `Meta - cHTML - AddToCart (2)` → delete after re-pointing |
+| Duplicate set-up | numbered `(2)`, highlighted red | `Meta - cHTML - Add To Cart (2)` → delete after re-pointing |
 
 **Brand-specific actions** that cannot be read from the code (for example which Listrak `Signup.SetValue` tag is Email and which is SMS, or `Dynamic Yield - cHTML - View Item` for a context-update tag) go in that brand's `overrides.csv` (`Item,Old name,New name`). The *Old name* can be the tag's current name **or** the standard name the script would give it, so one overrides file keeps working when the export is renamed again. Keep one overrides file per brand and re-use it on every run.
 
@@ -114,22 +128,33 @@ Every name says what kind of item it is and what it does. Separator is always ` 
 
 | Code | Trigger type | Example |
 | --- | --- | --- |
-| CE | Custom Event | `CE - purchase`, `Meta - CE - ecom_event (add_to_cart) - MKT` |
-| PV | Page View | `PV - All Pages`, `Awin - PV - Checkout Complete - Site Only` |
-| DOM / WL | DOM Ready / Window Loaded | `RTB House - WL - Home Page - MKT` |
-| CLICK / LINK | All Elements / Just Links click | `Listrak - CLICK - Contact Preferences case - MKT` |
-| VIS | Element Visibility | `VIS - RingCentral_Icon_Viewed` |
-| FORM, HIST, TIMER, SCROLL, YT, JSERR | other auto-event types | `SCROLL - 50` |
-| TG | Trigger Group | `TG - No marketing consent then consent` |
-| written in full | Initialization / Consent Initialization | `Dynamic Yield - Initialization - All Pages`, `Consent Initialization - All Pages` |
-| Exclude | used only as an exception (blocking) trigger | `Exclude - CE - Visitor Location - CN`, `Exclude - CE - url - .cn` |
+| CE | Custom Event | `CE - ecom_event (add_to_cart)`, `CE - custom_event - Sign Up`, `CE - optanonConsentUpdated - MKT`, `CE - gtm_consent_default - Page Category - Home` |
+| PV | Page View | `PV - All Pages`, `PV - No Consent` |
+| DOM / WL | DOM Ready / Window Loaded | `DOM - Page Category - Home - MKT`, `Xandr - WL - Page Category - Product (US only) - MKT`, `WL - Locale (US only) - MKT` |
+| CAE - Click | All Elements click | `Listrak - CAE - Click - Click Text - Newsletter Signup - MKT`, `CAE - Click - Email` |
+| LINK | Just Links click | `LINK - Social Outbound Click` |
+| EV | Element Visibility | `EV - RingCentral_Icon_Viewed` |
+| History Change | History Change | `Contentsquare - History Change - User Agent - ecom_whitelabel_app` |
+| Scroll / Timer | Scroll Depth / Timer | `Line - Scroll - 50`, `Line - Timer - 10 Seconds` |
+| YT | YouTube Video (action starts `Youtube Video`) | `YT - Youtube Video`, `YT - Youtube Video - ACM` |
+| FORM, JSERR | Form Submission / JS Error | `FORM - Newsletter` |
+| TG | Trigger Group | `TG - No Initial Consent For PV Then Consent` |
+| Initialization / CI | Initialization / Consent Initialization | `CHEQ - Initialization - All Pages`, `CI - OneTrust - Pop Up (opt in) CDN` |
+| Exclude | used only as an exception (blocking) trigger | `Exclude - CE - TikTok ID Undefined`, `Exclude - CE - Locale (en_GB)`, `Exclude - Click - …` |
 
 - **Vendor** first when every tag that uses the trigger (directly or through a trigger group) belongs to one vendor – also vendors not in the built-in list (`Hearst`, `Narrativ`, `Spotx and Hulu`…). Google (GA4, Google Ads, Floodlight), consent and no-vendor triggers have no vendor part. If the action would be only the vendor's name, the vendor part is left out (`VIS - RingCentral_Icon_Viewed`, not `RingCentral - VIS - RingCentral`).
-- **Action comes from the old name first.** The old name's own words are kept and only fitted into the format: prefixes such as "OT Performance", "OT Marketing", "CE", "Event" and "Trigger" are removed, nothing else is reworded (`OT Performance - Add to Wishlist` → `Contentsquare - CE - Add to Wishlist - ANL`; `OT Performance - Event - ATC Modal closed` → `Contentsquare - CE - ATC Modal closed - ANL`; `OT Marketing - RTB House Product Page Trigger` → `RTB House - CE - Product Page - MKT`). Raw event names in the old name stay as written (`ecom_event (add_to_cart)`, `sponsoredAdsBannerRendered`).
-- Only when the old name says nothing (empty, "Trigger", "Custom Event", "Copy of …", "New trigger") is the action built from the configuration: the event name plus the first page/event condition (`ecom_event (add_to_cart)`).
+- **Action is read from the set-up first**, in this order (each part joined with ` - `):
+  1. **Custom Event:** the event name exactly as in the trigger (`ecom_event`, `optanonConsentUpdated`, `OneTrustGroupsUpdated`, `elysiumEvent`, `gtm_consent_default`, `PageLoad`, `productView`).
+  2. **Sub-event** (a condition on event_name / eventAction / eventCategory): a GA4 ecommerce event goes **in brackets, as written** – `CE - ecom_event (add_to_cart)`, `CE - ecom_event (view_item)`; any other value is added in words – `CE - custom_event - Sign Up`, `CE - elysiumEvent - Filter Applied`.
+  3. **Page / URL condition** (one): `<Variable> - <Value>` – `Page Category - Home`, `Page Path - Basket`, `Click Text - Newsletter Signup`, `User Agent - ecom_whitelabel_app` (values with `_` stay raw; paths and patterns too complex to read are left out).
+  4. **Locale** last, in brackets: `(US only)`, `(GB only)`, `(zh_CN only)`; on its own `Locale (US only)`.
+  5. **Undefined checks:** `fbclid Is Not Undefined`, `TikTok ID Undefined`. Conditions that only switch the tag on (the vendor's ID / account / merchant variable is not undefined, "is enabled" flags) are not named.
+  - Nothing readable in the set-up → the old name's words are used, in Title Case, with "OT Performance", "OT Marketing", "CE", "Event", "Trigger" removed; with a Custom Event the event name goes first: `Product Out of Stock` (event `productView`) → `CE - productView - Out Of Stock`; `Loyalty sign up` (event `customEvent`) → `Listrak - CE - customEvent - Loyalty Sign Up`. Page View / DOM / WL / CI with no condition → `All Pages`.
+  - The variable is named in words without its type prefix: `{{DLV - pageCategory}}` → `Page Category`, `{{DLV - visitorLocation}}` → `Visitor Location`, `{{LT - TikTok - ID}}` → `TikTok ID`, `{{DLV - pageAttributes.0.locale}}` → `Locale`.
 - **No repeated words:** the vendor name (and its aliases: DY, FB, Facebook, AWin…), the trigger type, consent words and any segment already in the name are removed from the action. `CE - ecom_event (view_item) - MKT - ecom_event - view_item` → `CE - ecom_event (view_item) - MKT`; `WL - DY - All pages except PDP - Dynamic Yield` → `Dynamic Yield - WL - All pages except PDP`; `CE - sponsoredAdsBannerRendered - Criteo` → `Criteo - CE - sponsoredAdsBannerRendered`.
 - **Consent** (`MKT`, `ANL`, `FUNC`) always last, only when a condition really tests consent. "OT", "OT Marketing", "OT Performance" and "OneTrust Marketing consent" are never kept. A trigger whose old name implied consent but has no consent condition gets the plain name (`OT - Awin Site Only` → `Awin - WL - Site only`) and is highlighted amber.
-- **Exclude triggers** name what they test and the value: `Exclude - <code> - <variable tested> - <value>` (`{{Visitor Location}} equals CN` → `Exclude - CE - Visitor Location - CN`; `{{url}} contains .cn` → `Exclude - CE - url - .cn`; `Page Category contains blog` → `Exclude - PV - Page Category - Blog`). The variable is named as it was called in the container (type prefixes such as DLV removed); the event name of a Custom Event is never added as "event". When the value says nothing on its own (true, no, a regex), only the variable and value are written (`Exclude - CE - Listrak - Merchant ID no`). Backslashes from regex values are dropped. A re-run keeps Exclude names made by an earlier run.
+- **Exclude triggers** name what they test and the value, with the same reading as above (event name first when it is not "all events"): `Exclude - <code> - [<event> - ]<variable tested> - <value>` (`{{Visitor Location}} equals CN` → `Exclude - CE - Visitor Location - CN`; `{{LT - TikTok - ID}} equals undefined` → `Exclude - CE - TikTok ID Undefined`; locale → `Exclude - CE - Locale (en_GB)`; `{{Marketing Cookies Allowed}} matches true|granted` → `Exclude - CE - Marketing Cookies Allowed (true / granted)`; a true/false flag → `Is China`, `Debug Mode False`). Click exclusions use `Exclude - Click - …`, link exclusions `Exclude - Links - …`. The variable is named as it was called in the container (type prefixes such as DLV removed); the event name of a Custom Event is never added as "event". When the value says nothing on its own (true, no, a regex), only the variable and value are written (`Exclude - CE - Listrak - Merchant ID no`). Backslashes from regex values are dropped. A re-run keeps Exclude names made by an earlier run.
+- **Re-run keeps the user's words:** on a file that was already renamed, a trigger whose name is already in the format with the same type – same vendor or no vendor (the user may have removed it), and no consent ending the set-up does not have – is kept as it is, only in Title Case. So names fixed by hand (`CE - OneTrustGroupsUpdated - Category (brand name)`, `WL - All Pages Except PDP`) survive the next run.
 - **Shared triggers:** a trigger used by tags of several vendors is `Trigger type - Action - Consent` – no vendor in front and no vendor name anywhere in the action (`PV - All Pages - for GA4` → `PV - All Pages`; `CE - ecom_event (add_to_cart) - Add To Cart for GA4` → `CE - ecom_event (add_to_cart)`). The consent ending stays when a condition tests consent (`CE - purchase - MKT`).
 - `CE - OneTrustGroupsUpdated - DY - OneTrustConsent - MKT`, used only by Dynamic Yield → `Dynamic Yield - CE - OneTrustGroupsUpdated - OneTrustConsent - MKT`.
 
@@ -142,15 +167,15 @@ Every name says what kind of item it is and what it does. Separator is always ` 
 | TPL | any custom-template variable | purpose | `Template - Marketing Cookies Allowed` → `TPL - Marketing Cookies Allowed` |
 | CONST | Constant | purpose | `CONST - TikTok ID` |
 | COOKIE | 1st-party cookie | the cookie name | `COOKIE - _dyid` |
-| URL | URL | component / query key | `URL - Path`, `URL - Query - utm_source` |
-| LT / RT | Lookup / RegEx table | purpose | `LT - Awin Account ID` |
-| AEV | Auto-event | variable type | `AEV - Element` |
+| URL | URL | component / query key | `URL - Full URL`, `URL - Path`, `URL - Host (Strip www.)`, `URL - Query - utm_source` |
+| LT / RT | Lookup / RegEx table | purpose (`<X> - ID` → `<X> ID`) | `LT - Awin Account ID`, `LT - TikTok ID`, `RT - Platform Split` |
+| AEV | Auto-event | variable type / attribute | `AEV - Element`, `AEV - Element Attribute - data-e2e` |
 | JSV | JavaScript variable | the global name | `JSV - window.start.customer.email` |
 | DOM | DOM element | purpose | `DOM - Marketing Consent Value` |
 | ED | Event Data (sGTM) | key path | `ED - consent_given` |
 | REF, CEV, UNDEF, UPD, GTES, GAS | referrer, custom event, undefined, user-provided data, event settings, GA settings | purpose | `GTES - GA4 Event Settings` |
 
-Built-in variables are never renamed. Template and Custom JS consent variables are both kept and only renamed, never swapped.
+All variables except the key-named ones (DLV, COOKIE, JSV, URL query, ED, element attribute) are in Title Case: `CJS - Main domain` → `CJS - Main Domain`, `LT - hashed email` → `LT - Hashed Email`. Long dashes (`–`) become ` - `. Built-in variables are never renamed. Template and Custom JS consent variables are both kept and only renamed, never swapped.
 
 ## Same names in every brand – `--library`
 
@@ -278,6 +303,7 @@ VENDORS = [
     ('Snapchat', r'snapchat|snaptr|sc-static\.net|\bsnap pixel'),
     ('Criteo', r'criteo|sponsoredads'),
     ('RTB House', r'rtb ?house|creativecdn'),
+    ('Baidu', r'baidu'),   # before Microsoft Ads: Baidu Tongji code says 'UET' too
     ('Microsoft Ads', r'microsoft (ads|advertising)|\bbing\b|\buetq\b|bat\.bing|\buet\b'),
     ('X', r'twitter|\btwq\(|ads-twitter|static\.ads-twitter'),
     ('Reddit', r'reddit|\brdt\('),
@@ -297,8 +323,8 @@ VENDORS = [
     ('Taboola', r'taboola'), ('Outbrain', r'outbrain'), ('Quantcast', r'quantcast'), ('Yahoo', r'yahoo'),
     ('AppsFlyer', r'appsflyer'), ('Kelkoo', r'kelkoo'), ('A8', r'\ba8\b'), ('Lunio', r'lunio'), ('UniDays', r'unidays'),
     ('Rokt', r'rokt'), ('Attentive', r'attentive'), ('Provenance', r'provenance'), ('Flixmedia', r'flixmedia|flix'),
-    ('Qubit', r'qubit'), ('Yandex', r'yandex'), ('Baidu', r'baidu'), ('LiveRamp', r'liveramp'), ('AB Tasty', r'ab ?tasty'),
-    ('intent.ly', r'intent\.?ly'), ('Kakao', r'kakao|arttrk'), ('Adobe', r'adobe'),
+    ('Qubit', r'qubit'), ('Yandex', r'yandex'), ('LiveRamp', r'liveramp'), ('AB Tasty', r'ab ?tasty'),
+    ('Intent.ly', r'intent\.?ly'), ('Kakao', r'kakao|arttrk'), ('Adobe', r'adobe'),
 ]
 VENDOR_RX = [(v, re.compile(rx, re.I)) for v, rx in VENDORS]
 BASE_VENDOR_RX = list(VENDOR_RX)
@@ -324,9 +350,9 @@ TAG_TYPES = {'html': 'Custom HTML', 'img': 'Custom Image', 'gaawe': 'GA4 Event',
              'awct': 'Google Ads Conversion', 'sp': 'Google Ads Remarketing', 'gclidw': 'Conversion Linker', 'awud': 'Google Ads User Data',
              'flc': 'Floodlight Counter', 'fls': 'Floodlight Sales', 'baut': 'Microsoft UET', 'crto': 'Criteo OneTag', 'pntr': 'Pinterest',
              'twitter_website_tag': 'X Base', 'hjtc': 'Hotjar', 'bzi': 'LinkedIn Insight'}
-TRIG_CODE = {'PAGEVIEW': 'PV', 'DOM_READY': 'DOM', 'WINDOW_LOADED': 'WL', 'CUSTOM_EVENT': 'CE', 'CLICK': 'CLICK', 'LINK_CLICK': 'LINK',
-             'ELEMENT_VISIBILITY': 'VIS', 'FORM_SUBMISSION': 'FORM', 'HISTORY_CHANGE': 'HIST', 'JS_ERROR': 'JSERR', 'TIMER': 'TIMER',
-             'SCROLL_DEPTH': 'SCROLL', 'YOU_TUBE_VIDEO': 'YT', 'TRIGGER_GROUP': 'TG', 'INIT': 'INIT', 'CONSENT_INIT': 'CINIT',
+TRIG_CODE = {'PAGEVIEW': 'PV', 'DOM_READY': 'DOM', 'WINDOW_LOADED': 'WL', 'CUSTOM_EVENT': 'CE', 'CLICK': 'CAE - Click', 'LINK_CLICK': 'LINK',
+             'ELEMENT_VISIBILITY': 'EV', 'FORM_SUBMISSION': 'FORM', 'HISTORY_CHANGE': 'History Change', 'JS_ERROR': 'JSERR', 'TIMER': 'Timer',
+             'SCROLL_DEPTH': 'Scroll', 'YOU_TUBE_VIDEO': 'YT', 'TRIGGER_GROUP': 'TG', 'INIT': 'INIT', 'CONSENT_INIT': 'CI',
              'SERVER_PAGEVIEW': 'SPV', 'ALWAYS': 'ALL'}
 VAR_CODE = {'v': 'DLV', 'jsm': 'CJS', 'c': 'CONST', 'k': 'COOKIE', 'u': 'URL', 'smm': 'LT', 'remm': 'RT', 'd': 'DOM', 'j': 'JSV', 'aev': 'AEV',
             'f': 'REF', 'e': 'CEV', 'r': 'RAND', 'vis': 'VIS', 'gas': 'GAS', 'gtes': 'GTES', 'gtcs': 'GTCS', 'uv': 'UNDEF', 'awec': 'UPD',
@@ -335,6 +361,8 @@ TRIG_LABEL = {'PAGEVIEW': 'Page View', 'DOM_READY': 'DOM Ready', 'WINDOW_LOADED'
               'LINK_CLICK': 'Link Click', 'ELEMENT_VISIBILITY': 'Element Visibility', 'FORM_SUBMISSION': 'Form Submit', 'HISTORY_CHANGE': 'History Change',
               'JS_ERROR': 'JS Error', 'TIMER': 'Timer', 'SCROLL_DEPTH': 'Scroll Depth', 'YOU_TUBE_VIDEO': 'YouTube Video', 'TRIGGER_GROUP': 'Trigger Group',
               'INIT': 'Initialization', 'CONSENT_INIT': 'Consent Initialization', 'SERVER_PAGEVIEW': 'Server Page View', 'ALWAYS': 'All Events'}
+EXC_CODE = {'CLICK': 'Click', 'LINK_CLICK': 'Links'}   # Exclude names use the plain word: 'Exclude - Click - ...'
+OLD_TRIG_CODES = ['CLICK', 'VIS', 'HIST', 'TIMER', 'SCROLL', 'CINIT', 'Click', 'Links', 'Link']   # codes of earlier runs, still read on a re-run
 CONSENT_WORD = {'MKT': 'MKT', 'ANL': 'ANL', 'FUNC': 'FUNC'}
 TAG_TYPE_SHORT = {'html': 'cHTML', 'img': 'Image Pixel', 'gaawe': 'Event', 'googtag': 'Google Tag', 'gaawc': 'Config', 'awct': 'Conversion', 'sp': 'Remarketing',
                   'gclidw': 'Conversion Linker', 'awud': 'User Data', 'flc': 'Counter', 'fls': 'Sales', 'baut': 'UET', 'crto': 'OneTag', 'pntr': 'Pixel',
@@ -361,19 +389,138 @@ VAR_PREFIX += sorted(set(VAR_CODE.values()) - set(VAR_PREFIX))
 VENDOR_NAMES = sorted({v for v, _ in VENDORS} | {'Utility', 'Consent', 'Snapchat'}, key=len, reverse=True)
 TYPE_WORDS = sorted(set(TAG_TYPE_SHORT.values()) | {'Template', 'Tag', 'HTML'}, key=len, reverse=True)
 STD_TAG = re.compile(r'^(' + '|'.join(map(re.escape, VENDOR_NAMES)) + r') - (' + '|'.join(map(re.escape, TYPE_WORDS)) + r')(?: - |$)')
-STD_TRIG = re.compile(r'^(?:Exclude - )?(?:[^-]{2,40}? - )?(?:Consent Initialization|Initialization|' + '|'.join(sorted(set(TRIG_CODE.values()), key=len, reverse=True)) + r') - ')  # [Vendor - ]Type - 
+STD_TRIG = re.compile(r'^(?:Exclude - )?(?:[^-]{2,40}? - )?(?:Consent Initialization|Initialization|' + '|'.join(sorted(set(TRIG_CODE.values()) | set(OLD_TRIG_CODES), key=len, reverse=True)) + r') - ')  # [Vendor - ]Type - 
 NUM_SUFFIX = re.compile(r'\s*\(\d+\)$')
 STD_ANY = re.compile(r'^([^-]{2,40}?) - (cHTML|Image Pixel)(?: - |$)')   # '<any vendor> - cHTML - ...' (vendors not in the list)
 STD_UTIL = re.compile(r'^(cHTML|Image Pixel) - ')                     # 'cHTML - <name>' (no vendor)
 AGENCIES = ['iCrossing']                                              # agency names never kept in a tag name
-SMALL_WORDS = {'a', 'an', 'and', 'or', 'of', 'to', 'in', 'on', 'for', 'the', 'by', 'with', 'from', 'at'}
+SMALL_WORDS = set()   # every word starts with a capital ('Add To Cart', 'Sign Up For Alert')
 EVENT_WRAPPERS = r'\b(?:ecom_event|elysiumEvent|custom_event|customEvent|PageLoad)\b'
 
+def split_camel(w):
+    """'viewBasket' -> 'view Basket', 'AddToCart' -> 'Add To Cart'; 4+ humps stay as written (SponsoredAdsBannerRendered)"""
+    w = str(w)
+    if not re.fullmatch(r'[A-Za-z]+', w) or w.isupper() or not re.search(r'[a-z][A-Z]', w): return w
+    parts = re.findall(r'[A-Z]+(?![a-z])|[A-Z]?[a-z]+', w)
+    return w if len(parts) >= 4 or ''.join(parts) != w else ' '.join(parts)
+
+def tc_word(x):
+    """one word in Title Case: plain words get a capital first letter; codes, keys and acronyms stay as written"""
+    if not x or re.search(r'[_.\d/@#:=$*\\|\[\]{}]', x) or (len(x) > 1 and x.isupper()) or re.search(r'[a-z][A-Z]', x): return x
+    if x.lower() == 'id': return 'ID'
+    m = re.search(r'[A-Za-z]', x)
+    return x[:m.start()] + x[m.start()].upper() + x[m.start() + 1:] if m else x
+
+def title_case(s):
+    """'Sign up for alert - add to cart (opt in)' -> 'Sign Up For Alert - Add To Cart (opt in)': text inside brackets is kept as written"""
+    s = str(s).replace('\u2013', '-').replace('\u2014', '-')
+    out = []
+    for part in re.split(r'(\([^()]*\))', s):
+        if part.startswith('(') and part.endswith(')'): out.append(part)
+        else: out.append(re.sub(r'[^\s]+', lambda m: tc_word(m.group(0)), part))
+    return ''.join(out)
+
 def nice(s):
-    """event-style text -> 'Add to Cart': no underscores, first letters capital, small words lower"""
-    w = str(s).replace('_', ' ').split()
-    return ' '.join(x if (len(x) > 1 and x.isupper()) else (x.lower() if i and x.lower() in SMALL_WORDS else x[:1].upper() + x[1:])
-                    for i, x in enumerate(w))
+    """event-style text -> 'Add To Cart': no underscores, camelCase split, every word with a capital first letter"""
+    w = [y for x in str(s).replace('_', ' ').split() for y in (split_camel(x) if split_camel(x).split()[0].lower() in EVENT_VERBS else x).split()]
+    return title_case(' '.join(w))
+
+TAG_WORDS = [(r'(?i)^ATC$', 'Add To Cart'), (r'(?i)\bATC\b(?=\s*\(|$)', 'Add To Cart'), (r'(?i)\bCat Page\b', 'Category Page'),
+             (r'(?i)^Base - PageView$', 'PageView')]
+EVENT_VERBS = {'view', 'add', 'page', 'remove', 'begin', 'complete', 'initiate', 'search', 'sign', 'start', 'select', 'apply', 'submit', 'click',
+               'purchase', 'subscribe', 'contact', 'find', 'schedule', 'customize', 'donate', 'place', 'organic', 'items', 'contents', 'checkout', 'lead'}
+KEEP_TOKENS = {'PageView', 'cHTML'}   # Meta's standard event name stays as written
+
+def tidy_tag_action(act):
+    """tag action: event names from code in plain words ('viewBasket' -> 'View Basket', 'items_added' -> 'Items Added'),
+    'ATC' -> 'Add To Cart', 'App (add_to_cart)' -> 'Add To Cart (app)', the same words said twice only once"""
+    a = str(act)
+    for rx, to in TAG_WORDS: a = re.sub(rx, to, a)
+    a = re.sub(r'(?i)^App\s*\(([^()]+)\)$', lambda m: nice(m.group(1)) + ' (app)', a)
+    a = re.sub(r'(?i)^App (.+)$', lambda m: m.group(1) + ' (app)', a) if re.match(r'(?i)^App Base', a) else a
+    segs, keys = [], []
+    for seg in re.split(r'\s+-\s+', a):
+        words = []
+        for w in re.split(r'(\([^()]*\)|\s+)', seg):
+            if not w or w.isspace() or w.startswith('('): words.append(w); continue
+            if w in KEEP_TOKENS: words.append(w)
+            elif re.fullmatch(r'[a-z]+(?:_[a-zA-Z]+)+', w): words.append(nice(w))
+            elif re.fullmatch(r'[A-Za-z]+', w) and split_camel(w).split()[0].lower() in EVENT_VERBS: words.append(title_case(split_camel(w)))
+            else: words.append(w)
+        seg = re.sub(r'\s{2,}', ' ', ''.join(words)).strip()
+        k = re.sub(r'[\W_]+', '', seg.lower())
+        if seg and k not in keys: segs.append(seg); keys.append(k)
+    return ' - '.join(segs)
+
+GA4_ECOM = {'add_to_cart', 'remove_from_cart', 'view_item', 'view_item_list', 'select_item', 'view_cart', 'begin_checkout', 'add_shipping_info',
+            'add_payment_info', 'purchase', 'refund', 'add_to_wishlist', 'view_promotion', 'select_promotion', 'view_search_results', 'search', 'login', 'sign_up'}
+SUB_EVENT_VAR = re.compile(r'(?i)event.?name|event.?action|event.?category|ecommerce.?event|optanonAction|\baction\b')
+PAGE_VAR = re.compile(r'(?i)page|path|url|host|categor|template|crumb|listpage|search|user.?agent|location|query|referrer|click|utm|gclid|fbclid')
+GATE_VAR = re.compile(r'(?i)\bID\b|\bId\b|account|merchant|pixel|enabled|_used|\bOT\b')
+
+def var_words(l):
+    """'{{DLV - pageCategory}}' -> 'Page Category', '{{LT - TikTok - ID}}' -> 'TikTok ID', '{{DLV - pageAttributes.0.locale}}' -> 'Locale'"""
+    s = norm(strip_prefix(str(l).replace('{', '').replace('}', ''), VAR_PREFIX))
+    if re.search(r'(?i)locale', s): return 'Locale'
+    if re.search(r'(?i)user\s*agent', s): return 'User Agent'
+    if re.fullmatch(r'(?i)url|url - url|full url', s): return 'URL'
+    s = re.sub(r'(?i)^Query - ', 'URL Query - ', s) if re.match(r'(?i)^Query - ', s) else s
+    s = re.sub(r'(?i)\s+-\s+(ID)\b', r' \1', s)
+    if '.' in s and ' ' not in s: s = s.rsplit('.', 1)[-1]
+    return title_case(' '.join(split_camel(w) for w in s.replace('_', ' ').split()))
+
+def value_words(r, keep_raw=False):
+    """a condition value in words, or '' when it is a pattern too complex to read ('^/basket$' -> 'Basket')"""
+    v = str(r).strip()
+    v = re.sub(r'^\^|\$$', '', v).strip()
+    if not v or len(v) > 40 or re.search(r'[\\\[\]()*+?{}]', v): return ''
+    if keep_raw: return v
+    if '|' in v: return ''
+    v2 = v.strip('/')
+    if v2 and '/' not in v2 and '.' not in v2 and re.fullmatch(r'[A-Za-z][A-Za-z -]*', v2): return title_case(re.sub(r'[-_]+', ' ', v2))
+    return v2 if re.fullmatch(r'[\w -]+', v2) else ''
+
+def compose_trigger(conds, t, exc):
+    """(event, [parts]) read from the conditions: 'ecom_event (add_to_cart)', ['Page Category - Home', 'Locale (en_GB)']"""
+    ev, sub, parts, loc, npage = '', '', [], '', 0
+    for c in conds:
+        op, l, r, neg = cond_parts(c)
+        if '_event' in l:
+            if r not in ('.*', '.+') and not neg: ev = re.sub(r'^\^|\$$', '', str(r))
+            continue
+    for c in conds:
+        op, l, r, neg = cond_parts(c)
+        if '_event' in l: continue
+        rv = str(r).strip(); lw = var_words(l)
+        cc = consent_cat(l, r)
+        if cc and not exc: continue                              # consent is the ending, not the action
+        if not sub and not neg and op in ('EQUALS', 'CONTAINS', 'MATCH_REGEX', 'STARTS_WITH') and SUB_EVENT_VAR.search(l) and rv:
+            sub = re.sub(r'^\^|\$$', '', rv); continue
+        if rv.lower() == 'undefined':
+            if not exc and GATE_VAR.search(lw): continue        # 'TikTok ID is not undefined' only switches the tag on
+            parts.append(f'{lw} Is Not Undefined' if (neg != (op not in ('EQUALS', 'CONTAINS', 'MATCH_REGEX'))) else f'{lw} Undefined'); continue
+        if rv.lower() in ('true', 'false') or (cc and exc):
+            if not exc and (GATE_VAR.search(lw) or not PAGE_VAR.search(lw)): continue
+            if '|' in rv: parts.append(f"{lw} ({' / '.join(x.strip(' ()^$') for x in rv.split('|'))})"); continue
+            pos = (rv.lower() == 'true') != neg
+            parts.append(lw if pos else f'{lw} False'); continue
+        if neg: continue
+        if lw == 'Locale':
+            val = value_words(rv, keep_raw=True)
+            if val and not loc: loc = val
+            continue
+        if not exc and (GATE_VAR.search(lw) or not PAGE_VAR.search(lw)): continue
+        val = value_words(rv)
+        if val and (exc or npage == 0): parts.append(f'{lw} - {val}'); npage += 1
+    if loc:
+        if exc: parts.append(f'Locale ({loc})')
+        else:
+            cc_ = loc.split('_')[-1] if re.fullmatch(r'[a-z]{2}_[A-Z]{2}', loc) and not loc.startswith('zh_') else loc   # 'en_GB' -> 'GB'
+            if parts: parts[-1] += f' ({cc_} only)'
+            else: parts.append(f'Locale ({cc_} only)')
+    if sub:
+        ev = f'{ev} ({sub})' if (sub in GA4_ECOM and sub != 'sign_up' and sub != 'login') or not ev else f'{ev} - {nice(sub)}'
+    return ev, parts
 
 def clean_event_text(s):
     """'errors - ecom_event (view_item) - ecom_event - view_item' -> 'View Item' (no wrappers, no brackets, no repeats)"""
@@ -400,6 +547,37 @@ def std_core(old, kind):
         if m: s = s[m.end():]
     if kind == 'variable': return s
     return re.sub(r'\s*-\s*(?:MKT|ANL|FUNC)(?=\s*-)', '', CONSENT_TAIL.sub('', s)).strip()
+
+def split_std_trig(s):
+    """'Xandr - WL - Page Path - Basket - MKT' -> (False, 'Xandr', 'WL'); None when not in the standard format"""
+    m = STD_TRIG.match(s)
+    if not m: return None
+    g = m.group(0)[:-3]; exc = g.lower().startswith('exclude - '); g = g[10:] if exc else g
+    for c in sorted(set(TRIG_CODE.values()) | set(OLD_TRIG_CODES) | {'Consent Initialization', 'Initialization'}, key=len, reverse=True):
+        if g.lower() == c.lower() or g.lower().endswith(' - ' + c.lower()):
+            return exc, g[:len(g) - len(c)].strip(' -'), c
+    return None
+
+def std_trig_kept(old, new):
+    """re-run: the old trigger name is already in the standard format with the same type (and same vendor, or no vendor) - the user's own
+    words are kept (Title Case only); not when it claims a consent ending the set-up does not have"""
+    o = NUM_SUFFIX.sub('', str(old)).strip()
+    po, pn = split_std_trig(o), split_std_trig(str(new))
+    if not po or not pn or po[0] != pn[0] or po[2].lower() != pn[2].lower(): return ''
+    if po[1] and po[1].lower() != pn[1].lower(): return ''
+    tail = lambda s: set(re.findall(r'\b(MKT|ANL|FUNC)\b', s))
+    if tail(o) - tail(str(new)): return ''
+    return title_case(o)
+
+def std_tag_kept(old, new, vendor):
+    """re-run: an old tag name already in the standard format with the same 'Vendor - Type - ' start keeps the user's words
+    (event words tidied: 'viewItem' -> 'View Item'); 'SA360 - Floodlight - ...' (a vendor alias in front) is kept too"""
+    o = std_tag_name(NUM_SUFFIX.sub('', str(old)).strip())
+    for al in ALIASES.get(vendor, []):
+        if al.lower() != str(vendor).lower() and o.lower() == f'{al} - {new}'.lower(): return title_case(o)
+    mo, mn = STD_TAG.match(o), STD_TAG.match(str(new))
+    if not mo or not mn or mo.group(0).rstrip(' -').lower() != mn.group(0).rstrip(' -').lower() or len(o) <= len(mo.group(0)): return ''
+    return mo.group(0) + tidy_tag_action(title_case(o[len(mo.group(0)):]))
 
 def std_tag_name(name):
     """an older standard tag name brought up to date: HTML -> cHTML, no consent ending"""
@@ -555,6 +733,7 @@ def merge_identical(cv):
 
 # ---------------------------------------------------------------- helpers
 def norm(s):
+    s = str(s).replace('\u2013', '-').replace('\u2014', '-')   # long dashes count as '-'
     s = re.sub(r'\s*\|\s*(?![^()]*\))', ' - ', str(s)).replace(' > ', ' - ')  # '|' inside (...) is kept
     for a, b in NORM:
         s = re.sub(a, b, s)
@@ -677,7 +856,12 @@ def tag_action(tag, vendor, ttype, tname, old_rest):
         return (clean_event_text(a) if re.search(r'_|' + EVENT_WRAPPERS, a) else a), 'config'
     if t == 'awct':
         cid = str(p.get('conversionId', '') or '')
-        return 'Conversion' + (f' - {cid}' if cid.isdigit() else ''), 'config'
+        yt = re.search(r'(?i)youtube\s*micro\s*conversion', old_rest)
+        what = re.sub(r'(?i)\(?\s*youtube\s*micro\s*conversion\s*\)?|\(\s*ID\s*\d+\s*\)|\b(?:Template|Conversion|Google Ads)\b|\b\d{6,}\b|\bPage ?view\s*>?', ' ', old_rest)
+        what = norm(re.sub(r'\s*-\s*(?:-\s*)+', ' - ', what)).strip(' ->')
+        what = re.sub(r'(?i)^Product$', 'Product Page', what)
+        kind = 'YouTube Microconversion' if yt else 'Conversion'
+        return kind + (f' - {cid}' if cid.isdigit() else '') + (f' - {nice(what) if "_" in what else what}' if what else ''), 'config'
     if t in ('flc', 'fls'):
         a = strip_prefix(old_rest, ['Counter', 'Sales', 'Sales Tag'] + AGENCIES)
         for ag in AGENCIES: a = re.sub(r'\s*-?\s*\b' + re.escape(ag) + r'\b\s*-?\s*', ' - ', a).strip(' -')
@@ -695,6 +879,9 @@ def tag_action(tag, vendor, ttype, tname, old_rest):
             e = cev[0]
             if old_rest.lower() == e.lower(): return old_rest, 'code'
             return {'viewPage': 'All pages', 'trackTransaction': 'trackTransaction (Conversion)'}.get(e, e), 'code'
+    if vendor == 'CHEQ':
+        other = next((v for v, rx in VENDOR_RX if v not in ('CHEQ', 'Utility') and rx.search(code)), '')
+        if other: return other, 'code'
     evs = []
     for rx in TRACK_RX:
         evs += rx.findall(code)
@@ -909,17 +1096,20 @@ def main():
     for vr in vars_:
         t = vr.get('type', ''); p = params(vr); old = std_core(vr['name'], 'variable')
         code = 'TPL' if t.startswith('cvt_') else VAR_CODE.get(t, 'VAR')
-        rest = norm(strip_prefix(re.sub(r'^Lookup\s*\(([^)]*)\)\s*-\s*', r'\1 - ', old), VAR_PREFIX))
+        rest = norm(old[len(code) + 3:]) if old.startswith(code + ' - ') and len(old) > len(code) + 3 else norm(strip_prefix(re.sub(r'^Lookup\s*\(([^)]*)\)\s*-\s*', r'\1 - ', old), VAR_PREFIX))
         basis = 'name'
         if t == 'v' and p.get('name'): rest, basis = str(p['name']), 'config'
         elif t == 'k' and p.get('name'): rest, basis = str(p['name']), 'config'
         elif t == 'u':
             comp = str(p.get('component', 'URL')).title().replace('_', ' ')
+            comp = {'Url': 'Full URL'}.get(comp, comp) + (' (Strip www.)' if comp == 'Host' and str(p.get('stripWww', '')).lower() == 'true' else '')
             q = p.get('queryKey'); rest, basis = (f'Query - {q}' if q else comp), 'config'
+        elif t == 'aev' and p.get('varType') == 'ATTRIBUTE' and p.get('attribute'): rest, basis = f"Element Attribute - {p['attribute']}", 'config'
         elif t == 'aev' and p.get('varType'): rest, basis = str(p['varType']).title().replace('_', ' '), 'config'
         elif t == 'j' and p.get('name'): rest, basis = str(p['name']), 'config'
         elif t == 'ed' and p.get('keyPath'): rest, basis = str(p['keyPath']), 'config'
         if t == 'jsm' and re.search(r'marketing cookies allowed', old, re.I): rest = 'Marketing Cookies Allowed'
+        if t not in ('v', 'k', 'j', 'ed'): rest = re.sub(r'(?i)\s+-\s+(ID)\b', r' \1', rest)   # 'TikTok - ID' -> 'TikTok ID'
         new_var[vr['variableId']] = [f'{code} - {rest}', basis, norm(strip_prefix(old, VAR_PREFIX))]
 
     # ---- tags (before triggers: a trigger's vendor is the vendor of the tags that use it)
@@ -932,8 +1122,13 @@ def main():
         act = norm(act)
         if t in ('flc', 'fls') and not old and STD_TAG.match(tg['name']): act = ''
         act = strip_words(re.sub(r'\s*-\s*(?:MKT|ANL|FUNC)(?=\s*-|$)', '', act).strip(' -'))   # consent endings live on triggers only
+        if t in ('googtag', 'gaawc'): act = re.sub(r'(?i)\bGoogle Tag\s*', '', act).strip(' -')
+        act = tidy_tag_action(act)
         typ = 'Pixel' if t.startswith('cvt_') and re.search(r'\bpixel\b', tmpl_name(t), re.I) else \
             RULES['labels']['template'] if t.startswith('cvt_') or t == 'awct' else TAG_TYPE_SHORT.get(t, 'Tag')  # a pixel template (Snap Pixel) is a Pixel
+        if t.startswith('cvt_') and re.search(r'consent mode', tmpl_name(t) + ' ' + tg['name'], re.I) and v in ('Consent', 'GA4', 'Utility'):
+            mode = 'Update' if re.search(r'update', tg['name'] + ' ' + ' '.join(all_strings(tg.get('parameter', []))), re.I) and not re.search(r'default', tg['name'], re.I) else 'Default'
+            new_tag[tg['tagId']] = [f"Consent Mode - {RULES['labels']['template']} - {mode}", 'config', old_rest]; continue
         if v == 'Utility':  # no vendor found: the old name's first part is the vendor ('Hearst - cHTML - Add To Cart')
             first, _, more = act.partition(' - ')
             name = (f'{first} - {typ} - {more}' if more else f'{act} - {typ}') if act else typ
@@ -974,7 +1169,7 @@ def main():
     for tr in trigs:
         tid = str(tr['triggerId']); t = tr.get('type', ''); old = std_core(tr['name'], 'trigger')
         exc = bool((not fire_by.get(tid)) and block_by.get(tid) and tid not in in_group)
-        label = TRIG_LABEL[t] if t in ('INIT', 'CONSENT_INIT') else TRIG_CODE.get(t, t[:5] or 'TRG')
+        label = TRIG_LABEL[t] if t == 'INIT' else TRIG_CODE.get(t, t[:5] or 'TRG')
         conds = (tr.get('customEventFilter', []) or []) + (tr.get('filter', []) or []) + (tr.get('autoEventFilter', []) or [])
         cats, ev, detail, basis = set(), '', '', 'name'
         for c in tr.get('customEventFilter', []) or []:
@@ -990,7 +1185,10 @@ def main():
                 detail = str(r).strip('/').replace('|', '/'); basis = 'config'
         oc = clean_old(old)
         has_plain = any(not consent_cat(cond_parts(c)[1], cond_parts(c)[2]) and not is_any_event(cond_parts(c)) for c in conds)
-        if exc:
+        xev, xparts = compose_trigger(conds, t, True) if exc else ('', [])
+        if exc and (xev or xparts):
+            core = ' - '.join(([xev] if xev else []) + xparts); basis = 'config'
+        elif exc:
             what = []
             for c in [c for c in conds if not is_any_event(cond_parts(c))][:2]:
                 op, l, r, neg = cond_parts(c)
@@ -1002,17 +1200,20 @@ def main():
             if what: basis = 'config'
         elif t == 'TRIGGER_GROUP':
             core = norm(strip_prefix(old, OLD_PREFIX))
-        elif good_old(oc, label, t):  # the old name says what the trigger is for: keep its words, only fit them into the format
-            core = oc
-        elif t == 'CUSTOM_EVENT':
-            core = (ev or oc) + (f' ({detail})' if detail else '')
-            if detail and not ev and detail.lower() in oc.lower(): core = oc
-        elif t in ('PAGEVIEW', 'DOM_READY', 'WINDOW_LOADED', 'INIT', 'CONSENT_INIT'):
-            if not has_plain: core = 'All Pages'
-            elif detail and detail.lower() in oc.lower(): core = oc
-            else: core = detail or oc
-        else:
-            core = detail if detail and detail.lower() not in oc.lower() else oc
+        else:  # the set-up says what the trigger is for; the old name only fills in what the set-up cannot say
+            cev, cparts = compose_trigger(conds, t, False)
+            okey = lambda x: re.sub(r'[\W_]+', '', str(x).lower())
+            rest_old = oc
+            if cev:
+                base_ev = re.split(r' [-(]', cev)[0]
+                rest_old = norm(re.sub(r'(?i)(?<![\w])' + re.escape(base_ev) + r'(?![\w])', '', oc)) if base_ev else oc
+            if cparts: core = ' - '.join(([cev] if cev else []) + cparts); basis = 'config'
+            elif cev:
+                extra = rest_old if (good_old(rest_old, label, t) and okey(rest_old) not in okey(cev) and ' (' not in cev and ' - ' not in cev) else ''
+                core = cev + (f' - {title_case(extra)}' if extra else ''); basis = 'config'
+            elif good_old(oc, label, t): core = oc
+            elif t in ('PAGEVIEW', 'DOM_READY', 'WINDOW_LOADED', 'INIT', 'CONSENT_INIT'): core = 'All Pages'
+            else: core = oc
         users = {owner[x] for x in fire_by.get(tid, []) + block_by.get(tid, [])}
         vend = next(iter(users)) if len(users) == 1 else ''
         cond_text = ' '.join(all_strings(conds))
@@ -1020,7 +1221,7 @@ def main():
         vpart = vend if not exc and vend and vend not in GOOGLE | {'Utility', 'Consent'} else ''
         others = tuple(sorted(users - {'Utility', 'Consent'})) if len(users) > 1 and not exc else ()  # shared by several vendors: Type - Action, no vendor words
         core = strip_words(core) or core
-        if t != 'TRIGGER_GROUP':
+        if t != 'TRIGGER_GROUP' and basis != 'config':
             act = tidy_action(core, vpart, label, TRIG_LABEL.get(t, ''), others)
             if vpart and act == norm(core) and not tidy_action(core, '', label, TRIG_LABEL.get(t, '')).replace(vpart, '').strip(' -'):
                 vpart = ''  # the action is only the vendor's name: keep it as the action, no vendor in front
@@ -1032,7 +1233,9 @@ def main():
         if re.search(r'marketing|performance|\bOT\b', old, re.I) and not cats and t != 'TRIGGER_GROUP' and not exc:
             note = 'NO CONSENT: old name implied a consent gate but no consent condition was found – renamed without a consent ending'
         if tid in in_group and not fire_by.get(tid): note = (note + '; ' if note else '') + 'Member of a trigger group'
-        nm = f'Exclude - {label} - {norm(core)}' if exc else (f'{vpart} - ' if vpart else '') + f'{label} - {norm(core)}{suf}'  # Vendor - Type - Action - Consent
+        if t == 'YOU_TUBE_VIDEO' and not exc and 'youtube video' not in norm(core).lower():
+            core = 'Youtube Video' + (f' - {norm(core)}' if norm(core) and norm(core).lower() not in ('yt', 'youtube') else '')
+        nm = f'Exclude - {EXC_CODE.get(t, label)} - {norm(core)}' if exc else (f'{vpart} - ' if vpart else '') + f'{label} - {norm(core)}{suf}'  # Vendor - Type - Action - Consent
         new_trig[tid] = [nm, basis, oc, note]
         trig_parts[tid] = (vpart, label, core, suf, exc, TRIG_LABEL.get(t, ''), others)
 
@@ -1130,11 +1333,15 @@ def main():
         for x in src:
             v = items[str(x[idk]) if idk == 'triggerId' else x[idk]]
             if v[1] == 'override': continue
-            if idk == 'triggerId' and not trig_parts[str(x[idk])][4] and trig_parts[str(x[idk])][1] != 'TG':
+            if idk == 'triggerId' and rerun and trig_parts[str(x[idk])][1] != 'TG' and std_trig_kept(x['name'], v[0]):
+                v[0] = std_trig_kept(x['name'], v[0])
+            elif idk == 'triggerId' and not trig_parts[str(x[idk])][4] and trig_parts[str(x[idk])][1] != 'TG':
                 v[0] = keep_trigger(str(x[idk]), x['name'], v[0])  # Vendor - Type - Action - Consent, nothing repeated
             elif idk == 'triggerId' and trig_parts[str(x[idk])][4]:
                 o_, n_ = NUM_SUFFIX.sub('', x['name']).strip().split(' - '), v[0].split(' - ')  # re-run: an Exclude name made by an earlier run is kept
-                v[0] = ' - '.join(o_) if len(o_) == len(n_) >= 4 and o_[:2] == n_[:2] and o_[-1].lower() == n_[-1].lower() else keep_existing(x['name'], v[0])
+                v[0] = ' - '.join(o_) if rerun and len(o_) == len(n_) >= 4 and o_[:2] == n_[:2] and o_[-1].lower() == n_[-1].lower() else keep_existing(x['name'], v[0])
+            elif idk == 'tagId' and rerun and std_tag_kept(x['name'], v[0], tag_vendor[x['tagId']]):
+                v[0] = std_tag_kept(x['name'], v[0], tag_vendor[x['tagId']])
             elif idk == 'tagId' and trig_text_added(x, v[0]):
                 pass  # an earlier run added the trigger's name to tell copies apart: dropped, duplicates are numbered instead
             else:
@@ -1260,6 +1467,14 @@ def main():
         return (props or uniq or [''])[0]
     dedupe(new_var, lambda k: new_var[k][2], {x['variableId']: x['name'] for x in vars_}, None, lambda k: fps['variable'][k], var_rank, var_detail)
     builtin = {b.get('name', '').lower() for b in cv.get('builtInVariable', []) or []}
+    RAW_VAR = {'v', 'k', 'j', 'ed'}   # the key is the name: dataLayer key, cookie, JS variable, event data path
+    var_type = {x['variableId']: x.get('type', '') for x in vars_}
+    for k, v in new_tag.items(): v[0] = re.sub(r'( - Configuration - )Google Tag\s+', r'\1', title_case(v[0]))
+    for k, v in new_trig.items(): v[0] = title_case(v[0])
+    for k, v in new_var.items():
+        t = var_type.get(k, '')
+        if t in RAW_VAR or (t == 'u' and params(var_by_id[k]).get('queryKey')) or (t == 'aev' and params(var_by_id[k]).get('attribute')): v[0] = v[0].replace('\u2013', '-')
+        else: v[0] = title_case(v[0])
     for items in (new_tag, new_trig, new_var):
         for v in items.values(): v[0] = safe_name(v[0])
     for v in new_var.values():
