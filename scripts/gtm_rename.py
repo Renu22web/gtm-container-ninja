@@ -273,7 +273,7 @@ tag 7f48197a MP|GA4 - Event - Organic Search Visit
 tag 817ca91e *|Pinterest - Pixel - View Content
 tag 81f56d16 LF|Xandr - Image Pixel - LF DM Imedeen Brand Page Tracking
 tag 8234ab08 LF|Criteo - cHTML - SponsoredAdsBannerRendered
-tag 8255b93a *|CHEQ - Image - All Pages
+tag 8255b93a *|CHEQ - Image Pixel - All Pages
 tag 82f95713 LF|Bazaarvoice - cHTML - bvRatingSummary
 tag 8377b632 MP|Google Ads - Template - Youtube Microconversion - 735897452 - Pageview
 tag 83d3f5f0 *|Contentsquare - cHTML - Base Tag (app)
@@ -1582,7 +1582,7 @@ def main():
         if v == 'Awin' and t.startswith('cvt_') and act == 'Consent Signals':
             new_tag[tg['tagId']] = ['Awin - Consent Signals', 'config', old_rest]; continue
         if v == 'CHEQ' and t == 'img':
-            new_tag[tg['tagId']] = [f"CHEQ - Image - {act or 'All Pages'}", 'config', old_rest]; continue
+            new_tag[tg['tagId']] = [f"CHEQ - Image Pixel - {act or 'All Pages'}", 'config', old_rest]; continue
         if v == 'Utility':  # no vendor found: the old name's first part is the vendor ('Hearst - cHTML - Add To Cart')
             first, _, more = act.partition(' - ')
             name = (f'{first} - {typ} - {more}' if more else f'{act} - {typ}') if act else typ

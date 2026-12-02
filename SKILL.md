@@ -79,7 +79,7 @@ The page exports the same files (Brand library, My vendors, Team rules, Fix list
 | A re-run changed names the user had already fixed by hand | On a renamed file (re-run), a trigger or tag name already in the format with the same type (same vendor, or no vendor) keeps the user's words – only Title Case is applied. |
 | `CHEQ - cHTML - ViewContent`, `Microsoft Ads - cHTML - … Baidu Tongji UET`, `Consent - Template - Consent Mode - Default` | `CHEQ - cHTML - TikTok` (the platform it guards), `Baidu - cHTML - …`, `Consent Mode - Template - Default` / `Update`. Google Ads conversions add what they count: `Google Ads - Template - Conversion - 1067408938 - Add To Cart`, `… - YouTube Microconversion - 735897452 - Add To Cart`. |
 | Variables `LT - TikTok - ID`, `URL - Url`, `AEV - Attribute`, `DOM – Marketing Consent Value` | `LT - TikTok ID`, `URL - Full URL` (`URL - Host (Strip www.)`), `AEV - Element Attribute - data-e2e`, `DOM - Marketing Consent Value` (long dashes become ` - `). |
-| `X - cHTML - …`, `Twitter- cHTML - Base`, `Google Ads - Conversion Linker`, `Awin Master (Journey)`, `CHEQ - Image Pixel` | `Twitter - cHTML - Base` / `Page View` (Twitter, not X; a dash with no space is read as ` - `), `Google - Conversion Linker`, `Awin - Master (journey)`, `Awin - Consent Signals`, `CHEQ - Image - All Pages`. `PageView` stays one word only for Meta. |
+| `X - cHTML - …`, `Twitter- cHTML - Base`, `Google Ads - Conversion Linker`, `Awin Master (Journey)`, `CHEQ - Image Pixel` | `Twitter - cHTML - Base` / `Page View` (Twitter, not X; a dash with no space is read as ` - `), `Google - Conversion Linker`, `Awin - Master (journey)`, `Awin - Consent Signals`, `CHEQ - Image Pixel - All Pages`. `PageView` stays one word only for Meta. |
 | Trigger names guessed when a value was a path; a vendor in front of every single-vendor trigger; names fixed by hand in Myprotein / Lookfantastic not reused | Values are written exactly as in the setting (`Page Path - /account/login`); a vendor goes in front only for the vendor's own trigger; the Myprotein and Lookfantastic names are built in as **reference names** – the same set-up in any container gets the same name. |
 | Import showed renames as Deleted + Added | Documented: GTM import matches by name; use the rename-in-place script to see *Modified*. |
 
@@ -115,10 +115,10 @@ Every name says what kind of item it is and what it does. Separator is always ` 
 | Pixel base / set-up tag | `<Vendor> - cHTML - Base` (init only) · `Meta - cHTML - PageView` (init + PageView) | `TikTok - cHTML - Base`, `Meta - cHTML - PageView` |
 | Pixel event | `<Vendor> - cHTML / Template / Pixel - <Event In Words>` | `Meta - cHTML - Add To Cart`, `Reddit - cHTML - Page Visit`, `Snapchat - Pixel - View Content`, `TTD - Template - Add To Cart` |
 | Criteo | `Criteo - cHTML - <Criteo event in words>` (`viewPage` = All pages, `trackTransaction` = trackTransaction (Conversion)) | `Criteo - cHTML - View Basket`, `Criteo - cHTML - trackTransaction (Conversion)` |
-| CHEQ | `CHEQ - cHTML - <platform it guards>` (found in the code) · `CHEQ - Image - All Pages` · trigger `CHEQ - Initialization - All Pages` | `CHEQ - cHTML - Meta`, `CHEQ - cHTML - TikTok` |
+| CHEQ | `CHEQ - cHTML - <platform it guards>` (found in the code) · `CHEQ - Image Pixel - All Pages` · trigger `CHEQ - Initialization - All Pages` | `CHEQ - cHTML - Meta`, `CHEQ - cHTML - TikTok` |
 | Contentsquare | `Contentsquare - cHTML - <action from the old name>` – the `_uxa` command (trackPageview, setPIISelectors, trackDynamicVariable, ec, setOption) is never used as the action | `Content Square - Add to Cart Popup Dismissed` → `Contentsquare - cHTML - Add To Cart Popup Dismissed`, `Content Square App Base tag` → `Contentsquare - cHTML - Base Tag (app)` |
 | Listrak | `Listrak - cHTML - <action>` | `Listrak - cHTML - Product Browse`, `Listrak - cHTML - Email Capture` |
-| Image pixel | `<Vendor> - Image Pixel - <What>` · CHEQ: `CHEQ - Image - <What>` (`All Pages` when nothing else is known) | `Xandr - Image Pixel - Basket Page`, `CHEQ - Image - All Pages` |
+| Image pixel | `<Vendor> - Image Pixel - <What>` (CHEQ: `All Pages` when nothing else is known) | `Xandr - Image Pixel - Basket Page`, `CHEQ - Image Pixel - All Pages` |
 | Awin | `Awin - Master (journey)` (Awin journey / master tag) · `Awin - Consent Signals` (consent template) · `Awin - cHTML - <what>` | `Awin - Master (journey)`, `Awin - Consent Signals`, `Awin - cHTML - Conversion` |
 | Consent | `Consent - <Tag type> - <what>` · Consent Mode template: `Consent Mode - Template - Default` / `Update` | `Consent - cHTML - OneTrust - Consent Updated`, `Consent Mode - Template - Default` |
 | No vendor found | `<first part of old name> - cHTML - <rest>` | `Hearst - cHTML - Add To Cart`, `Narrativ - cHTML - All Pages` |
@@ -181,7 +181,7 @@ All variables except the key-named ones (DLV, COOKIE, JSV, URL query, ED, elemen
 
 ## Reference names – Myprotein and Lookfantastic (built in)
 
-The script carries the names the team set by hand in **Myprotein (GTM-TLLKQLXB)** and **Lookfantastic (GTM-NHWTTFSL)** – about 260 tags, 240 triggers and 200 variables, with the later fixes (`Google - Conversion Linker`, `Awin - Master (journey)`, `Twitter - cHTML - …`, `CHEQ - Image - All Pages`). They are stored as a short hash of each item's set-up (the same set-up reading as the brand library below), so no names of other brands are needed.
+The script carries the names the team set by hand in **Myprotein (GTM-TLLKQLXB)** and **Lookfantastic (GTM-NHWTTFSL)** – about 260 tags, 240 triggers and 200 variables, with the later fixes (`Google - Conversion Linker`, `Awin - Master (journey)`, `Twitter - cHTML - …`, `CHEQ - Image Pixel - All Pages`). They are stored as a short hash of each item's set-up (the same set-up reading as the brand library below), so no names of other brands are needed.
 
 - **Any container:** a tag, trigger or variable **set up exactly the same way** as one in Myprotein or Lookfantastic gets that name (Named from `library`, note "REFERENCE: same set-up as in Myprotein / Lookfantastic – name reused"). Everything else is named by the format above.
 - **Myprotein or Lookfantastic itself:** each gets its own names back (also from an older workspace export).
@@ -562,7 +562,7 @@ tag 7f48197a MP|GA4 - Event - Organic Search Visit
 tag 817ca91e *|Pinterest - Pixel - View Content
 tag 81f56d16 LF|Xandr - Image Pixel - LF DM Imedeen Brand Page Tracking
 tag 8234ab08 LF|Criteo - cHTML - SponsoredAdsBannerRendered
-tag 8255b93a *|CHEQ - Image - All Pages
+tag 8255b93a *|CHEQ - Image Pixel - All Pages
 tag 82f95713 LF|Bazaarvoice - cHTML - bvRatingSummary
 tag 8377b632 MP|Google Ads - Template - Youtube Microconversion - 735897452 - Pageview
 tag 83d3f5f0 *|Contentsquare - cHTML - Base Tag (app)
@@ -1871,7 +1871,7 @@ def main():
         if v == 'Awin' and t.startswith('cvt_') and act == 'Consent Signals':
             new_tag[tg['tagId']] = ['Awin - Consent Signals', 'config', old_rest]; continue
         if v == 'CHEQ' and t == 'img':
-            new_tag[tg['tagId']] = [f"CHEQ - Image - {act or 'All Pages'}", 'config', old_rest]; continue
+            new_tag[tg['tagId']] = [f"CHEQ - Image Pixel - {act or 'All Pages'}", 'config', old_rest]; continue
         if v == 'Utility':  # no vendor found: the old name's first part is the vendor ('Hearst - cHTML - Add To Cart')
             first, _, more = act.partition(' - ')
             name = (f'{first} - {typ} - {more}' if more else f'{act} - {typ}') if act else typ
