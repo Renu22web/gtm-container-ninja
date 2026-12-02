@@ -238,6 +238,7 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
         <h2>Brand library</h2>
         <p class="sub">The names every brand shares. An item set up the same way as in a brand already in the library (same type, same events, same conditions) gets that brand's name, so all brands end up with the same names. Save each brand after you are happy with its names.</p>
         <label class="check small"><input type="checkbox" id="libUse" checked> Use the library for this container</label>
+        <label class="check small"><input type="checkbox" id="refUse" checked> Reuse the Myprotein / Lookfantastic names (built in) for the same set-up</label>
         <div class="small" id="libNote"></div>
         <div class="row"><button class="primary" id="libSave">Save this brand's names to the library</button></div>
         <div class="row"><button id="libExport">Export library (.json)</button><button id="libImport">Import library (.json)</button><input type="file" id="libFile" accept=".json,application/json" hidden><button id="libClear">Clear library</button></div>
@@ -320,50 +321,53 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
       <button role="tab" aria-selected="false" data-t="test">How to test</button>
     </div>
     <div class="tabpanel" data-p="tags">
-      <p>Format: <code>Vendor - Tag type - Action</code>. No consent ending on tags – MKT, ANL and FUNC go on triggers only. Custom HTML is always <code>cHTML</code>. The action is read from the tag itself first (GA4 event name, the pixel's track call, Criteo's event, the Listrak call, the Google Ads conversion ID). GA4 actions are written in words: <code>add_to_cart</code> → <code>Add to Cart</code>, never "Events", "errors", "ecom_event" or a name in brackets. Tags with no known vendor never get "Utility": the first part of the old name is the vendor. Agency names (iCrossing) are dropped.</p>
+      <p>Format: <code>Vendor - Tag type - Action</code>. Every word starts with a capital (<code>Add To Cart</code>, <code>Sign Up For Alert</code>); codes, keys and text in brackets stay as written (<code>ecom_event</code>, <code>(app)</code>). No consent ending on tags – MKT, ANL and FUNC go on triggers only. Custom HTML is always <code>cHTML</code>. The action is read from the tag itself first (GA4 event name, the pixel's track call, Criteo's event, the Listrak call, the Google Ads conversion ID) and written in words: <code>viewBasket</code> → <code>View Basket</code>, <code>ATC</code> → <code>Add To Cart</code>. Names set by hand in Myprotein and Lookfantastic are reused for the same set-up.</p>
       <div class="tablewrap"><table><thead><tr><th>Variation</th><th>Format</th><th>Example</th></tr></thead><tbody>
-        <tr><td>GA4 event</td><td class="mono">GA4 - Event - Event In Words</td><td class="mono">GA4 - Event - Add to Cart</td></tr>
-        <tr><td>GA4 configuration</td><td class="mono">GA4 - Google Tag - Configuration</td><td class="mono">GA4 - Google Tag - Configuration</td></tr>
-        <tr><td>Google Ads conversion</td><td class="mono">Google Ads - Template|cHTML - Conversion - ID</td><td class="mono">Google Ads - Template - Conversion - 1072666629</td></tr>
-        <tr><td>Google Ads remarketing</td><td class="mono">Google Ads - Remarketing - page · Google Ads - cHTML - Remarketing - what</td><td class="mono">Google Ads - Remarketing - View Item</td></tr>
+        <tr><td>GA4 event</td><td class="mono">GA4 - Event - Event In Words</td><td class="mono">GA4 - Event - Add To Cart</td></tr>
+        <tr><td>GA4 configuration</td><td class="mono">GA4 - Google Tag - Configuration[ - ID]</td><td class="mono">GA4 - Google Tag - Configuration - DC-4506810</td></tr>
+        <tr><td>Google Ads conversion</td><td class="mono">Google Ads - Template - Conversion - ID - what it counts</td><td class="mono">Google Ads - Template - Conversion - 1067408938 - Add To Cart</td></tr>
+        <tr><td>Google Ads remarketing</td><td class="mono">Google Ads - Remarketing - page</td><td class="mono">Google Ads - Remarketing - View Item</td></tr>
+        <tr><td>Conversion Linker</td><td class="mono">Google - Conversion Linker</td><td class="mono">Google - Conversion Linker</td></tr>
         <tr><td>Floodlight</td><td class="mono">Floodlight - Counter|Sales - activity</td><td class="mono">Floodlight - Counter - Blog</td></tr>
-        <tr><td>Pixel base (set-up tag)</td><td class="mono">Vendor - cHTML - Base</td><td class="mono">TikTok - cHTML - Base</td></tr>
-        <tr><td>Pixel event</td><td class="mono">Vendor - cHTML|Template - Event</td><td class="mono">Meta - cHTML - AddToCart</td></tr>
-        <tr><td>Criteo</td><td class="mono">Criteo - cHTML - Criteo event</td><td class="mono">Criteo - cHTML - viewBasket</td></tr>
-        <tr><td>Listrak</td><td class="mono">Listrak - cHTML - action</td><td class="mono">Listrak - cHTML - Product Browse</td></tr>
-        <tr><td>Image pixel</td><td class="mono">Vendor - Image Pixel - What</td><td class="mono">Awin - Image Pixel - Conversion</td></tr>
-        <tr><td>Consent</td><td class="mono">Consent - Template|cHTML - What</td><td class="mono">Consent - Template - Consent Mode - Default</td></tr>
+        <tr><td>Pixel base (set-up tag)</td><td class="mono">Vendor - cHTML - Base · Meta - cHTML - PageView</td><td class="mono">TikTok - cHTML - Base</td></tr>
+        <tr><td>Pixel event</td><td class="mono">Vendor - cHTML|Template|Pixel - Event In Words</td><td class="mono">Meta - cHTML - Add To Cart · Snapchat - Pixel - View Content</td></tr>
+        <tr><td>Criteo</td><td class="mono">Criteo - cHTML - event in words</td><td class="mono">Criteo - cHTML - View Basket</td></tr>
+        <tr><td>CHEQ</td><td class="mono">CHEQ - cHTML - platform it guards · CHEQ - Image Pixel - All Pages</td><td class="mono">CHEQ - cHTML - Meta</td></tr>
+        <tr><td>Awin</td><td class="mono">Awin - Master (journey) · Awin - Consent Signals · Awin - cHTML - what</td><td class="mono">Awin - Consent Signals</td></tr>
+        <tr><td>Twitter</td><td class="mono">Twitter - cHTML - what</td><td class="mono">Twitter - cHTML - Page View</td></tr>
+        <tr><td>Image pixel</td><td class="mono">Vendor - Image Pixel - What</td><td class="mono">Xandr - Image Pixel - Basket Page</td></tr>
+        <tr><td>Consent</td><td class="mono">Consent - cHTML - What · Consent Mode - Template - Default|Update</td><td class="mono">Consent Mode - Template - Default</td></tr>
         <tr><td>No vendor found</td><td class="mono">first part of old name - cHTML - rest</td><td class="mono">Hearst - cHTML - Add To Cart</td></tr>
-        <tr><td>Duplicate set-up</td><td class="mono">numbered (2), red</td><td class="mono">Meta - cHTML - AddToCart (2) → delete</td></tr>
+        <tr><td>Duplicate set-up</td><td class="mono">numbered (2), red</td><td class="mono">Meta - cHTML - Add To Cart (2) → delete</td></tr>
       </tbody></table></div>
-      <p style="margin-top:12px">Tag types: cHTML, Image Pixel, Template, Event, Google Tag, Remarketing, Conversion Linker, Counter, Sales, UET, OneTag, Pixel. Brand-specific names that the code can't tell (for example Listrak Email vs SMS sign-up) can be set by clicking the new name and typing your own. Vendor spellings are fixed: Meta (not Facebook), TikTok, Awin, Contentsquare, Floodlight, CHEQ, Microsoft Ads, X (not Twitter), RTB House, Dynamic Yield, TTD, Xandr.</p>
+      <p style="margin-top:12px">Tag types: cHTML, Image Pixel, Template, Event, Google Tag, Remarketing, Conversion Linker, Counter, Sales, UET, OneTag, Pixel. Brand-specific names that the code can't tell (for example Listrak Email vs SMS sign-up) can be set by clicking the new name and typing your own. Vendor spellings are fixed: Meta (not Facebook), TikTok, Awin, Contentsquare, Floodlight, CHEQ, Microsoft Ads, Twitter (not X), RTB House, Dynamic Yield, TTD, Xandr.</p>
     </div>
     <div class="tabpanel" data-p="triggers" hidden>
-      <p>Format: <code>Vendor - Trigger type - Action - Consent</code>. The vendor comes first when the trigger is used only by one vendor's tags. The action keeps the old name's own words ("OT Performance - Add to Wishlist" → <code>Contentsquare - CE - Add to Wishlist - ANL</code>); the event from the configuration is used only when the old name says nothing. A trigger shared by tags of several vendors is <code>Trigger type - Action - Consent</code>, with no vendor name anywhere (<code>CE - purchase - MKT</code>, <code>PV - All Pages</code>, not <code>PV - All Pages - for GA4</code>). The action is the event or page as written in the dataLayer. The consent ending (MKT, ANL, FUNC) always comes last, only when a condition really checks consent. No word is repeated: vendor words, the trigger type and repeated event names are dropped from the action. "OT", "OT Marketing" and "OT Performance" are never kept.</p>
+      <p>Format: <code>[Vendor -] Type - Event[ (sub-event)] - Variable - Value [(country only)] [- Consent]</code>. The action is read from the trigger's settings: the event name as written, a GA4 ecommerce sub-event in brackets (<code>ecom_event (add_to_cart)</code>) or another sub-event in words (<code>custom_event - Sign Up</code>), one page / click condition with its value exactly as in the setting (<code>Page Path - /account/login</code>), the country last. The old name is used only when the settings say nothing readable. The vendor goes first only for the vendor's own trigger (its event, ID, cookie or variable); generic triggers have no vendor so any tag can reuse them. The consent ending (MKT, ANL, FUNC) comes last, only when a condition really checks consent. Names set by hand in Myprotein and Lookfantastic are reused for the same set-up, and a renamed file keeps names already in the format.</p>
       <div class="tablewrap"><table><thead><tr><th>Code</th><th>Trigger type</th><th>Example</th></tr></thead><tbody>
-        <tr><td class="mono">CE</td><td>Custom Event</td><td class="mono">CE - ecom_event (add_to_cart) - MKT · Meta - CE - ecom_event (add_to_cart) - MKT</td></tr>
-        <tr><td class="mono">PV</td><td>Page View</td><td class="mono">PV - All Pages · Awin - PV - Checkout Complete - Site Only</td></tr>
-        <tr><td class="mono">DOM / WL</td><td>DOM Ready / Window Loaded</td><td class="mono">RTB House - WL - Category page - MKT</td></tr>
-        <tr><td class="mono">CLICK / LINK</td><td>All Elements / Just Links click</td><td class="mono">Listrak - CLICK - Contact Preferences case - MKT</td></tr>
-        <tr><td class="mono">VIS</td><td>Element Visibility</td><td class="mono">VIS - RingCentral_Icon_Viewed</td></tr>
-        <tr><td class="mono">FORM · HIST · TIMER · SCROLL · YT · JSERR</td><td>Other auto-event types</td><td class="mono">SCROLL - 50</td></tr>
-        <tr><td class="mono">TG</td><td>Trigger Group</td><td class="mono">TG - No marketing consent then consent</td></tr>
-        <tr><td>written in full</td><td>Initialization / Consent Initialization</td><td class="mono">Dynamic Yield - Initialization - All Pages · Consent Initialization - All Pages</td></tr>
-        <tr><td class="mono">Exclude</td><td>Used only to block tags</td><td class="mono">Exclude - PV - Blog · Exclude - CE - Listrak - Merchant ID no</td></tr>
+        <tr><td class="mono">CE</td><td>Custom Event</td><td class="mono">CE - ecom_event (add_to_cart) · CE - custom_event - Sign Up · CE - gtm_consent_default - Page Category - Home</td></tr>
+        <tr><td class="mono">PV</td><td>Page View</td><td class="mono">PV - All Pages · PV - No Consent</td></tr>
+        <tr><td class="mono">DOM / WL</td><td>DOM Ready / Window Loaded</td><td class="mono">WL - Page Category - Product (US only) - MKT · WL - Locale (US only) - MKT</td></tr>
+        <tr><td class="mono">CAE - Click / LINK</td><td>All Elements / Just Links click</td><td class="mono">Listrak - CAE - Click - Click Text - Newsletter Signup - MKT · LINK - Social Outbound Click</td></tr>
+        <tr><td class="mono">EV</td><td>Element Visibility</td><td class="mono">EV - RingCentral_Icon_Viewed</td></tr>
+        <tr><td class="mono">History Change · Scroll · Timer · YT · FORM · JSERR</td><td>Other auto-event types</td><td class="mono">Line - Scroll - 50 · Line - Timer - 10 Seconds · YT - Youtube Video</td></tr>
+        <tr><td class="mono">TG</td><td>Trigger Group</td><td class="mono">TG - No Initial Consent For PV Then Consent</td></tr>
+        <tr><td class="mono">Initialization / CI</td><td>Initialization / Consent Initialization</td><td class="mono">CHEQ - Initialization - All Pages · CI - Page Category - Login</td></tr>
+        <tr><td class="mono">Exclude</td><td>Used only to block tags</td><td class="mono">Exclude - CE - TikTok ID Undefined · Exclude - CE - Locale (en_GB) · Exclude - Click - …</td></tr>
       </tbody></table></div>
-      <p style="margin-top:12px">Before → after: <code>CE - ecom_event (view_item) - MKT - ecom_event - view_item</code> → <code>CE - ecom_event (view_item) - MKT</code>; <code>WL - DY - All pages except PDP - Dynamic Yield</code> → <code>Dynamic Yield - WL - All pages except PDP</code>. A trigger whose old name said Marketing but has no consent condition gets the plain name and is shown amber.</p>
+      <p style="margin-top:12px">Before → after: <code>OT Marketing - Facebook CE (ecom_event) - view_item</code> → <code>CE - ecom_event (view_item) - MKT</code>; <code>Product Out of Stock</code> (event productView) → <code>CE - productView - Out Of Stock</code>; <code>CE - Exclude url .cn</code> → <code>Exclude - CE - URL (.cn)</code>. A trigger whose old name said Marketing but has no consent condition gets the plain name and is shown amber.</p>
     </div>
     <div class="tabpanel" data-p="variables" hidden>
-      <p>Format: <code>CODE - What it holds</code>. Built-in variables are never renamed. Template and Custom JS consent variables are both kept and only renamed.</p>
+      <p>Format: <code>CODE - What it holds</code>, every word with a capital (<code>CJS - Main Domain</code>) except names that are a key (DLV, cookie, JS variable, URL query, event data, element attribute), which stay exactly as written. <code>X - ID</code> becomes <code>X ID</code>. Built-in variables are never renamed. Template and Custom JS consent variables are both kept and only renamed.</p>
       <div class="tablewrap"><table><thead><tr><th>Code</th><th>Variable type</th><th>Named from</th><th>Example</th></tr></thead><tbody>
         <tr><td class="mono">DLV</td><td>Data Layer Variable</td><td>dataLayer key</td><td class="mono">DLV - ecommerce.value</td></tr>
         <tr><td class="mono">CJS</td><td>Custom JavaScript</td><td>purpose</td><td class="mono">Custom JS - Marketing Cookies Allowed → CJS - Marketing Cookies Allowed</td></tr>
         <tr><td class="mono">TPL</td><td>Custom-template variable</td><td>purpose</td><td class="mono">Template - Marketing Cookies Allowed → TPL - Marketing Cookies Allowed</td></tr>
         <tr><td class="mono">CONST</td><td>Constant</td><td>purpose</td><td class="mono">CONST - TikTok ID</td></tr>
         <tr><td class="mono">COOKIE</td><td>1st-party cookie</td><td>cookie name</td><td class="mono">COOKIE - _dyid</td></tr>
-        <tr><td class="mono">URL</td><td>URL</td><td>component / query key</td><td class="mono">URL - Path · URL - Query - utm_source</td></tr>
-        <tr><td class="mono">LT / RT</td><td>Lookup / RegEx table</td><td>purpose</td><td class="mono">LT - Awin Account ID</td></tr>
-        <tr><td class="mono">AEV · JSV · DOM</td><td>Auto-event · JavaScript variable · DOM element</td><td>type / global / purpose</td><td class="mono">JSV - window.start.customer.email</td></tr>
+        <tr><td class="mono">URL</td><td>URL</td><td>component / query key</td><td class="mono">URL - Full URL · URL - Host (Strip www.) · URL - Query - utm_source</td></tr>
+        <tr><td class="mono">LT / RT</td><td>Lookup / RegEx table</td><td>purpose</td><td class="mono">LT - TikTok ID · RT - Platform Split</td></tr>
+        <tr><td class="mono">AEV · JSV · DOM</td><td>Auto-event · JavaScript variable · DOM element</td><td>type, attribute / global / purpose</td><td class="mono">AEV - Element Attribute - data-e2e · JSV - window.start.customer.email</td></tr>
         <tr><td class="mono">ED</td><td>Event Data (server container)</td><td>key path</td><td class="mono">ED - consent_given</td></tr>
         <tr><td class="mono">REF · CEV · UNDEF · UPD · GTES · GAS</td><td>Referrer, custom event, undefined, user-provided data, event settings, GA settings</td><td>purpose</td><td class="mono">GTES - GA4 Event Settings</td></tr>
       </tbody></table></div>
@@ -402,8 +406,9 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
     ['Snapchat', 'snapchat|snaptr|sc-static\\.net|\\bsnap pixel'],
     ['Criteo', 'criteo|sponsoredads'],
     ['RTB House', 'rtb ?house|creativecdn'],
+    ['Twitter', 'twitter|\\btwq\\(|ads-twitter|static\\.ads-twitter'],
+    ['Baidu', 'baidu'],   // before Microsoft Ads: Baidu Tongji code says 'UET' too
     ['Microsoft Ads', 'microsoft (ads|advertising)|\\bbing\\b|\\buetq\\b|bat\\.bing|\\buet\\b'],
-    ['X', 'twitter|\\btwq\\(|ads-twitter|static\\.ads-twitter'],
     ['Reddit', 'reddit|\\brdt\\('],
     ['Listrak', 'listrak|_ltk\\b'],
     ['Dynamic Yield', 'dynamic ?yield|\\bDY\\b|DY\\.API|dy - '],
@@ -421,8 +426,8 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
     ['Taboola', 'taboola'], ['Outbrain', 'outbrain'], ['Quantcast', 'quantcast'], ['Yahoo', 'yahoo'],
     ['AppsFlyer', 'appsflyer'], ['Kelkoo', 'kelkoo'], ['A8', '\\ba8\\b'], ['Lunio', 'lunio'], ['UniDays', 'unidays'],
     ['Rokt', 'rokt'], ['Attentive', 'attentive'], ['Provenance', 'provenance'], ['Flixmedia', 'flixmedia|flix'],
-    ['Qubit', 'qubit'], ['Yandex', 'yandex'], ['Baidu', 'baidu'], ['LiveRamp', 'liveramp'], ['AB Tasty', 'ab ?tasty'],
-    ['intent.ly', 'intent\\.?ly'], ['Kakao', 'kakao|arttrk'], ['Adobe', 'adobe'],
+    ['Qubit', 'qubit'], ['Yandex', 'yandex'], ['LiveRamp', 'liveramp'], ['AB Tasty', 'ab ?tasty'],
+    ['Intent.ly', 'intent\\.?ly'], ['Kakao', 'kakao|arttrk'], ['Adobe', 'adobe'],
   ].map(([v, rx]) => [v, new RegExp(rx, 'i')]);
   const BASE_VENDORS = VENDORS.slice();
   const ALIASES = {
@@ -431,7 +436,7 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
     'Floodlight': ['Floodlight', 'FloodLight', 'SA360'], 'Awin': ['AWIN', 'AWin', 'Awin'], 'CHEQ': ['CHEQ', 'Cheq'],
     'GA4': ['GA4 Event', 'GA4', 'Google Analytics 4', 'GA'], 'Google Ads': ['Google Ads', 'AdWords', 'Adwords', 'GAds'],
     'Microsoft Ads': ['Microsoft Advertising', 'Microsoft Ads', 'Bing Ads', 'Bing', 'UET'], 'TTD': ['The Trade Desk', 'Trade Desk Pixel', 'Trade Desk', 'TTD'],
-    'Xandr': ['MiQ/Xandr', 'Xandr', 'AppNexus', 'MiQ'], 'X': ['Twitter', 'X'], 'Bazaarvoice': ['Bazaar Voice', 'Bazaarvoice', 'BV'],
+    'Xandr': ['MiQ/Xandr', 'Xandr', 'AppNexus', 'MiQ'], 'Twitter': ['Twitter', 'X'], 'Bazaarvoice': ['Bazaar Voice', 'Bazaarvoice', 'BV'],
     'RTB House': ['RTB House', 'RTBHouse', 'RTB'], 'Line': ['LINE', 'Line'], 'RingCentral': ['Ring Central', 'RingCentral'],
     'Snapchat': ['Snapchat', 'Snap'], 'Consent': ['Consent', 'OneTrust', 'Onetrust', 'OT'], 'CJ': ['Commission Junction', 'CJ'],
   };
@@ -439,16 +444,16 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
   const NORM = [[/\bTik ?Tok\b/g, 'TikTok'], [/\bTiktok\b/g, 'TikTok'], [/\bContent ?Square\b/g, 'Contentsquare'], [/\bAW[Ii][Nn]\b/g, 'Awin'],
     [/\bFloodLight\b/g, 'Floodlight'], [/\bOnetrust\b/g, 'OneTrust'], [/\bFacebook\b/g, 'Meta'], [/\bBazaar Voice\b/g, 'Bazaarvoice'],
     [/\bRing Central\b/g, 'RingCentral'], [/\bCheq\b/g, 'CHEQ']];
-  const GOOGLE = new Set(['GA4', 'Google Ads', 'Floodlight']);
+  const GOOGLE = new Set(['GA4', 'Google Ads', 'Floodlight', 'Google']);
   const TAG_TYPES = { html: 'Custom HTML', img: 'Custom Image', gaawe: 'GA4 Event', googtag: 'Google Tag', gaawc: 'GA4 Config',
     awct: 'Google Ads Conversion', sp: 'Google Ads Remarketing', gclidw: 'Conversion Linker', awud: 'Google Ads User Data',
     flc: 'Floodlight Counter', fls: 'Floodlight Sales', baut: 'Microsoft UET', crto: 'Criteo OneTag', pntr: 'Pinterest',
     twitter_website_tag: 'X Base', hjtc: 'Hotjar', bzi: 'LinkedIn Insight' };
-  const FIXED_VENDOR = { gaawe: 'GA4', googtag: 'GA4', gaawc: 'GA4', awct: 'Google Ads', sp: 'Google Ads', gclidw: 'Google Ads', awud: 'Google Ads',
-    flc: 'Floodlight', fls: 'Floodlight', baut: 'Microsoft Ads', crto: 'Criteo', twitter_website_tag: 'X', hjtc: 'Hotjar', bzi: 'LinkedIn' };
-  const TRIG_CODE = { PAGEVIEW: 'PV', DOM_READY: 'DOM', WINDOW_LOADED: 'WL', CUSTOM_EVENT: 'CE', CLICK: 'CLICK', LINK_CLICK: 'LINK',
-    ELEMENT_VISIBILITY: 'VIS', FORM_SUBMISSION: 'FORM', HISTORY_CHANGE: 'HIST', JS_ERROR: 'JSERR', TIMER: 'TIMER',
-    SCROLL_DEPTH: 'SCROLL', YOU_TUBE_VIDEO: 'YT', TRIGGER_GROUP: 'TG', INIT: 'INIT', CONSENT_INIT: 'CINIT', SERVER_PAGEVIEW: 'SPV', ALWAYS: 'ALL' };
+  const FIXED_VENDOR = { gaawe: 'GA4', googtag: 'GA4', gaawc: 'GA4', awct: 'Google Ads', sp: 'Google Ads', gclidw: 'Google', awud: 'Google Ads',
+    flc: 'Floodlight', fls: 'Floodlight', baut: 'Microsoft Ads', crto: 'Criteo', twitter_website_tag: 'Twitter', hjtc: 'Hotjar', bzi: 'LinkedIn' };
+  const TRIG_CODE = { PAGEVIEW: 'PV', DOM_READY: 'DOM', WINDOW_LOADED: 'WL', CUSTOM_EVENT: 'CE', CLICK: 'CAE - Click', LINK_CLICK: 'LINK',
+    ELEMENT_VISIBILITY: 'EV', FORM_SUBMISSION: 'FORM', HISTORY_CHANGE: 'History Change', JS_ERROR: 'JSERR', TIMER: 'Timer',
+    SCROLL_DEPTH: 'Scroll', YOU_TUBE_VIDEO: 'YT', TRIGGER_GROUP: 'TG', INIT: 'INIT', CONSENT_INIT: 'CI', SERVER_PAGEVIEW: 'SPV', ALWAYS: 'ALL' };
   const VAR_CODE = { v: 'DLV', jsm: 'CJS', c: 'CONST', k: 'COOKIE', u: 'URL', smm: 'LT', remm: 'RT', d: 'DOM', j: 'JSV', aev: 'AEV',
     f: 'REF', e: 'CEV', r: 'RAND', vis: 'VIS', gas: 'GAS', gtes: 'GTES', gtcs: 'GTCS', uv: 'UNDEF', awec: 'UPD',
     ed: 'ED', ctv: 'CTV', dbg: 'DBG', cid: 'CID', rh: 'RH', gtm: 'GTM' };
@@ -456,6 +461,8 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
     LINK_CLICK: 'Link Click', ELEMENT_VISIBILITY: 'Element Visibility', FORM_SUBMISSION: 'Form Submit', HISTORY_CHANGE: 'History Change', JS_ERROR: 'JS Error',
     TIMER: 'Timer', SCROLL_DEPTH: 'Scroll Depth', YOU_TUBE_VIDEO: 'YouTube Video', TRIGGER_GROUP: 'Trigger Group', INIT: 'Initialization',
     CONSENT_INIT: 'Consent Initialization', SERVER_PAGEVIEW: 'Server Page View', ALWAYS: 'All Events' };
+  const EXC_CODE = { CLICK: 'Click', LINK_CLICK: 'Links' };   // Exclude names use the plain word: 'Exclude - Click - ...'
+  const OLD_TRIG_CODES = ['CLICK', 'VIS', 'HIST', 'TIMER', 'SCROLL', 'CINIT', 'Click', 'Links', 'Link'];   // codes of earlier runs, still read on a re-run
   const CONSENT_WORD = { MKT: 'MKT', ANL: 'ANL', FUNC: 'FUNC' };
   const TAG_TYPE_SHORT = { html: 'cHTML', img: 'Image Pixel', gaawe: 'Event', googtag: 'Google Tag', gaawc: 'Config', awct: 'Conversion', sp: 'Remarketing',
     gclidw: 'Conversion Linker', awud: 'User Data', flc: 'Counter', fls: 'Sales', baut: 'UET', crto: 'OneTag', pntr: 'Pixel', twitter_website_tag: 'Base Pixel',
@@ -486,15 +493,724 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
   const LISTRAK_ACTION = { 'Activity.AddProductBrowse': 'Product Browse', 'Alerts.AddAlertWithIdentifiers': 'Sign Up For Alert', 'SCA.Update': 'Email Capture' };
   const TEMPLATE_EVENT_KEYS = ['eventName', 'event_name', 'eventType', 'event', 'standardEventName', 'eventId', 'tagType', 'type'];
 
+  // ---- reference names (Myprotein GTM-TLLKQLXB, Lookfantastic GTM-NHWTTFSL): <tag|tri|var> <set-up hash> <MP|LF|*>|<name> (' || ' between two names)
+  const REFERENCE_LINES = `
+tag 032a0fe1 *|Criteo - cHTML - View Item
+tag 047b5540 *|Twitter - cHTML - Page View
+tag 04a5e873 *|Dynamic Yield - cHTML - Newsletter Subscription
+tag 075fd13a *|GA4 - Event - Filter
+tag 07bcc71c *|RTB House - cHTML - Basket Page
+tag 094e89c1 *|Listrak - cHTML - Cart Update - Remove From Cart
+tag 09863022 *|Dynamic Yield - cHTML - Login
+tag 0a4a0894 LF|Xandr - Image Pixel - Basket Page
+tag 0aaf11fd *|Dynamic Yield - cHTML - Remove From Cart
+tag 0b9342b2 LF|Meta - cHTML - Organic Search Visit
+tag 0c42eddf LF|Bazaarvoice - cHTML - bvLoader
+tag 0cf04883 LF|Bazaarvoice - cHTML - bvQuestions
+tag 0d761b77 LF|Dynamic Yield - cHTML - Add To Wishlist
+tag 0e53171d LF|OneLink - cHTML - Update App Banner
+tag 0fd6a285 LF|Floodlight - Counter - 2.Engage - KPI - Engage - Social Share
+tag 10e90648 MP|AppsFlyer - cHTML - Smart Banners
+tag 117458d1 LF|Floodlight - Counter - 5.Checkout Flow - Checkout - View Basket
+tag 117ba235 *|Dynamic Yield - cHTML - Context Update - PDP
+tag 150041d3 *|Pinterest - Pixel - Search
+tag 18c75152 *|Criteo - cHTML - View Home
+tag 1a881c47 LF|GA4 - Google Tag - Configuration - DC-4506810 || MP|GA4 - Google Tag - Configuration - DC-4507112
+tag 1b566b13 *|TikTok - cHTML - Create Account
+tag 1c2cdbec LF|Yahoo - cHTML - Retargeting (Display)
+tag 1c7b1190 LF|TTD - Template - Ecom Events
+tag 1cd79ae1 MP|Baidu - cHTML - Tongji UET
+tag 1d752327 *|Dynamic Yield - cHTML - Sync Cart
+tag 1dec959c MP|Listrak - cHTML - Manual Subscription - Email
+tag 1e35b925 *|RTB House - cHTML - Category Page
+tag 1ead422d *|Meta - cHTML - Base
+tag 202cd3ab LF|TikTok - cHTML - View Content (en_GB)
+tag 20d3b47a *|GA4 - Google Tag - Configuration
+tag 21269bbb LF|Meta - cHTML - Loyalty
+tag 21660cc7 *|Snapchat - Pixel - View Content
+tag 245b5e6a LF|Yahoo - cHTML - General Site Tag
+tag 24d0a945 *|Criteo - cHTML - All Pages
+tag 25a088a6 MP|GA4 - Event - Add To Wishlist
+tag 277aeb3f LF|Xandr - Image Pixel - Homepage
+tag 279ae4ba LF|Rokt - cHTML
+tag 27d45918 *|GA4 - Event - Login
+tag 28d41386 MP|SA360 - Floodlight - Counter - Account Log In
+tag 297d0f40 MP|Xandr - cHTML - Pageview
+tag 297d2a67 *|ChatGPT Ads - cHTML - Items Added
+tag 2a00308c LF|Listrak - cHTML - Sign Up For Alert
+tag 2af0dc62 MP|Xandr - cHTML - MiQ/iPinYou - Cart Page
+tag 2b6c3436 LF|Floodlight - Counter - 3.Micro - KPI - Micro - Newsletter
+tag 2c7b42fd MP|! Persist Campaign Data - Template
+tag 2ca3c4e3 *|Pinterest - Pixel - Signup
+tag 2d0b3238 *|Snapchat - Pixel - Add To Cart
+tag 2d5efdad MP|Listrak - cHTML - Supersize
+tag 2d782007 *|GA4 - Event - View Item
+tag 2e304ee6 MP|Line - cHTML - Pageview 10 Seconds
+tag 2f14db16 LF|L'Oreal US - Image Pixel - Redken Clean Maniac Programmatic Basket View
+tag 2f392904 MP|Pinterest - Pixel - Base
+tag 32f742ad LF|Regenerate Tag - cHTML
+tag 3305a63d *|Meta - cHTML - PageView
+tag 34c1be6d LF|Twitter - cHTML - Base
+tag 34cf93b2 *|RTB House - cHTML - Listing
+tag 3648deea *|Dynamic Yield - cHTML - Keyword Search
+tag 3741c5d6 LF|Narrativ - cHTML - All Pages
+tag 386494f5 MP|Xandr - cHTML - Product Page GB
+tag 393bb814 MP|SA360 - Floodlight - Counter - Pageview - Category
+tag 3a2a73b1 *|CHEQ - cHTML
+tag 3a7a69ce LF|Floodlight - Counter - 4.Pages - KPI - Pages - Product Detail Page Consent Mode || MP|SA360 - Floodlight - Counter - Pageview - Product
+tag 3aa1537f LF|Reddit - cHTML - Add To Cart
+tag 3ae3641e MP|Xandr - cHTML - Cart JP
+tag 3be8c603 MP|Line - cHTML - (Vector)
+tag 3e4e1207 MP|GA4 - Event - Ring Icon Viewed
+tag 3e82bf70 LF|RingCentral - cHTML - Hide RingCentral
+tag 3f300a78 LF|Floodlight - Counter - 2.Engage - KPI - Engage - Video Plays
+tag 3fff40f5 MP|Xandr - cHTML - MiQ/iPinYou - Pageview - Landing Pages
+tag 40609781 LF|Xandr - Image Pixel - Tracking
+tag 42ddbd5d LF|Floodlight - Counter - 3.Micro - KPI - Micro - User Login
+tag 439025b8 MP|Xandr - cHTML - Product Page US
+tag 441a9a30 MP|SA360 - Floodlight - Counter - Pageview - Homepage
+tag 444b2f4f MP|Listrak - cHTML - Loyalty Subscribe
+tag 44914da3 MP|Line - cHTML - Add To Cart
+tag 475e9cc5 LF|GA4 - Event - Widget Card
+tag 47617ba8 MP|Consent - cHTML - OneTrust - Cookie Popup Opt In OT CDN
+tag 4830ee49 LF|RingCentral - cHTML - Show RingCentral
+tag 48e8eaff LF|Xandr - Image Pixel - LF DM Home Page Tracking
+tag 496f9dcd LF|Pinterest - Pixel - Base
+tag 4a318139 LF|Bazaarvoice - cHTML - bvReviews
+tag 4c325934 MP|Xandr - cHTML - Product Page JP
+tag 4d10db2b *|Snapchat - Pixel - Pageview
+tag 4fc1ab33 *|Listrak - cHTML - Manual Subscription - SMS
+tag 505815cf MP|Xandr - cHTML - All Pages JP
+tag 513942d8 *|Dynamic Yield - cHTML - Base
+tag 51d669de *|GA4 - Event - Coupon Code
+tag 51f82c4e *|Criteo - cHTML - View Basket
+tag 52edb019 MP|Google Ads - Remarketing - All Pages (PL)
+tag 54646c43 LF|GA4 - Event - Organic Search Visit
+tag 5498436e MP|Xandr - cHTML - Homepage US
+tag 54d6fb8f *|RTB House - cHTML - Product Page
+tag 5644d890 MP|RingCentral - cHTML
+tag 57494cf0 *|GA4 - Event - Sign Up
+tag 58131246 *|Listrak - cHTML - Cart Update - Add To Cart
+tag 594ecec2 LF|HashPhoneNumber - Template
+tag 5ad72789 MP|Contentsquare - cHTML - All Pages
+tag 5b299467 LF|Yahoo - cHTML - Retargeting
+tag 5c71ba12 LF|SDK With Integrity - cHTML
+tag 5c8b288a MP|Dynamic Yield - cHTML - Add To Wishlist
+tag 5cdbc40b *|Awin - Master (journey)
+tag 5d8dbb98 LF|Google Ads - Remarketing - Smart Pixel - DRM Test
+tag 5e2d78a5 *|Meta - cHTML - View Content
+tag 5ee1a29d MP|Google Ads - cHTML - Cuponation Basket Remarketing
+tag 6028c553 *|TikTok - cHTML - Base
+tag 61e44ed4 *|TikTok - cHTML - Search
+tag 629d29ec MP|AppsFlyer - cHTML - Advanced SDK
+tag 63ce642a MP|SA360 - Floodlight - Counter - Pageview - Cart - ACM
+tag 640afc29 *|GA4 - Event - Generate Lead
+tag 64514482 LF|Provenance - cHTML - SDK With Integrity (PDPs)
+tag 64d01901 LF|SponsoredProductAddedToWishlist - cHTML
+tag 653d478d LF|Google Ads - Template - Conversion - 1067408938 - All Pages
+tag 6550a32a MP|A8 - cHTML - Affiliate Page Tag - JP Only
+tag 65cd5512 LF|Criteo - cHTML - SponsoredAdsPDPRendered
+tag 6758d457 MP|SA360 - Floodlight - Counter - Pageview ACM
+tag 6816b9ba *|Pinterest - Pixel - Page Visit
+tag 69386f15 MP|Google Ads - Remarketing - All Pages (PT)
+tag 69c4712e MP|Xandr - cHTML - All Pages US
+tag 69cdc01d MP|Listrak - cHTML - Email Capture
+tag 6a643cba *|Dynamic Yield - cHTML - Consent Update
+tag 6bb0094f MP|Xandr - cHTML - MiQ/iPinYou - Homepage
+tag 6d7af660 MP|Contentsquare - cHTML - Add To Cart Popup Dismissed
+tag 6d898eb5 LF|Listrak - cHTML - Manual Subscription - Email
+tag 6eb6d8ed MP|RTB House - cHTML - Wishlist
+tag 6eff8aa6 *|GA4 - Event - Page View - No Initial Consent For PV Then Consent
+tag 6f19217b MP|SA360 - Floodlight - Counter - Play Video
+tag 6f86f3e0 *|GA4 - Event - View Cart
+tag 6fd01a50 LF|Listrak - cHTML - Email Capture
+tag 708a5a2a *|CHEQ - cHTML - Meta
+tag 70961388 MP|Microsoft Ads - cHTML - Base w/ Consent Signal
+tag 713c3bb5 MP|Listrak - cHTML - Store SKU To Remove
+tag 715a3f43 LF|Google Ads - Remarketing - Smart Pixel - Master || MP|Google Ads - Remarketing
+tag 71c96fa2 LF|Meta - cHTML - Add To Wishlist
+tag 73700ae8 *|GA4 - Event - Empty List
+tag 739e4bff LF|Contentsquare - cHTML - All Pages
+tag 73c50995 *|GA4 - Event - Add To Cart
+tag 74307077 *|Dynamic Yield - cHTML - Signup
+tag 75cbdf0a LF|Consent - cHTML - OneTrust - Cookie Popup Opt In OT CDN
+tag 77041f51 MP|Google Ads - Remarketing - All Pages (HR)
+tag 7749683e *|Dynamic Yield - cHTML - Page Context, Consent
+tag 7763ed2b LF|Floodlight - Counter - 4.Pages - KPI - Pages - Collection
+tag 7826251c LF|Contentsquare - cHTML - Add To Wishlist
+tag 79163f30 *|Contentsquare - cHTML - Set Up
+tag 7c569d13 *|Listrak - cHTML - Base
+tag 7f48197a MP|GA4 - Event - Organic Search Visit
+tag 817ca91e *|Pinterest - Pixel - View Content
+tag 81f56d16 LF|Xandr - Image Pixel - LF DM Imedeen Brand Page Tracking
+tag 8234ab08 LF|Criteo - cHTML - SponsoredAdsBannerRendered
+tag 8255b93a *|CHEQ - Image Pixel - All Pages
+tag 82f95713 LF|Bazaarvoice - cHTML - bvRatingSummary
+tag 8377b632 MP|Google Ads - Template - Youtube Microconversion - 735897452 - Pageview
+tag 83d3f5f0 *|Contentsquare - cHTML - Base Tag (app)
+tag 84668880 LF|L'Oreal US - Image Pixel - Redken Clean Maniac Programmatic Add To Cart Button
+tag 84e0d79a LF|Microsoft Ads - cHTML - Base w/ Consent Signal
+tag 86d219bc LF|Floodlight - Counter - 4.Pages - KPI - Pages - Homepage
+tag 8acaeb88 MP|Google Ads - Template - YouTube Microconversion - 735897452 - Product Page
+tag 8b5edbd8 *|Contentsquare - cHTML - Add To Cart
+tag 8bb9acca *|Consent - cHTML - OneTrust - Consent Updated
+tag 8c21dbb0 *|GA4 - Event - Promotion Events
+tag 8d64cd01 *|Contentsquare - cHTML - Dynamic Variables
+tag 8f20ae91 *|GA4 - Event - Remove From Cart
+tag 8f583437 *|Criteo - cHTML - View Search Result
+tag 8fbba041 MP|Listrak - cHTML - Email Unsubscribe
+tag 90bb21d3 LF|Line - cHTML - UTM Pass v2
+tag 937e25d7 MP|Window Resize Tag - cHTML
+tag 94ea7a7a *|Consent Mode - Template - Update
+tag 965b2062 *|GA4 - Event - Page Not Found
+tag 968ae7a3 MP|Twitter - cHTML - Base
+tag 981269fa *|GA4 - Event - No Search Results
+tag 9a91eccf *|Contentsquare - cHTML - PII Masking
+tag 9af0b48d MP|Xandr - cHTML - Homepage GB
+tag 9bc5aefe LF|L'Oreal US - Image Pixel - Redken Clean Maniac Programmatic Page View
+tag 9ca2ef82 *|Meta - cHTML - Lead
+tag 9d19e531 *|Dynamic Yield - cHTML - Add To Cart
+tag 9f19fa06 *|Dynamic Yield - cHTML - Promo Code Entered
+tag 9f97a0df MP|Meta - cHTML - Add To Wishlist
+tag 9fad7a51 *|Google - Conversion Linker
+tag a36ccef8 LF|Google Ads - Template - Conversion - 719012514 - Product Page
+tag a3fdd344 *|Awin - Consent Signals
+tag a430f34b MP|Google Ads - Remarketing - All Pages (RU)
+tag a4c01f47 LF|Contentsquare - cHTML - Add To Cart Popup Dismissed
+tag a4c565b8 LF|Floodlight - Counter - 4.Pages - KPI - Pages - Category
+tag a62dc279 MP|Xandr - cHTML - MiQ/iPinYou - Pageview
+tag a972e8ca *|Consent - cHTML - Set Cookie - Actual Cookie Consent
+tag aa77781b LF|Floodlight - Counter - 1.Global - Global Collector - All Pages
+tag aa81c023 LF|GA4 - Event - Add To Wishlist
+tag aaa3ac82 LF|Listrak - cHTML - Loyalty Subscribe
+tag b18ce648 *|RTB House - cHTML - Add To Cart
+tag b1d85f54 LF|Floodlight - Counter - 3.Micro - KPI - Micro - Sign Up
+tag b2809539 *|ChatGPT Ads - cHTML - Base
+tag b2c79282 MP|Line - cHTML - Pageview - Product
+tag b2e46f0a MP|Xandr - cHTML - Homepage JP
+tag b2ebcec6 *|GA4 - Event - Ecommerce Events
+tag b3b4be12 MP|SA360 - Floodlight - Counter - Pageview - Product List Page
+tag b78cd66d MP|ChatGPT Ads - cHTML - Content Viewed
+tag b8188207 MP|Sightmill - cHTML - Blogs Page Only
+tag bbe08cc7 LF|Xandr - Image Pixel - All Pages
+tag bde4316f *|Contentsquare - cHTML - Begin Checkout (app)
+tag bedc329f *|GA4 - Event - Out Of Stock
+tag bfcc136e LF|ChatGPT Ads - cHTML - Content Viewed
+tag c01a950a *|Consent Mode - Template - Default
+tag c1642862 LF|SponsoredProductAddedToBasket - cHTML
+tag c216da4b LF|Provenance - cHTML - Brand Pages
+tag c23e1279 *|ChatGPT Ads - cHTML - Page Viewed
+tag c31b9257 MP|Google Ads - Remarketing - All Pages (RO)
+tag c4e48479 *|GA4 - Event - Page View
+tag c6ffee48 LF|RTB House - cHTML - Wishlist
+tag c7208dbc LF|TTD - Template - Add To Cart
+tag c7e23352 LF|TTD - Template - View Item
+tag c7fb0981 MP|Listrak - cHTML - Sign Up For Alert
+tag c86e0494 LF|TikTok - cHTML - Add To Cart (en_GB)
+tag c94f53a5 MP|Xandr - cHTML - All Pages GB
+tag c9575699 LF|Listrak - cHTML - Clear Items After Purchase
+tag cb41a419 LF|Xandr - Image Pixel - Product Page
+tag cbb220df MP|Line - cHTML - Complete Registration
+tag cd44573d LF|Floodlight - Counter - 5.Checkout Flow - Checkout - Add To Basket || MP|SA360 - Floodlight - Counter - Add To Cart
+tag cd671981 *|Criteo - cHTML - View List
+tag cde3614f LF|Bazaarvoice - cHTML - bvInlineRatings
+tag ce365a60 *|Pinterest - Pixel - Add To Cart
+tag cf7df8d7 MP|Xandr - cHTML - Cart GB
+tag cfa415bb LF|Criteo - cHTML - SponsoredAdsPLPRendered
+tag cfdd2c50 *|AppsFlyer - cHTML - Smart Script
+tag d08379a6 LF|Reddit - cHTML - View Content
+tag d111af6a *|Clear View Item DL - cHTML
+tag d2439dfc LF|A8 - cHTML - Affiliate Page Tag
+tag d3114d9b LF|RingCentral - cHTML
+tag d4e225bb *|RTB House - cHTML - Custom Brand Tag
+tag d57632f6 MP|SA360 - Floodlight - Counter - Create Account
+tag d6ea4baa *|GA4 - Event - View Home
+tag d7a776e7 LF|SDK - cHTML
+tag d971e032 *|Criteo - cHTML - Add To Cart
+tag d9b8072c *|TikTok - cHTML - View Content
+tag da692c64 MP|SA360 - Floodlight - Counter - Lead
+tag da847b28 *|GA4 - Event - View Item List
+tag da9e7e53 MP|Line - cHTML - Scroll Depth - 50
+tag dafeb237 *|RTB House - cHTML - Home Page
+tag dcc24b91 MP|Contentsquare - cHTML - Add To Wishlist
+tag df890394 LF|Criteo - cHTML - SponsoredAdsBasketRendered
+tag dfb2d781 LF|L'Oreal US - Image Pixel - Redken Clean Maniac Programmatic Shop Now Button
+tag dfd8eb42 LF|Reddit - cHTML - Page Visit
+tag e0deca67 MP|Google Ads - Remarketing - All Pages (NL)
+tag e28dbff5 *|CHEQ - cHTML - TikTok
+tag e2abcc82 LF|Intent.ly - Template - Intently
+tag e63f10c4 *|TikTok - cHTML - Pageview
+tag e8ac4438 MP|Listrak - cHTML - Clear Items After Purchase
+tag eb88b5fa LF|GA4 - Event - Ring Icon Viewed
+tag ebf9dcf1 *|Contentsquare - cHTML - Add To Cart (app)
+tag ec9e4d2f LF|TTD - Template - Page View
+tag edae4a38 MP|Apple Business Chat - cHTML
+tag ee175bdf *|Listrak - cHTML - Product Browse
+tag f35601d8 *|Meta - cHTML - Add To Cart
+tag f4437a05 *|RTB House - cHTML - Other Pages
+tag f6670ad9 *|TikTok - cHTML - Add To Cart
+tag f6f322a0 LF|Reddit - cHTML - Base
+tag fc3a5bba LF|Provenance - cHTML - Product Pages
+tag fc9be152 *|Dynamic Yield - cHTML - Context Update - Basket
+tag fdb1f1a1 LF|Flixmedia - cHTML - In-Page
+tag fe0927bd MP|Line - cHTML - Base
+tri 0009f64f *|CHEQ - CE - Response (bots)
+tri 0049440d *|CE - OneTrustGroupsUpdated - Page Category
+tri 0106f011 MP|Listrak - CE - customEvent - Loyalty Sign Up
+tri 02190268 *|CE - OneTrustGroupsUpdated - All Pages (except basket)
+tri 04c6761f *|CE - PageLoad - Page Path - Basket
+tri 052b91be MP|WL - All Pages - URL (RU)
+tri 062eef3b *|Listrak - CAE - Click - Page Path - Email Contact Preferences (opt in) - MKT
+tri 074cabf9 MP|Line - Scroll - 50
+tri 0b90948c LF|Xandr - CE - optanonConsentUpdated - Basket Page (UK, AU, US only) - MKT
+tri 0bb07a6a MP|RingCentral - Page Path - Account
+tri 0bd61656 MP|RingCentral - Page View - User Details - Excl. WL App & AI Exp
+tri 0c719bca MP|Listrak - CAE - Click - Page Path - Contact Preferences - Loyalty - MKT
+tri 0d93937b *|WL - All Pages Except PDP
+tri 0d95c729 *|Listrak - CAE - Click - Page Path - Login - MKT
+tri 0e2360b4 LF|Line - WL - Fbclid Is Not Undefined
+tri 0e310868 *|Exclude - CE - Visitor Location - CN
+tri 0f7a1247 LF|Xandr - WL - Page Category - Homepage (UK, AU, US Only) - MKT
+tri 12adba17 *|Exclude - CE - ecommerce.items.0.item_id s* - Basket
+tri 12c3f10c LF|CE - SponsoredAdsPLPRendered
+tri 132f20a3 *|CE - OneTrustGroupsUpdated - Page Category - Product
+tri 153e3473 MP|CE - OneTrustGroupsUpdated - URL (RO)
+tri 15bd5e16 LF|Xandr - CE - optanonConsentUpdated - Product Page (UK, AU, US only)
+tri 15d8f46e LF|CE - SponsoredProductAddedToWishlist
+tri 16d57769 MP|Xandr - WL - Page Path - Basket (CN only) - MKT
+tri 18170f76 LF|Contentsquare - CE - elysiumEvent - ATC Modal Closed
+tri 199787ea MP|CE - optanonConsentUpdated (zh_CN)
+tri 19b45ef3 MP|Line - Timer - 10 Seconds
+tri 1a1a6612 *|Exclude - CE - Bot
+tri 1aba134a LF|DOM - Page Category - Home - MKT
+tri 1c07c3c1 *|CE - Apply Coupon Success
+tri 1ca78bad *|CE - Page Not Found
+tri 1dfb1468 LF|RingCentral - Exclude - CE - userDetails - Channel ID Undefined - User Agent - ecom_whitelabel_app
+tri 1ee87a9c *|Exclude - CE - Microsoft Advertising ID Undefined
+tri 1f1d61ec LF|Exclude - CE - Locale (en_GB)
+tri 20552714 LF|CE - SponsoredAdsBannerRendered
+tri 20a55e6a *|Listrak - CAE - Click - Create Account - MKT
+tri 22e1ada4 MP|Xandr - WL (zh_CN) - MKT
+tri 24436f37 *|Exclude - CE - URL (.cn)
+tri 2468da48 LF|L'Oreal US - WL - Redken Clean Maniac List Page View - MKT
+tri 25026fb5 LF|Xandr - CE - optanonConsentUpdated - Homepage (UK, AU, US only) - MKT
+tri 254ef01d MP|WL - All Pages - URL (PL)
+tri 27108c73 *|CE - OneTrustGroupsUpdated
+tri 28a000a9 LF|Exclude - CE - Looks Like Social Circle Town Bot Traffic Undefined
+tri 296f5d8a *|Exclude - CE - optanonConsentUpdated - Is China
+tri 2a0a9ed8 MP|WL - All Pages - URL (NL)
+tri 2e4541ec *|Exclude - CE - Performance & Analytics Cookies Allowed (true)
+tri 2f29cfe5 LF|WL - Organic Search Visit
+tri 2fe9b591 LF|L'Oreal US - CE - Redken Clean Maniac Basket View - MKT
+tri 300b9276 LF|LINK - Social Outbound Click
+tri 305c6f2f *|CE - PageLoad - Category (brand name)
+tri 3069505c *|CE - gtm_consent_default - Listing (non-search)
+tri 30e5c3c1 *|CE - ecom_event (remove_from_cart)
+tri 32a5a149 LF|CE - SponsoredProductAddedToBasket
+tri 32e9e8e2 MP|Exclude - WL - URL - myprotein.jp
+tri 362b41fd MP|Xandr - WL - Page Category - Homepage (US only) - MKT
+tri 36d3fb0c MP|CE - form_submit - Page URL - Log In - ACM
+tri 37d6e379 LF|Yahoo - WL - All Pages (JP) - MKT
+tri 38bffa7c LF|Exclude - WL - Us.lookfantastic.com
+tri 39d934a3 MP|Xandr - WL - Page Category - Home (zh_CN only) - MKT
+tri 3c43d370 *|WL - Page Category - Home
+tri 3d70d651 MP|Line - CE - OneTrustGroupsUpdated - All Pages (JP only) - MKT
+tri 3f80aefa *|CE - elysiumEvent - Filter Applied
+tri 40b1045c LF|CE - SponsoredAdsBasketRendered
+tri 40c47cd0 LF|Exclude - CE - Experiment AI Chatbot True - Page Path - c/help-centre
+tri 417a4c91 MP|Exclude - CE - Content Square Tag ID Undefined
+tri 4319fc7f *|WL - All Pages
+tri 439950aa *|PV - No Consent
+tri 45f8ae3b LF|Exclude - WL - User Agent
+tri 4737dd52 MP|Xandr - WL - All Pages (GB only) - MKT
+tri 4766d886 LF|YT - Youtube Video
+tri 4a137db4 MP|Xandr - WL - Page Category - Product (GB only) - MKT
+tri 4a41fba0 *|Exclude - CE - Listrak Merchant ID Undefined
+tri 4aafc34f LF|DOM - All Pages - No Basket
+tri 4b00daf7 LF|OneLink - PV - /c/lookfantastic-app/
+tri 4cec78d3 MP|Listrak - CAE - Click - Page Path - Account (opt-out)
+tri 4f073715 LF|PV - All Pages (GB)
+tri 4ff557da LF|Exclude - CE - Www.lookfantastic.com - M.lookfantastic.com
+tri 51a07fa4 LF|CAE - Click - Email
+tri 51ce0fe6 *|Listrak - CAE - Click - Page Path - Contact Preferences - MKT
+tri 53021dbd *|CE - view_item_list (empty list)
+tri 53522c22 LF|CE - ecom_event - add_to_cart (en_GB)
+tri 54308a65 *|CE - custom_event - Login
+tri 543b1153 MP|A8 - CE (JP only) - MKT
+tri 5573f8f1 LF|Listrak - CAE - Click - Join The Waitlist Btn - MKT
+tri 558e1515 MP|Xandr - CE - optanonConsentUpdated - Page Category - Home (zh_CN Only ) - MKT
+tri 56566238 MP|Listrak - WL - Clear Cookie Flag
+tri 56f61af5 LF|Xandr - CE - optanonConsentUpdated (UK, AU, US only) - MKT
+tri 58b39538 MP|CE - OneTrustGroupsUpdated - URL (HR)
+tri 59867bf0 *|RTB House - CE - PageLoad - Category
+tri 5adcd699 MP|Xandr - WL - Page Category - Homepage (JP only) - MKT
+tri 5c4e9a4e LF|Exclude - Click - Marketing Cookies Allowed (true / granted)
+tri 5e0dc374 LF|A8 - CE (JP only) - MKT
+tri 5eeac83e *|CE - optanonConsentUpdated
+tri 5ff20204 LF|CE - SponsoredAdsPDPRendered
+tri 6033aa80 *|CE - ecom_event (view_item)
+tri 605dcdce LF|Contentsquare - CE - Initiate Checkout (app) || MP|Contentsquare - CE - Initiate Checkout (App)
+tri 60e0c4ae LF|CE - Brand Pages
+tri 634e48a1 LF|Xandr - CE - PageLoad - Basket Page (UK, AU, US Only) - MKT
+tri 65f33b2f *|CE - OneTrust - Cookie Notification Closed
+tri 665061a8 *|CHEQ - CE - Response (suspicious)
+tri 6799ca3f *|Listrak - CAE - Click - Page Path - Checkout (continue as guest btn) - MKT
+tri 690906a1 *|CE - custom_event - Sign Up
+tri 69e218ff LF|WL - Log In - MKT
+tri 6dd202a8 *|CE - ecom_event (add_to_cart) - Basket
+tri 6ff84499 LF|Listrak - WL - Clear Cookie Flag
+tri 705bed6b MP|RingCentral - PV - AI Shopping Assistant Experiment Present
+tri 70969499 LF|Exclude - Links - Marketing Cookies Allowed (true / granted)
+tri 70d8bbad MP|Listrak - CE - ecom_event (add_to_cart) - Supersize Button - MKT
+tri 738e902a MP|CE - OneTrustGroupsUpdated - Local (pt_PT)
+tri 74bc99f6 *|Exclude - CE - ecom_event (view_item$|add_to_cart$|remove_from_cart$|add_to_wishlist)
+tri 74bdd500 LF|RingCentral - CE - Ingenuity Chatbot Opened
+tri 74dff8f4 MP|WL - Page Path - Basket
+tri 7678a041 LF|Exclude - CE - .* - Page Path
+tri 7750a3e2 LF|Xandr - CE - optanonConsentUpdated - Page URL - Home Only - MKT
+tri 77b1daef LF|Xandr - WL - Page Category - Home Only - MKT
+tri 78a6dfbb *|CE - User Agent - ecom_whitelabel_app
+tri 7a7ada9a LF|CE - OneTrustGroupsUpdated - Category Page - MKT
+tri 7ab0f92a LF|Contentsquare - History Change - UserAgent (app) || MP|Contentsquare - History Change - UserAgent (App)
+tri 7c1df39f MP|CE - OneTrustGroupsUpdated - URL (NL)
+tri 7c49677b MP|WL - Functional - All Pages - Dom Ready - FUNC
+tri 7da72127 MP|Listrak - CAE - Click - Page Path - Email Contact Preferences (opt out)
+tri 7dd093cb *|CE - Zero Search Results
+tri 7e542678 LF|CE - ecom_event - select_item|view_search_results
+tri 7ec8811e LF|WL - Category Page - MKT
+tri 7f6cdb46 MP|Xandr - CE - Page Category - Basket (zh_CN only ) - MKT
+tri 7fa4a6ff MP|Exclude - DOM - Query String - disabledTag - Ga
+tri 807ee007 *|OneTrustGroupsUpdated - Home
+tri 80cacbcb *|WL - Page Path - Search
+tri 83f5c9a8 LF|CE - ecom_event (add_to_wishlist)
+tri 850cf964 *|CE - gtm_consent_default - Page Category - Other
+tri 873e51b3 LF|WL - SignUp - MKT
+tri 87a1d396 LF|Xandr - WL - Banner - Landing Pages
+tri 897f724d MP|CE - elysiumEvent (add_to_wishlist)
+tri 8b724ce1 LF|CE - PageLoad
+tri 8c33d955 MP|Sightmill - PV - Blog Page - ANL
+tri 8d26d5d0 LF|Rokt - WL - Page Path (all-products-new/v2/)
+tri 908c8c8a MP|Xandr - WL - Page Category - Homepage (GB only) - MKT
+tri 90ca4af2 LF|L'Oreal US - CE - Redken Clean Maniac Page View - MKT
+tri 917664e7 MP|Xandr - WL - Page Path - Basket (JP only) - MKT
+tri 919a85e4 *|CE - productView - Out Of Stock
+tri 92063986 *|CE - gtm_consent_default - Basket
+tri 95391d41 LF|Exclude - CE - OptanonConsentUpdated - Marketing Cookies Allowed True - Is Not UK
+tri 9569e3b7 *|Listrak - CAE - Click - Page Path - Account - MKT
+tri 95a8d591 MP|A8 - WL (JP only) - MKT
+tri 963205d7 LF|CE - optanonConsentUpdated (US only) - MKT
+tri 96a96318 LF|Flixmedia - CE - Content
+tri 98123956 *|CE - OneTrustGroupsUpdated - MKT
+tri 99e0b49b *|CE - gtm_consent_default - Page Category - Home
+tri 9b47dcdb LF|CAE - Click - registation_submit_form
+tri 9e3eafd1 MP|Xandr - WL - Page Category - Product (JP only) - MKT
+tri 9ef6f912 LF|WL - URL Query - Utm Source Is Not Undefined
+tri 9fdc5ade *|CE - elysiumEvent (apply_coupon_fail/success)
+tri a01e5885 LF|Xandr - WL - Page URL - Imedeen Only - MKT
+tri a05a4119 LF|CE - OneTrustGroupsUpdated - Page Category - Home - MKT
+tri a1ac8f2f *|CI - Page Category - Login
+tri a3c14841 MP|Sightmill - CE - Blog - ANL
+tri a405c171 MP|Xandr - WL - All Pages (JP GB US) - MKT
+tri a4901ab3 LF|WL - Page View - Checkout Start
+tri a4aa5dfb MP|WL - All Pages - URL (HR)
+tri a51f85c2 MP|WL - All Pages (JP only) - MKT
+tri a5387611 *|CE - ecom_event
+tri a6571229 LF|Xandr - WL - URL - Has Affil URL - MKT
+tri a69964cf LF|CE - ecom_event (view_item) (en_GB)
+tri a76d75d1 LF|Xandr - CE - optanonConsentUpdated - Page URL - Imedeen Only - MKT
+tri a7c79b84 MP|WL - All Pages (zh_CN)
+tri ac1fc7c5 MP|Xandr - WL - Page Category - Product (US only) - MKT
+tri ac7b4721 LF|Exclude - CE - Content Square Tag ID Undefined
+tri acb1fbb5 LF|WL - Gclid Is Not Undefined
+tri ad23cb04 MP|WL - All Pages - URL (RO)
+tri ad2848da MP|Xandr - CE - optanonConsentUpdated (zh_CN ) - MKT
+tri ade0b3aa MP|CE - gtm_consent_default - Page Category - Category
+tri aedc8cd4 *|CHEQ - TG - No Initial Consent For PV Then Consent + Cheq (sus)
+tri b0355ae5 LF|Listrak - CAE - Click - Click Text - Newsletter Signup - MKT
+tri b2b1ea10 MP|EV - Ring Central Icon Viewed
+tri b3740a11 LF|DOM - Category Page - MKT
+tri b41d3456 MP|Listrak - CAE - Click - Page Path - Contact Preferences (old opt out) - MKT
+tri b491393e *|WL - Page Category - Product
+tri b5117a2a LF|Exclude - CE - Lookfantastic - Debug Mode False
+tri b7ba77dc *|CE - gtm_consent_default - Page Category - Search
+tri b9755288 MP|CE - gtm_consent_default - Page Path - Home
+tri ba00fc42 LF|Regenerate Tag - WL - Regenerate Product Purchase
+tri bd352ac9 MP|Listrak - CAE - Click - Click ID - Newsletter Signup - MKT
+tri bd741dad *|Exclude - DYEnabled - False
+tri be581bef LF|L'Oreal US - WL - Basket Page Contains Redken Clean Maniac - MKT
+tri c0b62904 LF|Xandr - WL - Product Page (UK, AU, US Only)
+tri c0ffcf85 LF|EV - Ring Central Icon Viewed
+tri c16b70c1 LF|WL - Newsletter Sign Up - MKT
+tri c1aa113b LF|Exclude - CE - C/offers/all-products-new/v2
+tri c1d560af *|CE - customEvent - Email Sign Up
+tri c30fcd35 *|WL - Locale (US only) - MKT
+tri c3745d98 LF|Bazaarvoice - CE - Product Item Ratings
+tri c4b50aa8 LF|Meta - CE - Loyalty/Lead Sign Up
+tri c71b9586 LF|A8 - WL (JP only) - MKT
+tri c7aa08fb LF|Exclude - WL - URL - Lookfantastic.jp
+tri c83cbec6 *|RTB House - CE - OneTrustGroupsUpdated - Category
+tri c8e657e1 LF|WL - Create Account - MKT
+tri c986bb67 *|CE - Promotion
+tri cd8e8114 *|CE - OneTrustGroupsUpdated - Basket
+tri cd90bb58 LF|Xandr - CE - optanonConsentUpdated - AppNexus
+tri ce3195b1 MP|WL - All Pages - Locale (PT)
+tri d010eb8b *|CE - ecom_event (add_to_cart)
+tri d1d4f2c5 MP|Exclude - CE - Host - Myprotein
+tri d43dd756 *|Exclude - CE - Marketing Cookies Allowed (true / granted)
+tri d4e0621d *|CE - gtm_consent_default - Product Page
+tri d65bb94d *|CE - OneTrustLoaded
+tri d7617b4b LF|Xandr - WL - All Pages (UK, AU, US Only) - MKT
+tri da42ed17 MP|Contentsquare - CAE - Click - ATC Modal Closed
+tri da7b5c2d *|CHEQ - CE - Response (malicious)
+tri dc348e0f MP|CE - gtm_consent_default
+tri df5d9e00 *|CHEQ - Initialization - All Pages
+tri dfd278ba *|CE - view_item_list
+tri dff2f9ca LF|RingCentral - Page Path - Account
+tri e04d4ba9 MP|CE - OneTrustGroupsUpdated - URL (RU)
+tri e17209ae MP|CE - OneTrustGroupsUpdated - URL (PL)
+tri e19e9473 LF|CAE - L'Oreal US - CLICK - L'Oreal Redken Clean Maniac - Add To Cart Button - MKT
+tri e3264cfb *|WL - Page Path - /
+tri e4fb7a11 *|TG - No Initial Consent For PV Then Consent
+tri e5f6107a LF|CAE - L'Oreal US - CLICK - L'Oreal Redken Clean Maniac - Shop Now Button - MKT
+tri e7f96be0 LF|Provenance - CE - Product Pages
+tri ea6c43fa MP|Xandr - WL - Page Path - Basket (GB only) - MKT
+tri ea9b1fae LF|Contentsquare - CE - add_to_cart (app) || MP|Contentsquare - CE - add_to_cart (App)
+tri ec11aa63 LF|Bazaarvoice - CE - Product Item Ratings Update
+tri ed8b0d91 *|CE - OneTrustGroupsUpdated - Category (brand name)
+tri ededdc70 *|CI - OneTrust - Pop Up (opt in) CDN
+tri ee42cd4e LF|CE - elysiumEvent - Widget Card Click - ANL
+tri ef64ac6e MP|Listrak - CAE - Click - Join The Waitlist Btn - MKT
+tri ef8258da LF|CE - OnetrustGroupsUpdated (GB)
+tri efb4e769 LF|Link - Referral Outbound Click
+tri f1f3dc7d LF|Exclude - CE - .* - Server Side Google Ads
+tri f4419bbb LF|Bazaarvoice - CE - PDP Reviews
+tri f4bb9202 LF|Exclude Product - 12636601
+tri fb4d22c3 *|CE - OneTrustGroupsUpdated - Product Page
+tri fe8285ef MP|Listrak - CAE - Click - Loyalty (opt out)
+tri feb94d0c MP|WL - Organic Search Visit
+tri fef3321d *|CE - optanonConsentUpdated - MKT
+tri fefb513d LF|Xandr - CE - optanonConsentUpdated - Has Affil URL - MKT
+tri ff5da93b LF|RingCentral - CE - Ingenuity Chatbot Closed
+tri ff6c52d3 *|DOM - Listrak
+tri ffd38041 MP|YT - Youtube Video - ACM
+var 00914d46 *|COOKIE - LtkClear
+var 01593ad9 LF|DLV - shippingDestination
+var 01bec2e0 *|DLV - pageTitle
+var 0220366d *|JSV - window.location.href
+var 026b4cde LF|DLV - subsite
+var 05240cdc LF|DLV - enableSubscribeAndGain
+var 05d8380e *|DLV - pageAttributes.0.listPage
+var 05e95315 LF|CJS - Is Mobile Viewport
+var 062903b4 MP|CJS - Page Currency
+var 0a22a990 *|CJS - Event - Event Category
+var 0b702aab *|RT - Page Category
+var 10183283 *|DLV - transactionTotal
+var 12240a43 *|COOKIE - thgUserId
+var 126c5eb4 *|CJS - Child Product SKUs - RTB
+var 12b6bf05 *|CONST - Site Name_Site Locale
+var 12f7bb55 *|CJS - Page Category
+var 130ebcf9 MP|CONST - Google Ads - Label - ATC
+var 13874d78 LF|DLV - adsLimit
+var 141f59d8 *|CJS - Email Preference Toggle
+var 141fd390 *|CONST - FB Agent
+var 1428491a *|DLV - visitorLocation
+var 1478afb1 LF|CJS - Child Product SKUs
+var 17abd070 LF|CONST - OneLink - App Banner Selector
+var 181177f4 LF|URL - Host (Strip www.)
+var 18927461 *|CJS - Meta - Content IDs CSV
+var 191146e9 LF|CONST - sdkHash
+var 192265bc *|JSV - navigator.userAgent
+var 1935c541 MP|URL - Query - ranSiteID
+var 1a312420 LF|COOKIE - OptanonAlertBoxClosed
+var 1a53a3d6 LF|LT - first_party_collection
+var 1ca1f90c LF|LT - Looks Like Social Circle Town Bot Traffic
+var 21c72047 *|CJS - Meta - Content IDs
+var 21f3095b *|COOKIE - _dyid
+var 2362c8a4 MP|DOM - Loyalty Consent Value
+var 24df221c *|CJS - Meta - Contents Array
+var 258b1eb7 *|DLV - filter
+var 25a20d7a LF|CJS - Phone Number
+var 25d374d2 *|CJS - Google Ecomm Total Value
+var 2658fac7 *|CJS - DY - BasketItems
+var 270583bf *|CJS - Product Page Product Type
+var 271b1435 MP|CONST - GA4 - Measurement ID
+var 27693510 LF|URL - Query - fbclid
+var 27b9c66e *|DLV - pageCategory
+var 288e869d *|CJS - Product Page Product ID - ProdId From URL
+var 28dae443 *|CJS - Google Ecomm Pagetype
+var 2a25a06a *|DLV - pageAttributes.0.currency
+var 2a86c6a8 MP|CONST - Contentsquare Tag ID
+var 2b96a874 LF|CJS - Screenres
+var 2e403e67 *|DLV - gtm.start
+var 308bb59a MP|CJS - Non-Consent Radio Checked.
+var 31611145 *|DLV - ecommerce.items.0.item_category
+var 31a39cea *|DLV - productDetails
+var 31f7e290 MP|DLV - search_term - DY - Search Term
+var 3252a7b3 *|CJS - Event - Event Label
+var 3267c3f7 LF|CONST - bvInstance
+var 353328a3 LF|CJS - Criteo - Basket Array
+var 36cbcf93 LF|RT - ProdId From URL
+var 36e83214 MP|CJS - Event - Event Label Array
+var 36f5c18a LF|DLV - flixDistributorId
+var 3747de23 MP|DLV - pageAttributes
+var 3881fdee *|CJS - URL Snippet Start
+var 3961f152 *|DLV - optanonAction
+var 3a1b7946 *|CJS - Getting Brand Name
+var 3a65943a LF|DLV - brandContentTarget
+var 3c1c3db8 *|CJS - Event - Event Action
+var 3d459213 LF|COOKIE - chumewe_sess
+var 3fdeab3d *|CJS - Currency
+var 40a76f40 LF|DLV - productTrustBadgeTarget
+var 415cd5d8 *|CJS - ChatGPT Ads - Contents Array
+var 4220e6ae *|CJS - URL Snippet End
+var 4238ace4 LF|CONST - Contentsquare Tag ID
+var 43d53ad1 LF|CONST - GA4 - Measurement ID
+var 455e8d31 MP|DLV - pageAttributes.0.experiments.0
+var 4752db92 *|CE - Event
+var 477e94a1 MP|DLV - ecommerce.currencyCode
+var 4aefadd6 MP|CJS - Meta - Content IDs CSV (Only For Wishlist)
+var 4b199b26 LF|CJS - Add To Basket Sku
+var 4c3fc6c9 LF|CJS - Experiment AI Chatbot
+var 4d0716ab *|DLV - visitorLoginState
+var 4d091502 *|COOKIE - _derived_epik
+var 4f5143c4 *|COOKIE - en_currency_V6
+var 4fe46a33 LF|COOKIE - ab
+var 50143994 *|DLV - validation_errors
+var 5101e5b9 *|DLV - coupon_code
+var 5278042d *|RT - Listrak - Merchant ID
+var 56c3f25c *|CJS - items.length
+var 5703529b *|COOKIE - affil_V6
+var 581cade7 LF|DLV - reviewsTarget
+var 58b6696f LF|URL - Query - bvEnvironment
+var 59459310 LF|AEV - Url
+var 5dc3bb61 LF|LT - AppNexus - Banner Pixel ID
+var 5fd33f89 *|DLV - visitorType
+var 5fe862ad LF|CJS - AB Test Cookie
+var 62996151 LF|URL - Query - utm_campaign
+var 637c1178 LF|DLV - ATBOEnabled
+var 647033de *|LT - Meta - Lead Type
+var 65aed72a *|URL - Query - utm_source
+var 67346fa0 *|DLV - visitorExistingCustomer
+var 679707fd *|COOKIE - actualOptanonConsent
+var 68795ac5 *|DLV - OnetrustActiveGroups
+var 6a5f09f7 LF|DLV - pageAttributes.0.experiments
+var 6d68b122 *|DLV - ecommerce.items.0.item_name
+var 6e37c494 *|DLV - ecommerce.items.0.price
+var 726b28be LF|CJS - Marketing Cookies Allowed
+var 72dfbe13 *|LT - Coupon Code Event
+var 72e3af1a *|DLV - ecommerce.items.0.quantity
+var 73a1b358 MP|LT - Blog Subsite
+var 74dda251 *|COOKIE - nl_currency_V6
+var 765adc06 LF|CJS - Reddit Products
+var 76f88082 *|DOM - Marketing Consent Value
+var 78cebdf6 *|CJS - Event ID + Product ID
+var 7a87c48b *|DLV - ecommerce
+var 7fbc3acc *|COOKIE - de_currency_V6
+var 809cfdad *|CJS - Product Page Product Status
+var 811c0574 *|DLV - ecommerce.value
+var 81797ed0 *|DLV - pageAttributes[0].server
+var 8189317b LF|DLV - variantId
+var 83f50d6e LF|COOKIE - ab_GTM
+var 8597e4c1 *|DLV - visitorEmailAddress
+var 86eac013 *|DLV - basketTotal
+var 87b48ac8 *|LT - DY - Section ID Table
+var 8b937981 *|URL - Full URL
+var 8c8da82a *|DLV - pageAttributes.0.site
+var 8cd0391d MP|CJS - Experiment Values
+var 8d098170 LF|DLV - productProofPointsTarget
+var 8d113a18 *|DLV - search_results
+var 8dcd8233 *|DLV - pageAttributes.0.locale
+var 8e5e81ec *|CJS - DY - SDKUrl1
+var 8e6388fb *|DLV - basketProducts
+var 915e86a5 *|CJS - DY - SDKUrl2
+var 9330cc36 LF|CJS - DY - Context Data
+var 98ce1cec LF|DLV - siteSearchTerm
+var 9b889c8d MP|CJS - Site Subsite
+var 9e636516 LF|DLV - summaryTarget
+var a2f8e482 *|COOKIE - chumewe_user
+var a3cf9767 *|DLV - eventData
+var a45b480f LF|DLV - quickBuyButtonText
+var a54501df *|DLV - productDetails.1.productBrand
+var a5e75fd7 *|DLV - visitorId
+var a9c4f4cd LF|DLV - brandContentBarcode
+var af17fd5a LF|DLV - sku
+var af7b490e *|DLV - transactionId
+var b1144bac MP|CJS - Blog Short URL
+var b3c85554 *|CJS - Is JS Enabled
+var b3f0bdbb *|CJS - Visit ID
+var b519adcb MP|CJS - AI Shopping Assistant Experiment Present - fuel_coach_experiment_wave_01
+var b722a8dc MP|UNDEF - Undefined
+var b7c813b7 LF|CJS - User ID Top Domain v2 || MP|Custom JS - User ID Top Domain v2
+var b9944285 *|URL - Query - gclid
+var ba82570a MP|CJS - Search Page Rel - Max 5
+var bacec832 MP|URL - Query - disabledTag
+var bb029a39 LF|DLV - brandContentLanguage
+var c363060d *|DLV - threat_group
+var c3d51fcc *|CJS - Performance And Analytics Tracking Allowed
+var c582cb4c *|DLV - ecommerce.items.0.item_id
+var c8ac34ab LF|DLV - transactionProducts
+var cb869151 *|DLV - ecommerce.items
+var cd1e2b0d MP|RT - ProdId From URL
+var ce55c9a8 LF|DLV - loadReviewsFromGTM
+var d0090cc8 LF|CJS - Checkout Product Titles No Spaces
+var d1dc95e4 LF|CONST - accessToken
+var d2012474 MP|CJS - DY - Context Data
+var d2be5920 LF|DLV - quickBuyButtonClass
+var d4b3124b *|DLV - pageCrumbs
+var d532750b MP|URL - Query - rctxt
+var d697d91d *|DLV - reEngagementUserId
+var d72cc64c LF|DLV - productImageRatio
+var d83e1c0f LF|DLV - flexPayTagEnabled
+var d87ae193 LF|DLV - siteID
+var d909057d MP|CJS - Loyalty Preference Toggle
+var da680b0d *|CJS - User Agent Parser
+var dc1b2aaa MP|CJS - Criteo - Basket Array
+var dc71cbb4 *|CJS - Google Ecomm Prodid
+var dd7fe3c1 MP|RT - UserID Type
+var de31a5be *|DOM - Email Marketing Consent Value
+var de348482 *|DLV - ecommerce.items.0.item_brand
+var dfc4bdcb *|CJS - Event ID
+var dfe67bdf *|CJS - Product Page Product ID
+var e13ac8da MP|CJS - AI Shopping Assistant Experiment Present
+var e1e8de90 LF|CJS - Checkout Product Quantities
+var e210a8d7 LF|DLV - locale
+var e2f7a288 *|DLV - search_term
+var e6de8199 *|CJS - Main Domain
+var e8e23d9d LF|CONST - TTD - Tracker ID
+var ebd49e76 LF|DLV - path
+var ebe0a1f3 *|URL - Path
+var eddf5d1d MP|CJS - YouTube Is Present
+var ef5114c4 *|GA4 - Event Setting Variable
+var f071cfa3 LF|CJS - Checkout Product SKUs
+var f08fb354 LF|CJS - Is Regenerate Product
+var f15ce1c1 LF|DLV - ecommerce.currencyCode
+var f2562ebf MP|COOKIE - platformTypeGTM
+var f32005c0 *|DLV - pageCrumbs.0
+var f3423303 LF|DLV - questionsTarget
+var f4200753 *|DLV - pageCrumbs.1
+var f456b903 *|DLV - event_name
+var f56e9adc *|CJS - visitorEmailAddress - SHA256
+var f5e69208 *|CJS - TikTok Product Details
+var f8982cd7 LF|DLV - inlineRatingsTarget
+var fa0b6d10 *|DLV - pageAttributes.0.pageTemplatePrefix
+var fa996830 MP|DLV - transactionCurrency
+var fbe6423a *|CJS - ecommerce.items.0.price
+var fd8c6cdf *|CJS - Basket Items QTY
+var fed13bc3 LF|DLV - vipPricingEnabled
+var ffca573b *|DLV - eventData.eventAction
+`;
+  const REFERENCE = {};
+  for (const l of REFERENCE_LINES.trim().split('\n')) { const i = l.indexOf(' '), j = l.indexOf(' ', i + 1); const k = { tag: 'tag', tri: 'trigger', var: 'variable' }[l.slice(0, i)]; (REFERENCE[k] = REFERENCE[k] || {})[l.slice(i + 1, j)] = l.slice(j + 1); }
+  const REFERENCE_BRAND = { MP: 'Myprotein', LF: 'Lookfantastic', '*': 'Myprotein and Lookfantastic' };
   const escRe = s => s.replace(/[.*+?^${}()|[\]\\\/-]/g, '\\$&');
   for (const c of [...new Set(Object.values(VAR_CODE))].filter(x => !VAR_PREFIX.includes(x)).sort()) VAR_PREFIX.push(c);
 
   // ---- re-runs: names already in the standard format
   const byLenDesc = a => [...a].sort((x, y) => y.length - x.length);
-  let VENDOR_NAMES = byLenDesc(new Set([...VENDORS.map(v => v[0]), 'Utility', 'Consent', 'Snapchat']));
-  let TYPE_WORDS = byLenDesc(new Set([...Object.values(TAG_TYPE_SHORT), 'Template', 'Tag', 'HTML']));
+  let VENDOR_NAMES = byLenDesc(new Set([...VENDORS.map(v => v[0]), 'Utility', 'Consent', 'Snapchat', 'Google']));
+  let TYPE_WORDS = byLenDesc(new Set([...Object.values(TAG_TYPE_SHORT), 'Template', 'Tag', 'HTML', 'Image']));
   let STD_TAG = new RegExp('^(' + VENDOR_NAMES.map(escRe).join('|') + ') - (' + TYPE_WORDS.map(escRe).join('|') + ')(?: - |$)');
-  const STD_TRIG = new RegExp('^(?:Exclude - )?(?:[^-]{2,40}? - )?(?:Consent Initialization|Initialization|' + byLenDesc(new Set(Object.values(TRIG_CODE))).join('|') + ') - ');  // [Vendor - ]Type - 
+  const STD_TRIG = new RegExp('^(?:Exclude - )?(?:[^-]{2,40}? - )?(?:Consent Initialization|Initialization|' + byLenDesc(new Set([...Object.values(TRIG_CODE), ...OLD_TRIG_CODES])).join('|') + ') - ');  // [Vendor - ]Type - 
   const NUM_SUFFIX = /\s*\(\d+\)$/;
   let STD_ANY = /^([^-]{2,40}?) - (cHTML|Image Pixel)(?: - |$)/;   // '<any vendor> - cHTML - ...'
   let STD_UTIL = /^(cHTML|Image Pixel) - /;                         // 'cHTML - <name>' (no vendor)
@@ -510,7 +1226,7 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
     const words = [...new Set([...DEFAULT_RULES.removeWords, ...(r.removeWords || [])].map(w => S(w).trim()).filter(Boolean))];
     Object.assign(RULES, { labels: lab, folders: fol, removeWords: words });
     TAG_TYPE_SHORT.html = lab.html; TAG_TYPE_SHORT.img = lab.img;
-    TYPE_WORDS = byLenDesc(new Set([...Object.values(TAG_TYPE_SHORT), lab.template, 'Template', 'Tag', 'HTML', 'cHTML', 'Image Pixel']));
+    TYPE_WORDS = byLenDesc(new Set([...Object.values(TAG_TYPE_SHORT), lab.template, 'Template', 'Tag', 'HTML', 'cHTML', 'Image Pixel', 'Image']));
     const pix = byLenDesc(new Set(TYPE_WORDS.filter(w => w !== 'Tag'))).map(escRe).join('|');
     STD_ANY = new RegExp('^([^-]{2,40}?) - (' + pix + ')(?: - |$)');
     STD_UTIL = new RegExp('^(' + pix + ') - ');
@@ -520,12 +1236,118 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
     for (const w of RULES.removeWords || []) text = text.replace(new RegExp('\\s*-?\\s*(?<![A-Za-z0-9])' + escRe(w) + '(?![A-Za-z0-9])\\s*-?\\s*', 'gi'), ' - ');
     return (RULES.removeWords || []).length ? stripCharsX(norm(text), ' -') : text;
   }
-  const SMALL_WORDS = new Set(['a', 'an', 'and', 'or', 'of', 'to', 'in', 'on', 'for', 'the', 'by', 'with', 'from', 'at']);
+  const SMALL_WORDS = new Set();   // every word starts with a capital ('Add To Cart', 'Sign Up For Alert')
   const EVENT_WRAPPERS = '\\b(?:ecom_event|elysiumEvent|custom_event|customEvent|PageLoad)\\b';
   const isUpperWord = x => x.length > 1 && x === x.toUpperCase() && x !== x.toLowerCase();
-  function nice(s) {  // 'add_to_cart' -> 'Add to Cart'
-    const w = String(s).replace(/_/g, ' ').trim().split(/\s+/).filter(Boolean);
-    return w.map((x, i) => isUpperWord(x) ? x : (i && SMALL_WORDS.has(x.toLowerCase()) ? x.toLowerCase() : x.charAt(0).toUpperCase() + x.slice(1))).join(' ');
+  const EVENT_VERBS = new Set(['view', 'add', 'page', 'remove', 'begin', 'complete', 'initiate', 'search', 'sign', 'start', 'select', 'apply', 'submit', 'click',
+    'purchase', 'subscribe', 'contact', 'find', 'schedule', 'customize', 'donate', 'place', 'organic', 'items', 'contents', 'checkout', 'lead']);
+  const KEEP_TOKENS = new Set(['PageView', 'cHTML']);   // Meta's standard event name stays as written
+  function splitCamel(w) {  // 'viewBasket' -> 'view Basket', 'AddToCart' -> 'Add To Cart'; 4+ humps stay as written
+    w = String(w);
+    if (!/^[A-Za-z]+$/.test(w) || w === w.toUpperCase() || !/[a-z][A-Z]/.test(w)) return w;
+    const parts = w.match(/[A-Z]+(?![a-z])|[A-Z]?[a-z]+/g) || [];
+    return parts.length >= 4 || parts.join('') !== w ? w : parts.join(' ');
+  }
+  function tcWord(x) {  // one word in Title Case: plain words get a capital first letter; codes, keys and acronyms stay as written
+    if (!x || /[_.\d\/@#:=$*\\|\[\]{}]/.test(x) || (x.length > 1 && isUpperWord(x)) || /[a-z][A-Z]/.test(x)) return x;
+    if (x.toLowerCase() === 'id') return 'ID';
+    const m = /[A-Za-z]/.exec(x);
+    return m ? x.slice(0, m.index) + x[m.index].toUpperCase() + x.slice(m.index + 1) : x;
+  }
+  function titleCase(s) {  // 'Sign up for alert (opt in)' -> 'Sign Up For Alert (opt in)': text inside brackets is kept as written
+    s = String(s).replace(/\u2013/g, '-').replace(/\u2014/g, '-');
+    return s.split(/(\([^()]*\))/).map(part => part.startsWith('(') && part.endsWith(')') ? part : part.replace(/[^\s]+/g, w => tcWord(w))).join('');
+  }
+  function nice(s) {  // 'add_to_cart' -> 'Add To Cart': no underscores, camelCase split, every word with a capital first letter
+    const w = String(s).replace(/_/g, ' ').split(/\s+/).filter(Boolean).flatMap(x => { const sc = splitCamel(x); return (EVENT_VERBS.has(sc.split(' ')[0].toLowerCase()) ? sc : x).split(/\s+/); });
+    return titleCase(w.join(' '));
+  }
+  const TAG_WORDS = [[/^ATC$/i, 'Add To Cart'], [/\bATC\b(?=\s*\(|$)/gi, 'Add To Cart'], [/\bCat Page\b/gi, 'Category Page'], [/^Base - PageView$/i, 'PageView']];
+  function tidyTagAction(act) {  // 'viewBasket' -> 'View Basket', 'ATC' -> 'Add To Cart', 'App (add_to_cart)' -> 'Add To Cart (app)', nothing said twice
+    let a = String(act);
+    for (const [rx, to] of TAG_WORDS) a = a.replace(rx, to);
+    a = a.replace(/^App\s*\(([^()]+)\)$/i, (m, g) => nice(g) + ' (app)');
+    if (/^App Base/i.test(a)) a = a.replace(/^App (.+)$/i, (m, g) => g + ' (app)');
+    const segs = [], keys = [];
+    for (let seg of a.split(/\s+-\s+/)) {
+      const words = [];
+      for (const w of seg.split(/(\([^()]*\)|\s+)/)) {
+        if (!w || /^\s+$/.test(w) || w.startsWith('(')) { words.push(w || ''); continue; }
+        if (KEEP_TOKENS.has(w)) words.push(w);
+        else if (/^[a-z]+(?:_[a-zA-Z]+)+$/.test(w)) words.push(nice(w));
+        else if (/^[A-Za-z]+$/.test(w) && EVENT_VERBS.has(splitCamel(w).split(' ')[0].toLowerCase())) words.push(titleCase(splitCamel(w)));
+        else words.push(w);
+      }
+      seg = words.join('').replace(/\s{2,}/g, ' ').trim();
+      const k = wordKey(seg);
+      if (seg && !keys.includes(k)) { segs.push(seg); keys.push(k); }
+    }
+    return segs.join(' - ');
+  }
+  const GA4_ECOM = new Set(['add_to_cart', 'remove_from_cart', 'view_item', 'view_item_list', 'select_item', 'view_cart', 'begin_checkout', 'add_shipping_info',
+    'add_payment_info', 'purchase', 'refund', 'add_to_wishlist', 'view_promotion', 'select_promotion', 'view_search_results', 'search', 'login', 'sign_up']);
+  const SUB_EVENT_VAR = /event.?name|event.?action|event.?category|ecommerce.?event|optanonAction|\baction\b/i;
+  const PAGE_VAR = /page|path|url|host|categor|template|crumb|listpage|search|user.?agent|location|query|referrer|click|utm|gclid|fbclid/i;
+  const GATE_VAR = /\bID\b|\bId\b|account|merchant|pixel|enabled|_used|\bOT\b/i;
+  function varWords(l) {  // '{{DLV - pageCategory}}' -> 'Page Category', '{{LT - TikTok - ID}}' -> 'TikTok ID'
+    let s = norm(stripPrefix(S(l).replace(/[{}]/g, ''), VAR_PREFIX));
+    if (/locale/i.test(s)) return 'Locale';
+    if (/user\s*agent/i.test(s)) return 'User Agent';
+    if (/^(?:url|url - url|full url)$/i.test(s)) return 'URL';
+    if (/^Query - /i.test(s)) s = s.replace(/^Query - /i, 'URL Query - ');
+    s = s.replace(/\s+-\s+(ID)\b/gi, ' $1');
+    if (s.includes('.') && !s.includes(' ')) s = s.split('.').pop();
+    return titleCase(s.replace(/_/g, ' ').split(/\s+/).filter(Boolean).map(splitCamel).join(' '));
+  }
+  function valueWords(r, keepRaw) {  // a condition value exactly as in the setting (regex anchors dropped; alternatives in brackets)
+    let v = S(r).trim().replace(/^\^|\$$/g, '').trim().split('\\').join('');
+    if (!v) return '';
+    v = short(v, 45);
+    if (keepRaw) return v;
+    if (v.includes('|') && !(v.startsWith('(') && v.endsWith(')'))) v = '(' + v + ')';
+    return v;
+  }
+  function vendorOwn(conds, vendor) {  // the trigger is the vendor's own: its event, its ID / cookie / variable, or a value only it uses names the vendor
+    if (!vendor) return false;
+    const text = conds.map(c => { const cp = condParts(c); return cp[1] + ' ' + cp[2]; }).join(' ');
+    const rx = VENDORS.find(v => v[0] === vendor);
+    if (rx && rx[1].test(text)) return true;
+    const words = [vendor, ...(ALIASES[vendor] || [])].filter(w => w.length > 1);
+    return words.some(w => new RegExp('(?<![A-Za-z])' + escRe(w) + '(?![a-z])', 'i').test(text));
+  }
+  function composeTrigger(conds, t, exc) {  // [event, parts] read from the conditions: 'ecom_event (add_to_cart)', ['Page Category - Home']
+    let ev = '', sub = '', loc = '', npage = 0; const parts = [];
+    for (const c of conds) { const [op, l, r, neg] = condParts(c); if (l.includes('_event') && !['.*', '.+'].includes(r) && !neg) ev = r.replace(/^\^|\$$/g, ''); }
+    for (const c of conds) {
+      const [op, l, r, neg] = condParts(c);
+      if (l.includes('_event')) continue;
+      const rv = r.trim(), lw = varWords(l), cc = consentCat(l, r);
+      if (cc && !exc) continue;   // consent is the ending, not the action
+      if (!sub && !neg && ['EQUALS', 'CONTAINS', 'MATCH_REGEX', 'STARTS_WITH'].includes(op) && SUB_EVENT_VAR.test(l) && rv) { sub = rv.replace(/^\^|\$$/g, ''); continue; }
+      if (rv.toLowerCase() === 'undefined') {
+        if (!exc && GATE_VAR.test(lw)) continue;   // 'TikTok ID is not undefined' only switches the tag on
+        parts.push(neg !== !['EQUALS', 'CONTAINS', 'MATCH_REGEX'].includes(op) ? `${lw} Is Not Undefined` : `${lw} Undefined`); continue;
+      }
+      if (['true', 'false'].includes(rv.toLowerCase()) || (cc && exc)) {
+        if (!exc && (GATE_VAR.test(lw) || !PAGE_VAR.test(lw))) continue;
+        if (rv.includes('|')) { parts.push(`${lw} (${rv.split('|').map(x => stripChars(x, ' ()^$')).join(' / ')})`); continue; }
+        parts.push((rv.toLowerCase() === 'true') !== neg ? lw : `${lw} False`); continue;
+      }
+      if (neg) continue;
+      if (lw === 'Locale') { const val = valueWords(rv, true); if (val && !loc) loc = val; continue; }
+      if (!exc && (GATE_VAR.test(lw) || !PAGE_VAR.test(lw))) continue;
+      const val = valueWords(rv);
+      if (val && (exc || npage === 0)) { parts.push(val.startsWith('(') ? `${lw} ${val}` : `${lw} - ${val}`); npage++; }
+    }
+    if (loc) {
+      if (exc) parts.push(`Locale (${loc})`);
+      else {
+        const cc_ = /^[a-z]{2}_[A-Z]{2}$/.test(loc) && !loc.startsWith('zh_') ? loc.split('_').pop() : loc;   // 'en_GB' -> 'GB'
+        if (parts.length) parts[parts.length - 1] += ` (${cc_} only)`; else parts.push(`Locale (${cc_} only)`);
+      }
+    }
+    if (sub) ev = (GA4_ECOM.has(sub) && sub !== 'sign_up' && sub !== 'login') || !ev ? `${ev} (${sub})` : `${ev} - ${nice(sub)}`;
+    return [ev, parts];
   }
   function cleanEventText(s) {  // 'errors - ecom_event (view_item) - ecom_event - view_item' -> 'View Item'
     s = String(s).replace(/^\s*(?:errors|Events)\s*(?:-\s*|$)/, '').replace(new RegExp(EVENT_WRAPPERS, 'g'), '');
@@ -651,16 +1473,41 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
     return [trigs.filter(t => !usedT.has(S(t.triggerId))), vars.filter(v => !usedV.has(v.name))];
   }
   function stdTagName(name) {  // older standard tag name brought up to date: HTML -> cHTML, no consent ending
+    name = String(name).replace(/^([^-]{1,39}[^-\s])- (?=\S)/, '$1 - ');
     const s = String(name).replace(/^([^-]{2,40}?) - (?:HTML|cHTML)(?= - |$)/, (m, a) => a + ' - ' + TAG_TYPE_SHORT.html);
     return s.replace(/\s*-\s*(?:MKT|ANL|FUNC)(?=\s*-|\s*\(\d+\)$|$)/g, '').trim();
   }
   const CONSENT_TAIL = /(?:(?:^|\s*-\s*)(?:MKT|ANL|FUNC))+$/;
   function stdCore(old, kind) {
     let s = String(old).replace(NUM_SUFFIX, '').trim();
+    if (kind === 'tag') s = s.replace(/^([^-]{1,39}[^-\s])- (?=\S)/, '$1 - ');
     const rx = kind === 'tag' ? STD_TAG : kind === 'trigger' ? STD_TRIG : null;
     if (rx) { const m = rx.exec(s); if (m) s = s.slice(m[0].length); else if (kind === 'tag') { const m2 = STD_ANY.exec(s) || STD_UTIL.exec(s); if (m2) s = s.slice(m2[0].length); } }
     if (kind === 'variable') return s;
     return s.replace(CONSENT_TAIL, '').replace(/\s*-\s*(?:MKT|ANL|FUNC)(?=\s*-)/g, '').trim();
+  }
+  function splitStdTrig(s) {  // 'Xandr - WL - Page Path - Basket - MKT' -> [false, 'Xandr', 'WL']
+    const m = STD_TRIG.exec(s); if (!m) return null;
+    let g = m[0].slice(0, -3); const exc = g.toLowerCase().startsWith('exclude - '); if (exc) g = g.slice(10);
+    for (const c of byLenDesc(new Set([...Object.values(TRIG_CODE), ...OLD_TRIG_CODES, 'Consent Initialization', 'Initialization'])))
+      if (g.toLowerCase() === c.toLowerCase() || g.toLowerCase().endsWith(' - ' + c.toLowerCase())) return [exc, stripChars(g.slice(0, g.length - c.length), ' -'), c];
+    return null;
+  }
+  function stdTrigKept(old, neu) {  // re-run: a trigger name already in the format with the same type (same vendor or none) keeps the user's words
+    const o = String(old).replace(NUM_SUFFIX, '').trim();
+    const po = splitStdTrig(o), pn = splitStdTrig(String(neu));
+    if (!po || !pn || po[0] !== pn[0] || po[2].toLowerCase() !== pn[2].toLowerCase()) return '';
+    if (po[1] && pn[1] && po[1].toLowerCase() !== pn[1].toLowerCase()) return '';
+    const tail = s => new Set(s.match(/\b(MKT|ANL|FUNC)\b/g) || []), tn = tail(String(neu));
+    if ([...tail(o)].some(x => !tn.has(x))) return '';
+    return titleCase(o);
+  }
+  function stdTagKept(old, neu, vendor) {  // re-run: a tag name in the format with the same 'Vendor - Type - ' keeps the user's words
+    const o = stdTagName(String(old).replace(NUM_SUFFIX, '').trim());
+    for (const al of ALIASES[vendor] || []) if (al.toLowerCase() !== String(vendor).toLowerCase() && o.toLowerCase() === `${al} - ${neu}`.toLowerCase()) return titleCase(o);
+    const mo = STD_TAG.exec(o), mn = STD_TAG.exec(String(neu)), rs = x => x.replace(/[ -]+$/, '').toLowerCase();
+    if (!mo || !mn || rs(mo[0]) !== rs(mn[0]) || o.length <= mo[0].length) return '';
+    return mo[0] + tidyTagAction(titleCase(o.slice(mo[0].length)));
   }
   const consentSet = s => new Set(s.match(/\b(MKT|ANL|FUNC)\b/g) || []);
   function keepExisting(old, neu) {
@@ -744,7 +1591,8 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
   const S = x => (x === undefined || x === null) ? '' : String(x);
 
   function norm(s) {
-    s = S(s).replace(/\s*\|\s*(?![^()]*\))/g, ' - ').split(' > ').join(' - ');  // '|' inside (...) is kept
+    s = S(s).replace(/\u2013/g, '-').replace(/\u2014/g, '-');   // long dashes count as '-'
+    s = s.replace(/\s*\|\s*(?![^()]*\))/g, ' - ').split(' > ').join(' - ');  // '|' inside (...) is kept
     for (const [a, b] of NORM) s = s.replace(a, b);
     s = s.replace(/\s*-\s*(-\s*)+/g, ' - ');
     s = s.replace(/\s{2,}/g, ' ');
@@ -832,7 +1680,14 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
       const a = oldRest && !/remarketing/i.test(oldRest) ? oldRest : '';
       return [new RegExp('_|' + EVENT_WRAPPERS).test(a) ? cleanEventText(a) : a, 'config'];
     }
-    if (t === 'awct') { const cid = S(p.conversionId); return ['Conversion' + (/^\d+$/.test(cid) ? ' - ' + cid : ''), 'config']; }
+    if (t === 'awct') {
+      const cid = S(p.conversionId);
+      const yt = /youtube\s*micro\s*conversion/i.test(oldRest);
+      let what = oldRest.replace(/\(?\s*youtube\s*micro\s*conversion\s*\)?|\(\s*ID\s*\d+\s*\)|\b(?:Template|Conversion|Google Ads)\b|\b\d{6,}\b|\bPage ?view\s*>?/gi, ' ');
+      what = stripChars(norm(what.replace(/\s*-\s*(?:-\s*)+/g, ' - ')), ' ->');
+      what = what.replace(/^Product$/i, 'Product Page');
+      return [(yt ? 'YouTube Microconversion' : 'Conversion') + (/^\d+$/.test(cid) ? ' - ' + cid : '') + (what ? ' - ' + (what.includes('_') ? nice(what) : what) : ''), 'config'];
+    }
     if (t === 'flc' || t === 'fls') {
       let a = stripPrefix(oldRest, ['Counter', 'Sales', 'Sales Tag'].concat(AGENCIES));
       for (const ag of AGENCIES) a = stripCharsX(a.replace(new RegExp('\\s*-?\\s*\\b' + escRe(ag) + '\\b\\s*-?\\s*', 'g'), ' - '), ' -');
@@ -854,6 +1709,10 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
         if (oldRest.toLowerCase() === e.toLowerCase()) return [oldRest, 'code'];
         return [{ viewPage: 'All pages', trackTransaction: 'trackTransaction (Conversion)' }[e] || e, 'code'];
       }
+    }
+    if (vendor === 'CHEQ') {  // the platform it guards
+      const other = VENDORS.find(([v, rx]) => v !== 'CHEQ' && v !== 'Utility' && rx.test(code));
+      if (other) return [other[0], 'code'];
     }
     let evs = [];
     for (const rx of TRACK_RX) { rx.lastIndex = 0; for (const m of code.matchAll(rx)) evs.push(m[1]); }
@@ -901,7 +1760,7 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
       ALIASES[name] = [...new Set([...(ALIASES[name] || []), ...words])];
     }
     VENDORS.push(...BASE_VENDORS);
-    VENDOR_NAMES = byLenDesc(new Set([...VENDORS.map(v => v[0]), 'Utility', 'Consent', 'Snapchat']));
+    VENDOR_NAMES = byLenDesc(new Set([...VENDORS.map(v => v[0]), 'Utility', 'Consent', 'Snapchat', 'Google']));
     STD_TAG = new RegExp('^(' + VENDOR_NAMES.map(escRe).join('|') + ') - (' + TYPE_WORDS.map(escRe).join('|') + ')(?: - |$)');
   }
   function run(input, opts = {}) {
@@ -952,14 +1811,20 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
     for (const vr of vars) {
       const t = vr.type || '', p = params(vr), old = stdCore(vr.name, 'variable');
       const code = t.startsWith('cvt_') ? 'TPL' : (VAR_CODE[t] || 'VAR');
-      let rest = norm(stripPrefix(old.replace(/^Lookup\s*\(([^)]*)\)\s*-\s*/, '$1 - '), VAR_PREFIX)), basis = 'name';
+      let rest = old.startsWith(code + ' - ') && old.length > code.length + 3 ? norm(old.slice(code.length + 3)) : norm(stripPrefix(old.replace(/^Lookup\s*\(([^)]*)\)\s*-\s*/, '$1 - '), VAR_PREFIX)), basis = 'name';
       if (t === 'v' && p.name) { rest = S(p.name); basis = 'config'; }
       else if (t === 'k' && p.name) { rest = S(p.name); basis = 'config'; }
-      else if (t === 'u') { const comp = title(S(p.component || 'URL')).split('_').join(' '); const q = p.queryKey; rest = q ? 'Query - ' + q : comp; basis = 'config'; }
+      else if (t === 'u') {
+        let comp = title(S(p.component || 'URL')).split('_').join(' ');
+        comp = ({ Url: 'Full URL' }[comp] || comp) + (comp === 'Host' && S(p.stripWww).toLowerCase() === 'true' ? ' (Strip www.)' : '');
+        const q = p.queryKey; rest = q ? 'Query - ' + q : comp; basis = 'config';
+      }
+      else if (t === 'aev' && p.varType === 'ATTRIBUTE' && p.attribute) { rest = 'Element Attribute - ' + p.attribute; basis = 'config'; }
       else if (t === 'aev' && p.varType) { rest = title(S(p.varType)).split('_').join(' '); basis = 'config'; }
       else if (t === 'j' && p.name) { rest = S(p.name); basis = 'config'; }
       else if (t === 'ed' && p.keyPath) { rest = S(p.keyPath); basis = 'config'; }
       if (t === 'jsm' && /marketing cookies allowed/i.test(old)) rest = 'Marketing Cookies Allowed';
+      if (!['v', 'k', 'j', 'ed'].includes(t)) rest = rest.replace(/\s+-\s+(ID)\b/gi, ' $1');   // 'TikTok - ID' -> 'TikTok ID'
       newVar.set(vr.variableId, [`${code} - ${rest}`, basis, norm(stripPrefix(old, VAR_PREFIX))]);
     }
     const varLabel = l => norm(stripPrefix(S(l).replace(/[{}]/g, ''), VAR_PREFIX));
@@ -980,7 +1845,17 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
       act = norm(act);
       if (['flc', 'fls'].includes(t) && !old && STD_TAG.test(tg.name)) act = '';
       act = stripWords(stripCharsX(act.replace(/\s*-\s*(?:MKT|ANL|FUNC)(?=\s*-|$)/g, ''), ' -'));  // consent endings live on triggers only
+      if (t === 'googtag' || t === 'gaawc') act = stripChars(act.replace(/\bGoogle Tag\s*/gi, ''), ' -');
+      act = tidyTagAction(act);
+      if (v !== 'Meta') act = act.replace(/\bPageView\b/g, 'Page View');
       const typ = t.startsWith('cvt_') && /\bpixel\b/i.test(tmplName(t)) ? 'Pixel' : t.startsWith('cvt_') || t === 'awct' ? RULES.labels.template : (TAG_TYPE_SHORT[t] || 'Tag');  // a pixel template (Snap Pixel) is a Pixel
+      if (t.startsWith('cvt_') && /consent mode/i.test(tmplName(t) + ' ' + tg.name) && ['Consent', 'GA4', 'Utility'].includes(v)) {
+        const mode = /update/i.test(tg.name + ' ' + joinStrings(tg.parameter || [])) && !/default/i.test(tg.name) ? 'Update' : 'Default';
+        newTag.set(tg.tagId, [`Consent Mode - ${RULES.labels.template} - ${mode}`, 'config', oldRest]); continue;
+      }
+      if (v === 'Awin' && (t === 'awj' || (t.startsWith('cvt_') && /master|journey/i.test(tmplName(t))))) { newTag.set(tg.tagId, ['Awin - Master (journey)', 'config', oldRest]); continue; }
+      if (v === 'Awin' && t.startsWith('cvt_') && act === 'Consent Signals') { newTag.set(tg.tagId, ['Awin - Consent Signals', 'config', oldRest]); continue; }
+      if (v === 'CHEQ' && t === 'img') { newTag.set(tg.tagId, [`CHEQ - Image Pixel - ${act || 'All Pages'}`, 'config', oldRest]); continue; }
       let name;
       if (v === 'Utility') {  // no vendor found: the old name's first part is the vendor
         const i = act.indexOf(' - '), first = i < 0 ? act : act.slice(0, i), more = i < 0 ? '' : act.slice(i + 3);
@@ -999,7 +1874,7 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
     for (const tr of trigs) {
       const tid = S(tr.triggerId), t = tr.type || '', old = stdCore(tr.name, 'trigger');
       const exc = !nonEmpty(fireBy, tid) && nonEmpty(blockBy, tid) && !inGroup.has(tid);
-      const label = (t === 'INIT' || t === 'CONSENT_INIT') ? TRIG_LABEL[t] : (TRIG_CODE[t] || t.slice(0, 5) || 'TRG');
+      const label = t === 'INIT' ? TRIG_LABEL[t] : (TRIG_CODE[t] || t.slice(0, 5) || 'TRG');
       const conds = [].concat(tr.customEventFilter || [], tr.filter || [], tr.autoEventFilter || []);
       const cats = new Set(); let ev = '', detail = '', basis = 'name';
       for (const c of tr.customEventFilter || []) {
@@ -1024,7 +1899,9 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
       };
       const hasPlain = conds.some(c => { const cp = condParts(c); return !consentCat(cp[1], cp[2]) && !(cp[1].includes('_event') && ['.*', '.+'].includes(cp[2])); });
       let core;
-      if (exc) {
+      const [xev, xparts] = exc ? composeTrigger(conds, t, true) : ['', []];
+      if (exc && (xev || xparts.length)) { core = [...(xev ? [xev] : []), ...xparts].join(' - '); basis = 'config'; }
+      else if (exc) {
         const what = conds.filter(c => { const cp = condParts(c); return !(cp[1].includes('_event') && ['.*', '.+'].includes(cp[2])); })
           .slice(0, 2).map(c => { const cp = condParts(c); const v = stripChars(cp[2].trim(), '/^$').split('|').join(' / ');
             const good = v && !JUNK.has(v.toLowerCase()) && v.length <= 30 && !/[\\[\]()*+?]/.test(v);
@@ -1033,24 +1910,28 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
         core = what.length ? what.join(' - ') : oc;
         basis = what.length ? 'config' : basis;
       } else if (t === 'TRIGGER_GROUP') core = norm(stripPrefix(old, OLD_PREFIX));
-      else if (goodOld(oc, label, t)) core = oc;  // the old name says what the trigger is for: keep its words, only fit them into the format
-      else if (t === 'CUSTOM_EVENT') {
-        core = (ev || oc) + (detail ? ` (${detail})` : '');
-        if (detail && !ev && oc.toLowerCase().includes(detail.toLowerCase())) core = oc;
-      } else if (['PAGEVIEW', 'DOM_READY', 'WINDOW_LOADED', 'INIT', 'CONSENT_INIT'].includes(t)) {
-        if (!hasPlain) core = 'All Pages';
-        else if (detail && oc.toLowerCase().includes(detail.toLowerCase())) core = oc;
-        else core = detail || oc;
-      } else core = detail && !oc.toLowerCase().includes(detail.toLowerCase()) ? detail : oc;
+      else {  // the set-up says what the trigger is for; the old name only fills in what the set-up cannot say
+        const [cev, cparts] = composeTrigger(conds, t, false);
+        let restOld = oc;
+        if (cev) { const baseEv = cev.split(/ [-(]/)[0]; restOld = baseEv ? norm(oc.replace(new RegExp('(?<![\\w])' + escReU(baseEv) + '(?![\\w])', 'gi'), '')) : oc; }
+        if (cparts.length) { core = [...(cev ? [cev] : []), ...cparts].join(' - '); basis = 'config'; }
+        else if (cev) {
+          const extra = goodOld(restOld, label, t) && !wordKey(cev).includes(wordKey(restOld)) && !cev.includes(' (') && !cev.includes(' - ') ? restOld : '';
+          core = cev + (extra ? ` - ${titleCase(extra)}` : ''); basis = 'config';
+        }
+        else if (goodOld(oc, label, t)) core = oc;
+        else if (['PAGEVIEW', 'DOM_READY', 'WINDOW_LOADED', 'INIT', 'CONSENT_INIT'].includes(t)) core = 'All Pages';
+        else core = oc;
+      }
       const users = new Set([...(fireBy.get(tid) || []), ...(blockBy.get(tid) || [])].map(x => owner.get(x)));
       let vend = users.size === 1 ? [...users][0] : '';
       const condText = joinStrings(conds);
       // a trigger used only by one vendor's tags belongs to that vendor (Vendor - Type - Action)
-      let vpart = !exc && vend && !GOOGLE.has(vend) && vend !== 'Utility' && vend !== 'Consent' ? vend : '';
+      let vpart = !exc && vend && !GOOGLE.has(vend) && vend !== 'Utility' && vend !== 'Consent' && vendorOwn(conds, vend) ? vend : '';   // generic triggers have no vendor: they can be reused
       const longLabel = TRIG_LABEL[t] || '';
       const others = users.size > 1 && !exc ? [...users].filter(v => v !== 'Utility' && v !== 'Consent').sort() : [];  // shared by several vendors: Type - Action
       core = stripWords(core) || core;
-      if (t !== 'TRIGGER_GROUP') {
+      if (t !== 'TRIGGER_GROUP' && basis !== 'config') {
         const act = tidyAction(core, vpart, label, longLabel, others);
         if (vpart && act === norm(core) && !stripCharsX(tidyAction(core, '', label, longLabel).split(vpart).join(''), ' -')) vpart = '';
         core = act !== norm(core) || !vpart ? act : core;
@@ -1062,7 +1943,9 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
       if (/marketing|performance|\bOT\b/i.test(old) && !cats.size && t !== 'TRIGGER_GROUP' && !exc)
         note = 'NO CONSENT: old name implied a consent gate but no consent condition was found – renamed without a consent ending';
       if (inGroup.has(tid) && !nonEmpty(fireBy, tid)) note = (note ? note + '; ' : '') + 'Member of a trigger group';
-      const nm = exc ? `Exclude - ${label} - ${norm(core)}` : (vpart ? vpart + ' - ' : '') + `${label} - ${norm(core)}${suf}`;  // Vendor - Type - Action - Consent
+      if (t === 'YOU_TUBE_VIDEO' && !exc && !norm(core).toLowerCase().includes('youtube video'))
+        core = 'Youtube Video' + (norm(core) && !['yt', 'youtube'].includes(norm(core).toLowerCase()) ? ` - ${norm(core)}` : '');
+      const nm = exc ? `Exclude - ${EXC_CODE[t] || label} - ${norm(core)}` : (vpart ? vpart + ' - ' : '') + `${label} - ${norm(core)}${suf}`;  // Vendor - Type - Action - Consent
       newTrig.set(tid, [nm, basis, oc, note]);
       trigParts.set(tid, [vpart, label, core, suf, exc, longLabel, others]);
     }
@@ -1169,11 +2052,13 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
       const v = items.get(idk === 'triggerId' ? S(x[idk]) : x[idk]);
       if (v[1] === 'override') continue;
       const tp = idk === 'triggerId' ? trigParts.get(S(x[idk])) : null;
-      if (tp && !tp[4] && tp[1] !== 'TG') v[0] = keepTrigger(S(x[idk]), x.name, v[0]);
+      if (tp && rerun && tp[1] !== 'TG' && stdTrigKept(x.name, v[0])) v[0] = stdTrigKept(x.name, v[0]);
+      else if (tp && !tp[4] && tp[1] !== 'TG') v[0] = keepTrigger(S(x[idk]), x.name, v[0]);
       else if (idk === 'triggerId' && trigParts.get(S(x[idk]))[4]) {  // re-run: an Exclude name made by an earlier run is kept
         const o_ = x.name.replace(NUM_SUFFIX, '').trim().split(' - '), n_ = v[0].split(' - ');
-        v[0] = (o_.length === n_.length && n_.length >= 4 && o_[0] === n_[0] && o_[1] === n_[1] && o_[o_.length - 1].toLowerCase() === n_[n_.length - 1].toLowerCase()) ? o_.join(' - ') : keepExisting(x.name, v[0]);
+        v[0] = (rerun && o_.length === n_.length && n_.length >= 4 && o_[0] === n_[0] && o_[1] === n_[1] && o_[o_.length - 1].toLowerCase() === n_[n_.length - 1].toLowerCase()) ? o_.join(' - ') : keepExisting(x.name, v[0]);
       }
+      else if (idk === 'tagId' && rerun && stdTagKept(x.name, v[0], tagVendor.get(x.tagId))) v[0] = stdTagKept(x.name, v[0], tagVendor.get(x.tagId));
       else if (idk === 'tagId' && trigTextAdded(x, v[0])) { /* an earlier run added the trigger's name to tell copies apart: dropped, duplicates are numbered instead */ }
       else v[0] = keepExisting(idk === 'tagId' ? stdTagName(x.name) : x.name, v[0]);
     }
@@ -1230,6 +2115,7 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
     };
     const fps = { tag: new Map(tags.map(tg => [tg.tagId, tagFp(tg)])), trigger: new Map(trigs.map(t => [S(t.triggerId), trigFp(t.triggerId)])), variable: new Map(vars.map(vr => [vr.variableId, varFp.get(vr.name)])) };
     const LIB = opts.library || {};
+    const REF = opts.noReference ? {} : REFERENCE;
     const brandId = (cv.container || {}).publicId || opts.fileBase || '';
     for (const [kind, items] of [['tag', newTag], ['trigger', newTrig], ['variable', newVar]]) {
       const nFp = new Map(); for (const f of fps[kind].values()) nFp.set(f, (nFp.get(f) || 0) + 1);
@@ -1239,6 +2125,20 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
         if (kind === 'variable' && CONSENT_VAR.test(it[0]) !== CONSENT_VAR.test(e.name)) continue;  // a consent variable keeps a consent name
         it[0] = e.name; it[1] = 'library';
         const msg = `LIBRARY: same set-up as in ${e.brand || 'another brand'} – name reused`;
+        if (kind === 'trigger') it[3] = (it[3] ? it[3] + '; ' : '') + msg; else it.push(msg);
+      }
+      for (const [k, it] of items) {  // reference names (Myprotein / Lookfantastic) for set-ups the brand library did not name
+        const f = fps[kind].get(k), r_ = (REF[kind] || {})[fnv(f)];
+        if (it[1] === 'override' || it[1] === 'library' || !r_ || nFp.get(f) > 1) continue;
+        const cands = {}; for (const x of r_.split(' || ')) { const i = x.indexOf('|'); cands[x.slice(0, i)] = x.slice(i + 1); }
+        const own = { 'GTM-TLLKQLXB': 'MP', 'GTM-NHWTTFSL': 'LF' }[brandId];
+        let src_, rname;
+        if (own) { if (own in cands) { src_ = own; rname = cands[own]; } else { src_ = '*'; rname = cands['*'] || ''; } }   // Myprotein / Lookfantastic: their own names
+        else { [src_, rname] = Object.entries(cands)[0]; if (/\b(?:DC|G|AW|GTM|UA)-[A-Z0-9-]+|\b\d{6,}\b/.test(rname)) continue; }   // a name with an account ID belongs to that brand only
+        if (!rname || rname === it[0]) continue;
+        if (kind === 'variable' && CONSENT_VAR.test(it[0]) !== CONSENT_VAR.test(rname)) continue;
+        it[0] = rname; it[1] = 'library';
+        const msg = `REFERENCE: same set-up as in ${REFERENCE_BRAND[src_] || src_} – name reused`;
         if (kind === 'trigger') it[3] = (it[3] ? it[3] + '; ' : '') + msg; else it.push(msg);
       }
     }
@@ -1285,6 +2185,13 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
     };
     dedupe(newVar, k => newVar.get(k)[2], new Map(vars.map(x => [x.variableId, x.name])), null, k => fps.variable.get(k), varRank, varDetail);
     const builtin = new Set((cv.builtInVariable || []).map(b => (b.name || '').toLowerCase()));
+    const RAW_VAR = new Set(['v', 'k', 'j', 'ed']);   // the key is the name: dataLayer key, cookie, JS variable, event data path
+    for (const v of newTag.values()) v[0] = titleCase(v[0]).replace(/( - Configuration - )Google Tag\s+/g, '$1');
+    for (const v of newTrig.values()) v[0] = titleCase(v[0]);
+    for (const [k, v] of newVar) {
+      const t = (varById.get(k) || {}).type || '', p = params(varById.get(k) || {});
+      v[0] = RAW_VAR.has(t) || (t === 'u' && p.queryKey) || (t === 'aev' && p.attribute) ? v[0].replace(/\u2013/g, '-') : titleCase(v[0]);
+    }
     for (const items of [newTag, newTrig, newVar]) for (const v of items.values()) v[0] = safeName(v[0]);
     for (const v of newVar.values()) if (builtin.has(v[0].toLowerCase())) v[0] += ' - Custom';
     const brand = (cv.container || {}).name || opts.fileBase || '';
@@ -1381,7 +2288,7 @@ ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
 <script>
 const SAMPLE = {"exportFormatVersion": 2, "exportTime": "2026-10-16 10:00:00", "containerVersion": {"path": "x", "accountId": "111", "containerId": "222", "containerVersionId": "0", "container": {"name": "Core Merchant - Test", "publicId": "GTM-TEST"}, "tag": [{"tagId": "1", "name": "Facebook Pixel - Add To Basket", "type": "html", "parameter": [{"type": "TEMPLATE", "key": "html", "value": "<script>fbq('track','AddToCart',{value:{{DLV - Basket Total}}},{eventID:{{CJS - Event ID}}});<\/script>"}], "firingTriggerId": ["10"], "blockingTriggerId": ["15"], "accountId": "111", "containerId": "222"}, {"tagId": "2", "name": "Tik Tok Base", "type": "html", "parameter": [{"type": "TEMPLATE", "key": "html", "value": "<script>ttq.load('{{TikTok - ID}}');ttq.page();<\/script>"}], "accountId": "111", "containerId": "222"}, {"tagId": "3", "name": "Tik Tok ATC", "type": "html", "parameter": [{"type": "TEMPLATE", "key": "html", "value": "<script>ttq.track('AddToCart')<\/script>"}], "firingTriggerId": ["10", "52"], "setupTag": [{"tagName": "Tik Tok Base", "stopOnSetupFailure": false}], "accountId": "111", "containerId": "222"}, {"tagId": "4", "name": "GA4 Event - add to cart", "type": "gaawe", "parameter": [{"type": "TEMPLATE", "key": "eventName", "value": "add_to_cart"}, {"type": "TEMPLATE", "key": "measurementIdOverride", "value": "{{GA4 ID}}"}], "firingTriggerId": ["11"], "setupTag": [{"tagName": "GA4 - Configuration"}], "accountId": "111", "containerId": "222"}, {"tagId": "5", "name": "GA4 - Configuration", "type": "googtag", "parameter": [{"type": "TEMPLATE", "key": "tagId", "value": "G-XXXX"}], "accountId": "111", "containerId": "222"}, {"tagId": "6", "name": "AWin - Conversion Tag - Image", "type": "img", "parameter": [{"type": "TEMPLATE", "key": "url", "value": "https://www.awin1.com/sread.img?merchant={{AWin - Account ID - MASTER LOOKUP}}"}], "firingTriggerId": ["12", "50"], "accountId": "111", "containerId": "222"}, {"tagId": "7", "name": "Awin JS (Consent)", "type": "html", "parameter": [{"type": "TEMPLATE", "key": "html", "value": "<script>AWIN.Tracking.consent=true<\/script>"}], "firingTriggerId": ["13"], "accountId": "111", "containerId": "222"}, {"tagId": "8", "name": "Consent Mode - Default", "type": "cvt_222_99", "parameter": [{"type": "TEMPLATE", "key": "command", "value": "default"}, {"type": "TEMPLATE", "key": "ad_storage", "value": "{{Template - Consent mode Advertising}}"}], "firingTriggerId": ["14"], "accountId": "111", "containerId": "222"}, {"tagId": "9", "name": "Clear ecom DL", "type": "html", "parameter": [{"type": "TEMPLATE", "key": "html", "value": "<script>dataLayer.push({ecommerce:null})<\/script>"}], "firingTriggerId": ["11"], "accountId": "111", "containerId": "222"}, {"tagId": "20", "name": "RTB House Product Page", "type": "html", "parameter": [{"type": "TEMPLATE", "key": "html", "value": "<script src=\"https://creativecdn.com/tags?id=pr_X_offer_{{DLV - Product item ID}}\"><\/script>"}], "firingTriggerId": ["16"], "accountId": "111", "containerId": "222"}, {"tagId": "21", "name": "Facebook - Add to cart", "type": "html", "parameter": [{"type": "TEMPLATE", "key": "html", "value": "<script>fbq('track','AddToCart')<\/script>"}], "firingTriggerId": ["10"], "accountId": "111", "containerId": "222"}], "trigger": [{"triggerId": "10", "name": "OT Marketing - ecom_event (add_to_cart) Facebook", "type": "CUSTOM_EVENT", "customEventFilter": [{"type": "EQUALS", "parameter": [{"type": "TEMPLATE", "key": "arg0", "value": "{{_event}}"}, {"type": "TEMPLATE", "key": "arg1", "value": "ecom_event"}]}], "filter": [{"type": "EQUALS", "parameter": [{"type": "TEMPLATE", "key": "arg0", "value": "{{DLV - event_name}}"}, {"type": "TEMPLATE", "key": "arg1", "value": "add_to_cart"}]}, {"type": "CONTAINS", "parameter": [{"type": "TEMPLATE", "key": "arg0", "value": "{{Template - Marketing Cookies Allowed}}"}, {"type": "TEMPLATE", "key": "arg1", "value": "true"}]}], "accountId": "111", "containerId": "222"}, {"triggerId": "11", "name": "CE - ecom_event (add_to_cart)", "type": "CUSTOM_EVENT", "customEventFilter": [{"type": "EQUALS", "parameter": [{"type": "TEMPLATE", "key": "arg0", "value": "{{_event}}"}, {"type": "TEMPLATE", "key": "arg1", "value": "ecom_event"}]}], "filter": [{"type": "EQUALS", "parameter": [{"type": "TEMPLATE", "key": "arg0", "value": "{{DLV - event_name}}"}, {"type": "TEMPLATE", "key": "arg1", "value": "add_to_cart"}]}], "accountId": "111", "containerId": "222"}, {"triggerId": "12", "name": "OT Marketing Checkout Complete - AWin Site Only", "type": "PAGEVIEW", "filter": [{"type": "CONTAINS", "parameter": [{"type": "TEMPLATE", "key": "arg0", "value": "{{Page URL}}"}, {"type": "TEMPLATE", "key": "arg1", "value": "complete"}]}, {"type": "MATCH_REGEX", "parameter": [{"type": "TEMPLATE", "key": "arg0", "value": "{{AWin - Account ID - MASTER LOOKUP}}"}, {"type": "TEMPLATE", "key": "arg1", "value": "false|undefined"}, {"type": "BOOLEAN", "key": "negate", "value": "true"}]}], "accountId": "111", "containerId": "222"}, {"triggerId": "13", "name": "CE - OneTrustGroupsUpdated", "type": "CUSTOM_EVENT", "customEventFilter": [{"type": "EQUALS", "parameter": [{"type": "TEMPLATE", "key": "arg0", "value": "{{_event}}"}, {"type": "TEMPLATE", "key": "arg1", "value": "OneTrustGroupsUpdated"}]}], "accountId": "111", "containerId": "222"}, {"triggerId": "14", "name": "Consent Initialisation", "type": "CONSENT_INIT", "accountId": "111", "containerId": "222"}, {"triggerId": "15", "name": "blog page", "type": "PAGEVIEW", "filter": [{"type": "CONTAINS", "parameter": [{"type": "TEMPLATE", "key": "arg0", "value": "{{DLV - Page Category}}"}, {"type": "TEMPLATE", "key": "arg1", "value": "blog"}]}], "accountId": "111", "containerId": "222"}, {"triggerId": "16", "name": "OT Marketing - RTB House Product Page Trigger", "type": "CUSTOM_EVENT", "customEventFilter": [{"type": "EQUALS", "parameter": [{"type": "TEMPLATE", "key": "arg0", "value": "{{_event}}"}, {"type": "TEMPLATE", "key": "arg1", "value": "ecom_event"}]}], "filter": [{"type": "EQUALS", "parameter": [{"type": "TEMPLATE", "key": "arg0", "value": "{{DLV - event_name}}"}, {"type": "TEMPLATE", "key": "arg1", "value": "view_item"}]}, {"type": "CONTAINS", "parameter": [{"type": "TEMPLATE", "key": "arg0", "value": "{{Custom JS - Marketing Cookies Allowed}}"}, {"type": "TEMPLATE", "key": "arg1", "value": "true"}]}], "accountId": "111", "containerId": "222"}, {"triggerId": "17", "name": "TG - No marketing consent then consent", "type": "TRIGGER_GROUP", "parameter": [{"type": "LIST", "key": "triggerIds", "list": [{"type": "TEMPLATE", "key": "triggerId", "value": "13"}, {"type": "TEMPLATE", "key": "triggerId", "value": "14"}]}], "accountId": "111", "containerId": "222"}, {"triggerId": "50", "name": "OT - Awin Site Only", "type": "PAGEVIEW", "filter": [{"type": "MATCH_REGEX", "parameter": [{"type": "TEMPLATE", "key": "arg0", "value": "{{AWin - Account ID - MASTER LOOKUP}}"}, {"type": "TEMPLATE", "key": "arg1", "value": ".+"}]}]}, {"triggerId": "51", "name": "OT Performance - Add to Wishlist", "type": "CUSTOM_EVENT", "customEventFilter": [{"type": "EQUALS", "parameter": [{"type": "TEMPLATE", "key": "arg0", "value": "{{_event}}"}, {"type": "TEMPLATE", "key": "arg1", "value": "addToWishlist"}]}]}, {"triggerId": "52", "name": "OT CE - gtm_consent_default (TikTok)", "type": "CUSTOM_EVENT", "customEventFilter": [{"type": "EQUALS", "parameter": [{"type": "TEMPLATE", "key": "arg0", "value": "{{_event}}"}, {"type": "TEMPLATE", "key": "arg1", "value": "gtm_consent_default"}]}], "filter": [{"type": "CONTAINS", "parameter": [{"type": "TEMPLATE", "key": "arg0", "value": "{{Custom JS - Marketing Cookies Allowed}}"}, {"type": "TEMPLATE", "key": "arg1", "value": "true"}]}]}], "variable": [{"variableId": "30", "name": "DLV - Basket Total", "type": "v", "parameter": [{"type": "TEMPLATE", "key": "name", "value": "basket.total"}], "accountId": "111", "containerId": "222"}, {"variableId": "31", "name": "CJS - Event ID", "type": "jsm", "parameter": [{"type": "TEMPLATE", "key": "javascript", "value": "function(){return {{js - connectStart}}+\".\"+{{Cookie - Visit}}}"}], "accountId": "111", "containerId": "222"}, {"variableId": "32", "name": "Tik Tok ID", "type": "c", "parameter": [{"type": "TEMPLATE", "key": "value", "value": "C123"}], "accountId": "111", "containerId": "222"}, {"variableId": "33", "name": "Template - Marketing Cookies Allowed", "type": "cvt_222_50", "parameter": [], "accountId": "111", "containerId": "222"}, {"variableId": "34", "name": "Custom JS - Marketing Cookies Allowed", "type": "jsm", "parameter": [{"type": "TEMPLATE", "key": "javascript", "value": "function(){return true}"}], "accountId": "111", "containerId": "222"}, {"variableId": "35", "name": "AWin - Account ID - MASTER LOOKUP", "type": "smm", "parameter": [{"type": "TEMPLATE", "key": "input", "value": "{{DLV - Site Name}}"}], "accountId": "111", "containerId": "222"}, {"variableId": "36", "name": "DLV - event_name", "type": "v", "parameter": [{"type": "TEMPLATE", "key": "name", "value": "event_name"}], "accountId": "111", "containerId": "222"}, {"variableId": "37", "name": "Cookie - Visit", "type": "k", "parameter": [{"type": "TEMPLATE", "key": "name", "value": "visit_id"}], "accountId": "111", "containerId": "222"}, {"variableId": "38", "name": "DLV - Site Name", "type": "v", "parameter": [{"type": "TEMPLATE", "key": "name", "value": "siteName"}], "accountId": "111", "containerId": "222"}, {"variableId": "39", "name": "DL - Site Name", "type": "v", "parameter": [{"type": "TEMPLATE", "key": "name", "value": "siteName"}], "accountId": "111", "containerId": "222"}, {"variableId": "40", "name": "TikTok - ID", "type": "c", "parameter": [{"type": "TEMPLATE", "key": "value", "value": "C123"}], "accountId": "111", "containerId": "222"}, {"accountId": "111", "containerId": "222", "variableId": "41", "name": "GA4 ID", "type": "c", "parameter": [{"type": "TEMPLATE", "key": "value", "value": "G-XXXXXXXXXX"}]}, {"accountId": "111", "containerId": "222", "variableId": "42", "name": "Template - Consent mode Advertising", "type": "c", "parameter": [{"type": "TEMPLATE", "key": "value", "value": "denied"}]}, {"accountId": "111", "containerId": "222", "variableId": "43", "name": "DLV - Product item ID", "type": "v", "parameter": [{"type": "INTEGER", "key": "dataLayerVersion", "value": "2"}, {"type": "BOOLEAN", "key": "setDefaultValue", "value": "false"}, {"type": "TEMPLATE", "key": "name", "value": "ecommerce.items.0.item_id"}]}, {"accountId": "111", "containerId": "222", "variableId": "44", "name": "DLV - Page Category", "type": "v", "parameter": [{"type": "INTEGER", "key": "dataLayerVersion", "value": "2"}, {"type": "BOOLEAN", "key": "setDefaultValue", "value": "false"}, {"type": "TEMPLATE", "key": "name", "value": "pageCategory"}]}, {"accountId": "111", "containerId": "222", "variableId": "45", "name": "js - connectStart", "type": "j", "parameter": [{"type": "TEMPLATE", "key": "name", "value": "performance.timing.connectStart"}]}], "folder": [], "customTemplate": [{"templateId": "99", "name": "Consent Mode (Google tags)", "accountId": "111", "containerId": "222", "templateData": "___INFO___\n\n{\n  \"type\": \"TAG\",\n  \"id\": \"cvt_temp_public_id\",\n  \"version\": 1,\n  \"securityGroups\": [],\n  \"displayName\": \"Consent Mode (Google tags)\",\n  \"brand\": {\n    \"id\": \"brand_dummy\",\n    \"displayName\": \"\"\n  },\n  \"description\": \"Sample template for GTM Container Ninja\",\n  \"containerContexts\": [\n    \"WEB\"\n  ]\n}\n\n\n___TEMPLATE_PARAMETERS___\n\n[\n  {\n    \"type\": \"TEXT\",\n    \"name\": \"command\",\n    \"displayName\": \"Command\",\n    \"simpleValueType\": true\n  },\n  {\n    \"type\": \"TEXT\",\n    \"name\": \"ad_storage\",\n    \"displayName\": \"ad_storage\",\n    \"simpleValueType\": true\n  }\n]\n\n\n___SANDBOXED_JS_FOR_WEB_TEMPLATE___\n\nconst setDefaultConsentState = require('setDefaultConsentState');\nconst updateConsentState = require('updateConsentState');\nconst s = {ad_storage: data.ad_storage === 'granted' ? 'granted' : 'denied'};\nif (data.command === 'default') { setDefaultConsentState(s); } else { updateConsentState(s); }\ndata.gtmOnSuccess();\n\n\n___WEB_PERMISSIONS___\n\n[\n  {\n    \"instance\": {\n      \"key\": {\n        \"publicId\": \"access_consent\",\n        \"versionId\": \"1\"\n      },\n      \"param\": [\n        {\n          \"key\": \"consentTypes\",\n          \"value\": {\n            \"type\": 2,\n            \"listItem\": [\n              {\n                \"type\": 3,\n                \"mapKey\": [\n                  {\n                    \"type\": 1,\n                    \"string\": \"consentType\"\n                  },\n                  {\n                    \"type\": 1,\n                    \"string\": \"read\"\n                  },\n                  {\n                    \"type\": 1,\n                    \"string\": \"write\"\n                  }\n                ],\n                \"mapValue\": [\n                  {\n                    \"type\": 1,\n                    \"string\": \"ad_storage\"\n                  },\n                  {\n                    \"type\": 8,\n                    \"boolean\": true\n                  },\n                  {\n                    \"type\": 8,\n                    \"boolean\": true\n                  }\n                ]\n              }\n            ]\n          }\n        }\n      ]\n    },\n    \"clientAnnotations\": {\n      \"isEditedByUser\": true\n    },\n    \"isRequired\": true\n  }\n]\n\n\n___TESTS___\n\nscenarios: []\n\n\n___NOTES___\n\nSample.\n"}, {"templateId": "50", "name": "THG Consent variable", "accountId": "111", "containerId": "222", "templateData": "___INFO___\n\n{\n  \"type\": \"MACRO\",\n  \"id\": \"cvt_temp_public_id\",\n  \"version\": 1,\n  \"securityGroups\": [],\n  \"displayName\": \"THG Consent variable\",\n  \"brand\": {\n    \"id\": \"brand_dummy\",\n    \"displayName\": \"\"\n  },\n  \"description\": \"Sample template for GTM Container Ninja\",\n  \"containerContexts\": [\n    \"WEB\"\n  ]\n}\n\n\n___TEMPLATE_PARAMETERS___\n\n[]\n\n\n___SANDBOXED_JS_FOR_WEB_TEMPLATE___\n\nreturn true;\n\n\n___WEB_PERMISSIONS___\n\n[]\n\n\n___TESTS___\n\nscenarios: []\n\n\n___NOTES___\n\nSample.\n"}]}};
 const $ = id => document.getElementById(id);
-const state = { library: {}, useLib: true, input: null, fileName: '', isSample: false, result: null, overrides: {}, kind: 'all', show: 'changed', q: '', limit: 300, fix: [], notes: {}, vendors: [], rules: {}, hist: [], histAt: 0, sel: new Set(), cmp: [] };
+const state = { library: {}, useLib: true, useRef: true, input: null, fileName: '', isSample: false, result: null, overrides: {}, kind: 'all', show: 'changed', q: '', limit: 300, fix: [], notes: {}, vendors: [], rules: {}, hist: [], histAt: 0, sel: new Set(), cmp: [] };
 const store = {  // per-browser memory: the fix list and names per container, and the vendor list
   get(k, d) { try { const v = localStorage.getItem('gtmninja.' + k); return v ? JSON.parse(v) : d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem('gtmninja.' + k, JSON.stringify(v)); } catch { } }
@@ -1411,7 +2318,7 @@ function load(json, name, isSample) {
   process();
 }
 function process() {
-  state.result = GTMNaming.run(state.input, { folders: $('folders').checked, cleanup: $('cleanup').checked, merge: $('merge').checked, overrides: state.overrides, vendors: state.vendors.filter(v => v.name && v.name.trim()), rules: state.rules, library: state.useLib ? state.library : {}, fileBase: baseName() });
+  state.result = GTMNaming.run(state.input, { noReference: !state.useRef, folders: $('folders').checked, cleanup: $('cleanup').checked, merge: $('merge').checked, overrides: state.overrides, vendors: state.vendors.filter(v => v.name && v.name.trim()), rules: state.rules, library: state.useLib ? state.library : {}, fileBase: baseName() });
   persist(); render();
 }
 function counts() {
@@ -1736,6 +2643,7 @@ function renderLib() {
 }
 function setLibrary(L, msg) { state.library = L || {}; store.set('library', state.library); team.saveLibrary(); if (state.input) process(); else renderLib(); if (msg) toast(msg); }
 $('libUse').onchange = e => { state.useLib = e.target.checked; process(); };
+$('refUse').onchange = e => { state.useRef = e.target.checked; process(); };
 $('libSave').onclick = () => { if (!state.result) return; const before = libCount(state.library); setLibrary(state.result.library, `Saved. The library now has ${libCount(state.result.library)} names (${libCount(state.result.library) - before} new).`); };
 $('libExport').onclick = () => save('brand_library.json', JSON.stringify(state.library, null, 1));
 $('libImport').onclick = () => $('libFile').click();
@@ -1920,7 +2828,7 @@ $('planCsv').onclick = () => { const p = plan(), lines = ['Step,Tag,Vendor,Trigg
 
 // ---- compare brands
 function brandOf(data, file) {
-  const r = GTMNaming.run(data, { folders: true, vendors: state.vendors.filter(v => v.name && v.name.trim()), rules: state.rules, library: state.useLib ? state.library : {}, fileBase: file.replace(/\.json$/i, '') });
+  const r = GTMNaming.run(data, { folders: true, vendors: state.vendors.filter(v => v.name && v.name.trim()), rules: state.rules, library: state.useLib ? state.library : {}, noReference: !state.useRef, fileBase: file.replace(/\.json$/i, '') });
   const tags = r.rows.filter(x => x.item === 'Tag'), byV = {};
   for (const t of tags) { const v = t.vendor || 'No vendor'; byV[v] = byV[v] || new Set(); byV[v].add(t.neu.split(' - ').slice(1).join(' - ').replace(/\s*\(\d+\)$/, '')); }
   return { name: r.container.name || file, id: r.container.publicId, file, byV, score: scoreOf(r.rows, false).pct, before: scoreOf(r.rows, true).pct, tags: tags.length };
