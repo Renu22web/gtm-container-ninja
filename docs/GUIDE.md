@@ -54,7 +54,9 @@ Every name is built from parts joined by " - ". Each part answers one question: 
 | Tag type | What kind of tag it is | cHTML (custom code), Event, Template, Image Pixel |
 | Action | What it tracks | AddToCart, Purchase, Base |
 
-Examples: `Meta - cHTML - AddToCart` · `GA4 - Event - Add to Cart` · `Google Ads - Template - Conversion - 1072666629`
+Examples: `Meta - cHTML - Add To Cart` · `GA4 - Event - Add To Cart` · `Google Ads - Template - Conversion - 1072666629 - Add To Cart` · `Google - Conversion Linker` · `Awin - Master (journey)` · `Twitter - cHTML - Base` · `CHEQ - Image Pixel - All Pages`
+
+Every word starts with a capital (`Add To Cart`, `Sign Up For Alert`); codes, keys and text in brackets stay as written (`ecom_event`, `(app)`).
 
 Tags never carry a consent ending; consent lives on the trigger.
 
@@ -62,12 +64,14 @@ Tags never carry a consent ending; consent lives on the trigger.
 
 | Part | Meaning | Example |
 | --- | --- | --- |
-| Vendor | Added only when one vendor's tags use it | RTB House |
-| Trigger type | When it fires | PV (page view), CE (custom event), WL (page loaded), CLICK |
-| Action | What it is about, taken from the old name | Home Page, ecom_event (add_to_cart) |
+| Vendor | Added only for the vendor's own trigger (its event, ID, cookie or variable) – generic page/event triggers have none so they can be reused | CHEQ |
+| Trigger type | When it fires | PV (page view), CE (custom event), WL (page loaded), DOM, CAE - Click, LINK, EV, CI, YT, TG |
+| Action | What it is about, read from the settings: event, sub-event, page condition (value as in the setting), country | ecom_event (add_to_cart), Page Category - Product (US only) |
 | Consent | Added only if it really checks consent | MKT (marketing), ANL (analytics), FUNC (functional) |
 
-Examples: `RTB House - WL - Home Page - MKT` · `PV - All Pages` · `Exclude - PV - Blog` (a trigger used only to block tags)
+Examples: `CE - ecom_event (add_to_cart)` · `WL - Page Category - Product` · `Listrak - CAE - Click - Page Path - /account/login - MKT` · `CHEQ - CE - Response (bots)` · `Exclude - CE - TikTok ID Undefined` (a trigger used only to block tags)
+
+Names already set by hand in Myprotein and Lookfantastic are built in: the same set-up in any container gets the same name.
 
 ### Variables: Type - What it holds
 
@@ -83,23 +87,23 @@ Each feature below says what it does, how it works, and shows an example.
 
 **How:** the tool reads the tag's code and settings. It finds the vendor (e.g. `fbq(` in the code = Meta), the event it sends, and the trigger it uses. The old name is only used when the settings say nothing.
 
-**Example:** a GA4 tag sending `add_to_cart` → `GA4 - Event - Add to Cart`.
+**Example:** a GA4 tag sending `add_to_cart` → `GA4 - Event - Add To Cart`.
 
-### 4.2 Old trigger names are respected
+### 4.2 Trigger names read from the settings, hand-set names kept
 
-**What:** for triggers, the words people already chose are kept and only fitted into the format.
+**What:** a trigger's name says what fires it and what it tests, read from its settings; names the team already set by hand are kept.
 
-**How:** words like "OT Marketing", "Trigger" and "Event" are removed; the meaningful words stay.
+**How:** the event name first, then the sub-event (`ecom_event (add_to_cart)`, `custom_event - Sign Up`), one page/click condition with its value exactly as in the setting (`Page Path - /account/login`), the country last (`(US only)`). The old name is only used when the settings say nothing readable. Myprotein and Lookfantastic names are built in, and a re-run keeps names already in the format.
 
-**Example:** `OT Performance - Add to Wishlist` → `Contentsquare - CE - Add to Wishlist - ANL`.
+**Example:** `OT Performance - Add to cart` with `{{_event}} = ecom_event` and `{{event_name}} = add_to_cart` → `CE - ecom_event (add_to_cart) - ANL`.
 
-### 4.3 Shared triggers have no vendor
+### 4.3 Vendor only on the vendor's own trigger
 
-**What:** a trigger used by several vendors' tags doesn't name any one vendor.
+**What:** a generic trigger (page, event) names no vendor, so every tag can reuse it.
 
-**How:** the tool checks which tags use each trigger. One vendor → that vendor goes first. Several vendors → no vendor, and vendor words are removed from the name.
+**How:** the vendor goes first only when one vendor's tags use the trigger **and** the trigger itself points to that vendor (its event, ID, cookie or variable). Shared triggers never name a vendor.
 
-**Example:** `PV - All Pages - for GA4`, used by GA4, Meta and TikTok → `PV - All Pages`.
+**Example:** `CHEQ - CE - Response (bots)` (CHEQ's own event) · `WL - Page Category - Product` (generic, even if only Criteo uses it).
 
 ### 4.4 No repeated words
 
@@ -317,8 +321,10 @@ GTM's **Import Container** matches items by **name**. So when you import the ren
 | DOM | DOM ready trigger |
 | WL | Window loaded (page fully loaded) trigger |
 | CE | Custom event trigger |
-| CLICK / LINK | Click trigger / link click trigger |
-| VIS | Element visibility trigger |
+| CAE - Click / LINK | Click trigger (all elements) / link click trigger |
+| EV | Element visibility trigger |
+| CI | Consent initialization trigger |
+| YT / Scroll / Timer / History Change | YouTube, scroll depth, timer and history change triggers |
 | TG | Trigger group |
 | Exclude | Trigger used only to block tags |
 | MKT / ANL / FUNC | Waits for marketing / analytics / functional cookie consent |
