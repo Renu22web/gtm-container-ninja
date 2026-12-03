@@ -1,5 +1,5 @@
 ---
-name: gtm-container-ninja
+name: "gtm-container-ninja"
 description: GTM Container Ninja - rename every tag, trigger and variable in a GTM container export to the PLC naming convention, give the same set-up the same name across all brands (brand library), optionally clean up unused items, and return an Excel summary, rename map and import-ready JSON.
 ---
 

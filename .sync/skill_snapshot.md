@@ -1,5 +1,5 @@
 ---
-name: gtm-container-ninja
+name: "gtm-container-ninja"
 description: GTM Container Ninja - rename every tag, trigger and variable in a GTM container export to the PLC naming convention, give the same set-up the same name across all brands (brand library), optionally clean up unused items, and return an Excel summary, rename map and import-ready JSON.
 ---
 
@@ -72,41 +72,57 @@ The page exports the same files (Brand library, My vendors, Team rules, Fix list
 | GTM: "template_data: Missing section ___INFO___" | Import check flags templates with no code (export the container again). The page's sample container is importable. |
 | Exclude names only showed the value (`Exclude - CE - CN`, `Exclude - CE - .cn`) | The variable tested is added: `Exclude - CE - Visitor Location - CN`, `Exclude - CE - url - .cn`. |
 | Snapchat tags named `Snapchat - Template - …` | Pixel templates use the type `Pixel`: `Snapchat - Pixel - Add To Cart`, `Snapchat - Pixel - Pageview`. |
+| Names had mixed case (`Add to cart`, `Product page US`, `CJS - Main domain`) | **Title Case everywhere**, every word with a capital first letter (`Add To Cart`, `Sign Up For Alert`, `Out Of Stock`). Codes, keys and acronyms stay as written (`ecom_event`, `optanonConsentUpdated`, `DC-4506810`, `GA4`); text in brackets stays as written (`(app)`, `(en_GB)`, `(opt in)`); `Id` → `ID`. DLV, cookie, JS variable, URL query, event data and element-attribute names keep their key exactly. |
+| Pixel events from code kept as written (`Criteo - cHTML - viewBasket`, `Meta - cHTML - AddToCart`, `ChatGPT Ads - cHTML - items_added`) | Written in words: `View Basket`, `Add To Cart`, `Items Added`; `ATC` → `Add To Cart`, `Cat Page` → `Category Page`, `App (add_to_cart)` → `Add To Cart (app)`; the same words twice only once (`Page View - page_view` → `Page View`). Meta base + PageView → `Meta - cHTML - PageView`. |
+| Trigger codes `CLICK`, `VIS`, `HIST`, `SCROLL`, `TIMER`, `Consent Initialization` | `CAE - Click`, `EV`, `History Change`, `Scroll`, `Timer`, `CI`; Exclude click triggers are `Exclude - Click - …`. Earlier codes are still read on a re-run. |
+| Trigger action taken from the old name | **Read from the set-up first** – the raw event name, then the sub-event, page and locale conditions: `CE - ecom_event (add_to_cart)`, `CE - custom_event - Sign Up`, `Xandr - WL - Page Category - Product (US only) - MKT`, `Exclude - CE - TikTok ID Undefined`. The old name is used only when the set-up says nothing readable. |
+| A re-run changed names the user had already fixed by hand | On a renamed file (re-run), a trigger or tag name already in the format with the same type (same vendor, or no vendor) keeps the user's words – only Title Case is applied. |
+| `CHEQ - cHTML - ViewContent`, `Microsoft Ads - cHTML - … Baidu Tongji UET`, `Consent - Template - Consent Mode - Default` | `CHEQ - cHTML - TikTok` (the platform it guards), `Baidu - cHTML - …`, `Consent Mode - Template - Default` / `Update`. Google Ads conversions add what they count: `Google Ads - Template - Conversion - 1067408938 - Add To Cart`, `… - YouTube Microconversion - 735897452 - Add To Cart`. |
+| Variables `LT - TikTok - ID`, `URL - Url`, `AEV - Attribute`, `DOM – Marketing Consent Value` | `LT - TikTok ID`, `URL - Full URL` (`URL - Host (Strip www.)`), `AEV - Element Attribute - data-e2e`, `DOM - Marketing Consent Value` (long dashes become ` - `). |
+| `X - cHTML - …`, `Twitter- cHTML - Base`, `Google Ads - Conversion Linker`, `Awin Master (Journey)`, `CHEQ - Image Pixel` | `Twitter - cHTML - Base` / `Page View` (Twitter, not X; a dash with no space is read as ` - `), `Google - Conversion Linker`, `Awin - Master (journey)`, `Awin - Consent Signals`, `CHEQ - Image Pixel - All Pages`. `PageView` stays one word only for Meta. |
+| Trigger names guessed when a value was a path; a vendor in front of every single-vendor trigger; names fixed by hand in Myprotein / Lookfantastic not reused | Values are written exactly as in the setting (`Page Path - /account/login`); a vendor goes in front only for the vendor's own trigger; the Myprotein and Lookfantastic names are built in as **reference names** – the same set-up in any container gets the same name. |
 | Import showed renames as Deleted + Added | Documented: GTM import matches by name; use the rename-in-place script to see *Modified*. |
 
 ## Naming convention
 
-Every name says what kind of item it is and what it does. Separator is always ` - `. Vendor names are fixed: Meta (not Facebook), TikTok, Awin, Contentsquare, Floodlight, CHEQ, Microsoft Ads, X (not Twitter), RTB House, Dynamic Yield, TTD, Xandr. Consent endings `MKT` (marketing), `ANL` (analytics), `FUNC` (functional) are used on **triggers only, never on tags**.
+Every name says what kind of item it is and what it does. Separator is always ` - `. Vendor names are fixed: Meta (not Facebook), TikTok, Awin, Contentsquare, Floodlight, CHEQ, Microsoft Ads, Twitter (not X), RTB House, Dynamic Yield, TTD, Xandr. Consent endings `MKT` (marketing), `ANL` (analytics), `FUNC` (functional) are used on **triggers only, never on tags**.
+
+**Text case – Title Case, every word with a capital first letter** (tags, triggers and every variable except the key-named ones):
+- `Add To Cart`, `Sign Up For Alert`, `Out Of Stock`, `WL - Page View Add To Cart` – small words (to, of, for, and…) get a capital too.
+- Kept exactly as written: codes and raw names with `_`, `.`, digits or inner capitals (`ecom_event`, `optanonConsentUpdated`, `OneTrustGroupsUpdated`, `DC-4506810`), acronyms (`GA4`, `PDP`, `URL`), and **text in brackets** (`(app)`, `(en_GB)`, `(opt in)`, `(brand name)`). `Id` becomes `ID`.
+- Variables named after a key keep the key exactly: `DLV - ecommerce.value`, `COOKIE - _dyid`, `JSV - navigator.userAgent`, `URL - Query - utm_source`, `ED - consent_given`, `AEV - Element Attribute - data-e2e`.
 
 ### Tags – `Vendor - Tag type - Action`
 
 - **Vendor** first, then the **tag type**, then the **action** (what the tag does). No consent ending on a tag – the consent lives in its trigger.
 - **Tag types:** `cHTML` (Custom HTML – never "HTML"), `Image Pixel`, `Template` (custom templates and the Google Ads conversion tag), `Event` (GA4), `Google Tag`, `Remarketing`, `Conversion Linker`, `Counter` / `Sales` (Floodlight), `UET`, `OneTag`, `Pixel` (Pinterest, and any template whose name contains "Pixel", e.g. Snap Pixel → `Snapchat - Pixel - Add To Cart`, never `Snapchat - Template - …`).
 - **Action** comes from the tag itself first (GA4 event name, the pixel's track call, Criteo's event, the Listrak call, the Google Ads conversion ID), the old name only as a fallback.
-- **GA4 actions are written in words:** first letter of each word capital, no underscores, small words (to, and, of, for…) lower case: `add_to_cart` → `GA4 - Event - Add to Cart`. Never "Events", "errors", "ecom_event", "elysiumEvent" or an event name in brackets. A generic `errors` event is named from its `type` parameter (`GA4 - Event - Page Not Found`).
+- **GA4 actions are written in words:** first letter of every word capital, no underscores: `add_to_cart` → `GA4 - Event - Add To Cart`. Never "Events", "errors", "ecom_event", "elysiumEvent" or an event name in brackets. A generic `errors` event is named from its `type` parameter (`GA4 - Event - Page Not Found`).
+- **Pixel / code events are written in words too:** `viewBasket` → `View Basket`, `AddToCart` → `Add To Cart`, `PageVisit` → `Page Visit`, `items_added` → `Items Added`, `ATC` → `Add To Cart`, `Cat Page` → `Category Page`. Brand words with inner capitals stay (`OneTrust`, `RingCentral`, `bvReviews`, `SponsoredAdsBannerRendered`), and Meta's `PageView` stays as written. App-only tags put `(app)` last: `Content Square App (add_to_cart)` → `Contentsquare - cHTML - Add To Cart (app)`, `App Base tag` → `Base Tag (app)`. Words said twice are written once (`Page View - page_view` → `Page View`).
 - **No vendor found:** never "Utility" – the first part of the old name is the vendor and `cHTML` goes after it: `Hearst - Add To Cart` → `Hearst - cHTML - Add To Cart`; a one-part name becomes `<name> - cHTML` (`Humankind - cHTML`).
 - **Agency names** (iCrossing) are never kept: `Floodlight - Counter - iCrossing - Blog` → `Floodlight - Counter - Blog`.
 
 | Variation | Format | Example |
 | --- | --- | --- |
-| GA4 event | `GA4 - Event - <Event In Words>` | `GA4 - Event - Add to Cart`, `GA4 - Event - View Item List` |
+| GA4 event | `GA4 - Event - <Event In Words>` | `GA4 - Event - Add To Cart`, `GA4 - Event - View Item List`, `GA4 - Event - Page View` |
 | GA4 event sent from a variable | `GA4 - Event - <group>` | `GA4 - Event - Ecommerce Events` |
-| GA4 configuration | `GA4 - Google Tag - Configuration` | `GA4 - Google Tag - Configuration` |
-| Google Ads conversion (built-in tag) | `Google Ads - Template - Conversion - <conversion ID>` | `Google Ads - Template - Conversion - 1072666629` |
+| GA4 configuration | `GA4 - Google Tag - Configuration[ - <tag ID>]` | `GA4 - Google Tag - Configuration`, `GA4 - Google Tag - Configuration - DC-4506810` ("Google Tag" is never repeated in the action) |
+| Google Ads conversion (built-in tag) | `Google Ads - Template - Conversion - <conversion ID> - <what it counts>` (from the old name) | `Google Ads - Template - Conversion - 1067408938 - Add To Cart`, `Google Ads - Template - YouTube Microconversion - 735897452 - Add To Cart` |
 | Google Ads conversion (Custom HTML) | `Google Ads - cHTML - Conversion - <conversion ID>` | `Google Ads - cHTML - Conversion - 1009160399` |
 | Google Ads remarketing | `Google Ads - Remarketing - <page / event>` · `Google Ads - cHTML - Remarketing - <what>` | `Google Ads - Remarketing - View Item`, `Google Ads - cHTML - Remarketing - All Pages - SEM` |
-| Google Ads linker | `Google Ads - Conversion Linker` | `Google Ads - Conversion Linker` |
+| Conversion Linker | `Google - Conversion Linker` (it serves every Google product) | `Google - Conversion Linker` |
 | Floodlight | `Floodlight - Counter - <activity>` · `Floodlight - Sales - <activity>` | `Floodlight - Counter - Blog` |
-| Pixel base / set-up tag | `<Vendor> - cHTML - Base` | `TikTok - cHTML - Base` |
-| Pixel event | `<Vendor> - cHTML / Template - <VendorEventName>` | `Meta - cHTML - AddToCart`, `TikTok - cHTML - Conversion` |
-| Criteo | `Criteo - cHTML - <Criteo event>` (`viewPage` = All pages, `trackTransaction` = trackTransaction (Conversion)) | `Criteo - cHTML - viewBasket`, `Criteo - cHTML - trackTransaction (Conversion)` |
-| Contentsquare | `Contentsquare - cHTML - <action from the old name>` – the `_uxa` command (trackPageview, setPIISelectors, trackDynamicVariable, ec, setOption) is never used as the action | `Content Square - Add to Cart Popup Dismissed` → `Contentsquare - cHTML - Add to Cart Popup Dismissed`, `Content Square App Base tag` → `Contentsquare - cHTML - App Base tag` |
+| Pixel base / set-up tag | `<Vendor> - cHTML - Base` (init only) · `Meta - cHTML - PageView` (init + PageView) | `TikTok - cHTML - Base`, `Meta - cHTML - PageView` |
+| Pixel event | `<Vendor> - cHTML / Template / Pixel - <Event In Words>` | `Meta - cHTML - Add To Cart`, `Reddit - cHTML - Page Visit`, `Snapchat - Pixel - View Content`, `TTD - Template - Add To Cart` |
+| Criteo | `Criteo - cHTML - <Criteo event in words>` (`viewPage` = All pages, `trackTransaction` = trackTransaction (Conversion)) | `Criteo - cHTML - View Basket`, `Criteo - cHTML - trackTransaction (Conversion)` |
+| CHEQ | `CHEQ - cHTML - <platform it guards>` (found in the code) · `CHEQ - Image Pixel - All Pages` · trigger `CHEQ - Initialization - All Pages` | `CHEQ - cHTML - Meta`, `CHEQ - cHTML - TikTok` |
+| Contentsquare | `Contentsquare - cHTML - <action from the old name>` – the `_uxa` command (trackPageview, setPIISelectors, trackDynamicVariable, ec, setOption) is never used as the action | `Content Square - Add to Cart Popup Dismissed` → `Contentsquare - cHTML - Add To Cart Popup Dismissed`, `Content Square App Base tag` → `Contentsquare - cHTML - Base Tag (app)` |
 | Listrak | `Listrak - cHTML - <action>` | `Listrak - cHTML - Product Browse`, `Listrak - cHTML - Email Capture` |
-| Image pixel | `<Vendor> - Image Pixel - <What>` | `Awin - Image Pixel - Conversion` |
-| Awin | `Awin - Template - MasterTag` · `Awin - Template - Consent Signals` · `Awin - cHTML - Conversion` | `Awin - cHTML - Conversion` |
-| Consent | `Consent - <Tag type> - <what>` | `Consent - Template - Consent Mode - Default` |
+| Image pixel | `<Vendor> - Image Pixel - <What>` (CHEQ: `All Pages` when nothing else is known) | `Xandr - Image Pixel - Basket Page`, `CHEQ - Image Pixel - All Pages` |
+| Awin | `Awin - Master (journey)` (Awin journey / master tag) · `Awin - Consent Signals` (consent template) · `Awin - cHTML - <what>` | `Awin - Master (journey)`, `Awin - Consent Signals`, `Awin - cHTML - Conversion` |
+| Consent | `Consent - <Tag type> - <what>` · Consent Mode template: `Consent Mode - Template - Default` / `Update` | `Consent - cHTML - OneTrust - Consent Updated`, `Consent Mode - Template - Default` |
 | No vendor found | `<first part of old name> - cHTML - <rest>` | `Hearst - cHTML - Add To Cart`, `Narrativ - cHTML - All Pages` |
-| Duplicate set-up | numbered `(2)`, highlighted red | `Meta - cHTML - AddToCart (2)` → delete after re-pointing |
+| Duplicate set-up | numbered `(2)`, highlighted red | `Meta - cHTML - Add To Cart (2)` → delete after re-pointing |
 
 **Brand-specific actions** that cannot be read from the code (for example which Listrak `Signup.SetValue` tag is Email and which is SMS, or `Dynamic Yield - cHTML - View Item` for a context-update tag) go in that brand's `overrides.csv` (`Item,Old name,New name`). The *Old name* can be the tag's current name **or** the standard name the script would give it, so one overrides file keeps working when the export is renamed again. Keep one overrides file per brand and re-use it on every run.
 
@@ -114,22 +130,33 @@ Every name says what kind of item it is and what it does. Separator is always ` 
 
 | Code | Trigger type | Example |
 | --- | --- | --- |
-| CE | Custom Event | `CE - purchase`, `Meta - CE - ecom_event (add_to_cart) - MKT` |
-| PV | Page View | `PV - All Pages`, `Awin - PV - Checkout Complete - Site Only` |
-| DOM / WL | DOM Ready / Window Loaded | `RTB House - WL - Home Page - MKT` |
-| CLICK / LINK | All Elements / Just Links click | `Listrak - CLICK - Contact Preferences case - MKT` |
-| VIS | Element Visibility | `VIS - RingCentral_Icon_Viewed` |
-| FORM, HIST, TIMER, SCROLL, YT, JSERR | other auto-event types | `SCROLL - 50` |
-| TG | Trigger Group | `TG - No marketing consent then consent` |
-| written in full | Initialization / Consent Initialization | `Dynamic Yield - Initialization - All Pages`, `Consent Initialization - All Pages` |
-| Exclude | used only as an exception (blocking) trigger | `Exclude - CE - Visitor Location - CN`, `Exclude - CE - url - .cn` |
+| CE | Custom Event | `CE - ecom_event (add_to_cart)`, `CE - custom_event - Sign Up`, `CE - optanonConsentUpdated - MKT`, `CE - gtm_consent_default - Page Category - Home` |
+| PV | Page View | `PV - All Pages`, `PV - No Consent` |
+| DOM / WL | DOM Ready / Window Loaded | `DOM - Page Category - Home - MKT`, `Xandr - WL - Page Category - Product (US only) - MKT`, `WL - Locale (US only) - MKT` |
+| CAE - Click | All Elements click | `Listrak - CAE - Click - Click Text - Newsletter Signup - MKT`, `CAE - Click - Email` |
+| LINK | Just Links click | `LINK - Social Outbound Click` |
+| EV | Element Visibility | `EV - RingCentral_Icon_Viewed` |
+| History Change | History Change | `Contentsquare - History Change - User Agent - ecom_whitelabel_app` |
+| Scroll / Timer | Scroll Depth / Timer | `Line - Scroll - 50`, `Line - Timer - 10 Seconds` |
+| YT | YouTube Video (action starts `Youtube Video`) | `YT - Youtube Video`, `YT - Youtube Video - ACM` |
+| FORM, JSERR | Form Submission / JS Error | `FORM - Newsletter` |
+| TG | Trigger Group | `TG - No Initial Consent For PV Then Consent` |
+| Initialization / CI | Initialization / Consent Initialization | `CHEQ - Initialization - All Pages`, `CI - OneTrust - Pop Up (opt in) CDN` |
+| Exclude | used only as an exception (blocking) trigger | `Exclude - CE - TikTok ID Undefined`, `Exclude - CE - Locale (en_GB)`, `Exclude - Click - …` |
 
-- **Vendor** first when every tag that uses the trigger (directly or through a trigger group) belongs to one vendor – also vendors not in the built-in list (`Hearst`, `Narrativ`, `Spotx and Hulu`…). Google (GA4, Google Ads, Floodlight), consent and no-vendor triggers have no vendor part. If the action would be only the vendor's name, the vendor part is left out (`VIS - RingCentral_Icon_Viewed`, not `RingCentral - VIS - RingCentral`).
-- **Action comes from the old name first.** The old name's own words are kept and only fitted into the format: prefixes such as "OT Performance", "OT Marketing", "CE", "Event" and "Trigger" are removed, nothing else is reworded (`OT Performance - Add to Wishlist` → `Contentsquare - CE - Add to Wishlist - ANL`; `OT Performance - Event - ATC Modal closed` → `Contentsquare - CE - ATC Modal closed - ANL`; `OT Marketing - RTB House Product Page Trigger` → `RTB House - CE - Product Page - MKT`). Raw event names in the old name stay as written (`ecom_event (add_to_cart)`, `sponsoredAdsBannerRendered`).
-- Only when the old name says nothing (empty, "Trigger", "Custom Event", "Copy of …", "New trigger") is the action built from the configuration: the event name plus the first page/event condition (`ecom_event (add_to_cart)`).
-- **No repeated words:** the vendor name (and its aliases: DY, FB, Facebook, AWin…), the trigger type, consent words and any segment already in the name are removed from the action. `CE - ecom_event (view_item) - MKT - ecom_event - view_item` → `CE - ecom_event (view_item) - MKT`; `WL - DY - All pages except PDP - Dynamic Yield` → `Dynamic Yield - WL - All pages except PDP`; `CE - sponsoredAdsBannerRendered - Criteo` → `Criteo - CE - sponsoredAdsBannerRendered`.
-- **Consent** (`MKT`, `ANL`, `FUNC`) always last, only when a condition really tests consent. "OT", "OT Marketing", "OT Performance" and "OneTrust Marketing consent" are never kept. A trigger whose old name implied consent but has no consent condition gets the plain name (`OT - Awin Site Only` → `Awin - WL - Site only`) and is highlighted amber.
-- **Exclude triggers** name what they test and the value: `Exclude - <code> - <variable tested> - <value>` (`{{Visitor Location}} equals CN` → `Exclude - CE - Visitor Location - CN`; `{{url}} contains .cn` → `Exclude - CE - url - .cn`; `Page Category contains blog` → `Exclude - PV - Page Category - Blog`). The variable is named as it was called in the container (type prefixes such as DLV removed); the event name of a Custom Event is never added as "event". When the value says nothing on its own (true, no, a regex), only the variable and value are written (`Exclude - CE - Listrak - Merchant ID no`). Backslashes from regex values are dropped. A re-run keeps Exclude names made by an earlier run.
+- **Vendor in front only for the vendor's own trigger:** every tag that uses it belongs to one vendor **and** the trigger itself names that vendor – its own event (`cheq_response` → `CHEQ - CE - Response (bots)`), its own ID, cookie or variable (`{{LT - RTB ID}}`, `{{COOKIE - _dyid}}`), or a value only it uses. Generic page and event triggers have **no vendor**, so any tag can reuse them: `WL - Page Category - Product`, `CE - ecom_event (add_to_cart)`, even when only Criteo uses them today. Google (GA4, Google Ads, Floodlight), consent and no-vendor triggers never have a vendor part. Vendors not in the built-in list count too (`Hearst`, `Narrativ`). If the action would be only the vendor's name, the vendor part is left out (`EV - RingCentral_Icon_Viewed`, not `RingCentral - EV - RingCentral`).
+- **Action is read from the set-up first**, in this order (each part joined with ` - `):
+  1. **Custom Event:** the event name exactly as in the trigger (`ecom_event`, `optanonConsentUpdated`, `OneTrustGroupsUpdated`, `elysiumEvent`, `gtm_consent_default`, `PageLoad`, `productView`).
+  2. **Sub-event** (a condition on event_name / eventAction / eventCategory): a GA4 ecommerce event goes **in brackets, as written** – `CE - ecom_event (add_to_cart)`, `CE - ecom_event (view_item)`; any other value is added in words – `CE - custom_event - Sign Up`, `CE - elysiumEvent - Filter Applied`.
+  3. **Page / URL / click condition** (one): `<Variable> - <Value>` with the value **exactly as in the setting** (only the regex anchors `^` `$` are dropped; plain words get a capital first letter): `Page Category - Product`, `Page Path - /account/login`, `Page URL - checkout-start`, `Click Text - JOIN THE WAITLIST`, `User Agent - ecom_whitelabel_app`. Alternatives stay together in brackets: `Page Path (/search/|/c/|/basket/)`, `Page Category (product|basket|home)`. Values longer than 45 characters are cut with `…`.
+  4. **Locale** last, in brackets: `(US only)`, `(GB only)`, `(zh_CN only)`; on its own `Locale (US only)`.
+  5. **Undefined checks:** `fbclid Is Not Undefined`, `TikTok ID Undefined`. Conditions that only switch the tag on (the vendor's ID / account / merchant variable is not undefined, "is enabled" flags) are not named.
+  - Nothing readable in the set-up → the old name's words are used, in Title Case, with "OT Performance", "OT Marketing", "CE", "Event", "Trigger" removed; with a Custom Event the event name goes first: `Product Out of Stock` (event `productView`) → `CE - productView - Out Of Stock`; `Loyalty sign up` (event `customEvent`) → `Listrak - CE - customEvent - Loyalty Sign Up`. Page View / DOM / WL / CI with no condition → `All Pages`.
+  - The variable is named in words without its type prefix: `{{DLV - pageCategory}}` → `Page Category`, `{{DLV - visitorLocation}}` → `Visitor Location`, `{{LT - TikTok - ID}}` → `TikTok ID`, `{{DLV - pageAttributes.0.locale}}` → `Locale`.
+- **No repeated words:** the vendor name (and its aliases: DY, FB, Facebook, AWin…), the trigger type, consent words and any segment already in the name are removed from the action. `CE - ecom_event (view_item) - MKT - ecom_event - view_item` → `CE - ecom_event (view_item) - MKT`; `WL - DY - All pages except PDP - Dynamic Yield` → `Dynamic Yield - WL - All Pages Except PDP`; `CE - sponsoredAdsBannerRendered - Criteo` → `Criteo - CE - sponsoredAdsBannerRendered`.
+- **Consent** (`MKT`, `ANL`, `FUNC`) always last, only when a condition really tests consent. "OT", "OT Marketing", "OT Performance" and "OneTrust Marketing consent" are never kept. A trigger whose old name implied consent but has no consent condition gets the plain name (`OT - Awin Site Only` → `Awin - WL - Site Only`) and is highlighted amber.
+- **Exclude triggers** name what they test and the value, with the same reading as above (event name first when it is not "all events"): `Exclude - <code> - [<event> - ]<variable tested> - <value>` (`{{Visitor Location}} equals CN` → `Exclude - CE - Visitor Location - CN`; `{{LT - TikTok - ID}} equals undefined` → `Exclude - CE - TikTok ID Undefined`; locale → `Exclude - CE - Locale (en_GB)`; `{{Marketing Cookies Allowed}} matches true|granted` → `Exclude - CE - Marketing Cookies Allowed (true / granted)`; a true/false flag → `Is China`, `Debug Mode False`). Click exclusions use `Exclude - Click - …`, link exclusions `Exclude - Links - …`. The variable is named as it was called in the container (type prefixes such as DLV removed); the event name of a Custom Event is never added as "event". When the value says nothing on its own (true, no, a regex), only the variable and value are written (`Exclude - CE - Listrak - Merchant ID no`). Backslashes from regex values are dropped. A re-run keeps Exclude names made by an earlier run.
+- **Re-run keeps the user's words:** on a file that was already renamed, a trigger whose name is already in the format with the same type – same vendor or no vendor (the user may have removed it), and no consent ending the set-up does not have – is kept as it is, only in Title Case. So names fixed by hand (`CE - OneTrustGroupsUpdated - Category (brand name)`, `WL - All Pages Except PDP`) survive the next run.
 - **Shared triggers:** a trigger used by tags of several vendors is `Trigger type - Action - Consent` – no vendor in front and no vendor name anywhere in the action (`PV - All Pages - for GA4` → `PV - All Pages`; `CE - ecom_event (add_to_cart) - Add To Cart for GA4` → `CE - ecom_event (add_to_cart)`). The consent ending stays when a condition tests consent (`CE - purchase - MKT`).
 - `CE - OneTrustGroupsUpdated - DY - OneTrustConsent - MKT`, used only by Dynamic Yield → `Dynamic Yield - CE - OneTrustGroupsUpdated - OneTrustConsent - MKT`.
 
@@ -142,15 +169,25 @@ Every name says what kind of item it is and what it does. Separator is always ` 
 | TPL | any custom-template variable | purpose | `Template - Marketing Cookies Allowed` → `TPL - Marketing Cookies Allowed` |
 | CONST | Constant | purpose | `CONST - TikTok ID` |
 | COOKIE | 1st-party cookie | the cookie name | `COOKIE - _dyid` |
-| URL | URL | component / query key | `URL - Path`, `URL - Query - utm_source` |
-| LT / RT | Lookup / RegEx table | purpose | `LT - Awin Account ID` |
-| AEV | Auto-event | variable type | `AEV - Element` |
+| URL | URL | component / query key | `URL - Full URL`, `URL - Path`, `URL - Host (Strip www.)`, `URL - Query - utm_source` |
+| LT / RT | Lookup / RegEx table | purpose (`<X> - ID` → `<X> ID`) | `LT - Awin Account ID`, `LT - TikTok ID`, `RT - Platform Split` |
+| AEV | Auto-event | variable type / attribute | `AEV - Element`, `AEV - Element Attribute - data-e2e` |
 | JSV | JavaScript variable | the global name | `JSV - window.start.customer.email` |
 | DOM | DOM element | purpose | `DOM - Marketing Consent Value` |
 | ED | Event Data (sGTM) | key path | `ED - consent_given` |
 | REF, CEV, UNDEF, UPD, GTES, GAS | referrer, custom event, undefined, user-provided data, event settings, GA settings | purpose | `GTES - GA4 Event Settings` |
 
-Built-in variables are never renamed. Template and Custom JS consent variables are both kept and only renamed, never swapped.
+All variables except the key-named ones (DLV, COOKIE, JSV, URL query, ED, element attribute) are in Title Case: `CJS - Main domain` → `CJS - Main Domain`, `LT - hashed email` → `LT - Hashed Email`. Long dashes (`–`) become ` - `. Built-in variables are never renamed. Template and Custom JS consent variables are both kept and only renamed, never swapped.
+
+## Reference names – Myprotein and Lookfantastic (built in)
+
+The script carries the names the team set by hand in **Myprotein (GTM-TLLKQLXB)** and **Lookfantastic (GTM-NHWTTFSL)** – about 260 tags, 240 triggers and 200 variables, with the later fixes (`Google - Conversion Linker`, `Awin - Master (journey)`, `Twitter - cHTML - …`, `CHEQ - Image Pixel - All Pages`). They are stored as a short hash of each item's set-up (the same set-up reading as the brand library below), so no names of other brands are needed.
+
+- **Any container:** a tag, trigger or variable **set up exactly the same way** as one in Myprotein or Lookfantastic gets that name (Named from `library`, note "REFERENCE: same set-up as in Myprotein / Lookfantastic – name reused"). Everything else is named by the format above.
+- **Myprotein or Lookfantastic itself:** each gets its own names back (also from an older workspace export).
+- Never reused in another brand: a reference name that carries an account ID (`DC-4506810`, `G-…`, `AW-…`, a conversion ID) – those belong to that brand only.
+- Same safe-guards as the library (set-up twice in the container → not reused; consent variables keep a consent name). Priority: overrides → `--library` → reference names → rules. `--no-reference` switches it off.
+- To refresh the reference after more names are fixed: run the script on the newest Myprotein and Lookfantastic exports with an overrides file that keeps every current name, take the `_library.json` of each, and rebuild the `REFERENCE_LINES` block – one line per item: `tag|tri|var`, the set-up hash (`fnv(set-up key)`), then `MP|name`, `LF|name` or `*|name` (both brands, same name); two different names are joined with ` || `.
 
 ## Same names in every brand – `--library`
 
@@ -278,8 +315,9 @@ VENDORS = [
     ('Snapchat', r'snapchat|snaptr|sc-static\.net|\bsnap pixel'),
     ('Criteo', r'criteo|sponsoredads'),
     ('RTB House', r'rtb ?house|creativecdn'),
+    ('Twitter', r'twitter|\btwq\(|ads-twitter|static\.ads-twitter'),
+    ('Baidu', r'baidu'),   # before Microsoft Ads: Baidu Tongji code says 'UET' too
     ('Microsoft Ads', r'microsoft (ads|advertising)|\bbing\b|\buetq\b|bat\.bing|\buet\b'),
-    ('X', r'twitter|\btwq\(|ads-twitter|static\.ads-twitter'),
     ('Reddit', r'reddit|\brdt\('),
     ('Listrak', r'listrak|_ltk\b'),
     ('Dynamic Yield', r'dynamic ?yield|\bDY\b|DY\.API|dy - '),
@@ -297,8 +335,8 @@ VENDORS = [
     ('Taboola', r'taboola'), ('Outbrain', r'outbrain'), ('Quantcast', r'quantcast'), ('Yahoo', r'yahoo'),
     ('AppsFlyer', r'appsflyer'), ('Kelkoo', r'kelkoo'), ('A8', r'\ba8\b'), ('Lunio', r'lunio'), ('UniDays', r'unidays'),
     ('Rokt', r'rokt'), ('Attentive', r'attentive'), ('Provenance', r'provenance'), ('Flixmedia', r'flixmedia|flix'),
-    ('Qubit', r'qubit'), ('Yandex', r'yandex'), ('Baidu', r'baidu'), ('LiveRamp', r'liveramp'), ('AB Tasty', r'ab ?tasty'),
-    ('intent.ly', r'intent\.?ly'), ('Kakao', r'kakao|arttrk'), ('Adobe', r'adobe'),
+    ('Qubit', r'qubit'), ('Yandex', r'yandex'), ('LiveRamp', r'liveramp'), ('AB Tasty', r'ab ?tasty'),
+    ('Intent.ly', r'intent\.?ly'), ('Kakao', r'kakao|arttrk'), ('Adobe', r'adobe'),
 ]
 VENDOR_RX = [(v, re.compile(rx, re.I)) for v, rx in VENDORS]
 BASE_VENDOR_RX = list(VENDOR_RX)
@@ -309,7 +347,7 @@ ALIASES = {
     'Floodlight': ['Floodlight', 'FloodLight', 'SA360'], 'Awin': ['AWIN', 'AWin', 'Awin'], 'CHEQ': ['CHEQ', 'Cheq'],
     'GA4': ['GA4 Event', 'GA4', 'Google Analytics 4', 'GA'], 'Google Ads': ['Google Ads', 'AdWords', 'Adwords', 'GAds'],
     'Microsoft Ads': ['Microsoft Advertising', 'Microsoft Ads', 'Bing Ads', 'Bing', 'UET'], 'TTD': ['The Trade Desk', 'Trade Desk Pixel', 'Trade Desk', 'TTD'],
-    'Xandr': ['MiQ/Xandr', 'Xandr', 'AppNexus', 'MiQ'], 'X': ['Twitter', 'X'], 'Bazaarvoice': ['Bazaar Voice', 'Bazaarvoice', 'BV'],
+    'Xandr': ['MiQ/Xandr', 'Xandr', 'AppNexus', 'MiQ'], 'Twitter': ['Twitter', 'X'], 'Bazaarvoice': ['Bazaar Voice', 'Bazaarvoice', 'BV'],
     'RTB House': ['RTB House', 'RTBHouse', 'RTB'], 'Line': ['LINE', 'Line'], 'RingCentral': ['Ring Central', 'RingCentral'],
     'Snapchat': ['Snapchat', 'Snap'], 'Consent': ['Consent', 'OneTrust', 'Onetrust', 'OT'], 'CJ': ['Commission Junction', 'CJ'],
 }
@@ -317,16 +355,16 @@ BASE_ALIASES = copy.deepcopy(ALIASES)
 NORM = [(r'\bTik ?Tok\b', 'TikTok'), (r'\bTiktok\b', 'TikTok'), (r'\bContent ?Square\b', 'Contentsquare'), (r'\bAW[Ii][Nn]\b', 'Awin'),
         (r'\bFloodLight\b', 'Floodlight'), (r'\bOnetrust\b', 'OneTrust'), (r'\bFacebook\b', 'Meta'), (r'\bBazaar Voice\b', 'Bazaarvoice'),
         (r'\bRing Central\b', 'RingCentral'), (r'\bCheq\b', 'CHEQ')]
-GOOGLE = {'GA4', 'Google Ads', 'Floodlight'}
+GOOGLE = {'GA4', 'Google Ads', 'Floodlight', 'Google'}
 
 # ---------------------------------------------------------------- type codes
 TAG_TYPES = {'html': 'Custom HTML', 'img': 'Custom Image', 'gaawe': 'GA4 Event', 'googtag': 'Google Tag', 'gaawc': 'GA4 Config',
              'awct': 'Google Ads Conversion', 'sp': 'Google Ads Remarketing', 'gclidw': 'Conversion Linker', 'awud': 'Google Ads User Data',
              'flc': 'Floodlight Counter', 'fls': 'Floodlight Sales', 'baut': 'Microsoft UET', 'crto': 'Criteo OneTag', 'pntr': 'Pinterest',
              'twitter_website_tag': 'X Base', 'hjtc': 'Hotjar', 'bzi': 'LinkedIn Insight'}
-TRIG_CODE = {'PAGEVIEW': 'PV', 'DOM_READY': 'DOM', 'WINDOW_LOADED': 'WL', 'CUSTOM_EVENT': 'CE', 'CLICK': 'CLICK', 'LINK_CLICK': 'LINK',
-             'ELEMENT_VISIBILITY': 'VIS', 'FORM_SUBMISSION': 'FORM', 'HISTORY_CHANGE': 'HIST', 'JS_ERROR': 'JSERR', 'TIMER': 'TIMER',
-             'SCROLL_DEPTH': 'SCROLL', 'YOU_TUBE_VIDEO': 'YT', 'TRIGGER_GROUP': 'TG', 'INIT': 'INIT', 'CONSENT_INIT': 'CINIT',
+TRIG_CODE = {'PAGEVIEW': 'PV', 'DOM_READY': 'DOM', 'WINDOW_LOADED': 'WL', 'CUSTOM_EVENT': 'CE', 'CLICK': 'CAE - Click', 'LINK_CLICK': 'LINK',
+             'ELEMENT_VISIBILITY': 'EV', 'FORM_SUBMISSION': 'FORM', 'HISTORY_CHANGE': 'History Change', 'JS_ERROR': 'JSERR', 'TIMER': 'Timer',
+             'SCROLL_DEPTH': 'Scroll', 'YOU_TUBE_VIDEO': 'YT', 'TRIGGER_GROUP': 'TG', 'INIT': 'INIT', 'CONSENT_INIT': 'CI',
              'SERVER_PAGEVIEW': 'SPV', 'ALWAYS': 'ALL'}
 VAR_CODE = {'v': 'DLV', 'jsm': 'CJS', 'c': 'CONST', 'k': 'COOKIE', 'u': 'URL', 'smm': 'LT', 'remm': 'RT', 'd': 'DOM', 'j': 'JSV', 'aev': 'AEV',
             'f': 'REF', 'e': 'CEV', 'r': 'RAND', 'vis': 'VIS', 'gas': 'GAS', 'gtes': 'GTES', 'gtcs': 'GTCS', 'uv': 'UNDEF', 'awec': 'UPD',
@@ -335,6 +373,8 @@ TRIG_LABEL = {'PAGEVIEW': 'Page View', 'DOM_READY': 'DOM Ready', 'WINDOW_LOADED'
               'LINK_CLICK': 'Link Click', 'ELEMENT_VISIBILITY': 'Element Visibility', 'FORM_SUBMISSION': 'Form Submit', 'HISTORY_CHANGE': 'History Change',
               'JS_ERROR': 'JS Error', 'TIMER': 'Timer', 'SCROLL_DEPTH': 'Scroll Depth', 'YOU_TUBE_VIDEO': 'YouTube Video', 'TRIGGER_GROUP': 'Trigger Group',
               'INIT': 'Initialization', 'CONSENT_INIT': 'Consent Initialization', 'SERVER_PAGEVIEW': 'Server Page View', 'ALWAYS': 'All Events'}
+EXC_CODE = {'CLICK': 'Click', 'LINK_CLICK': 'Links'}   # Exclude names use the plain word: 'Exclude - Click - ...'
+OLD_TRIG_CODES = ['CLICK', 'VIS', 'HIST', 'TIMER', 'SCROLL', 'CINIT', 'Click', 'Links', 'Link']   # codes of earlier runs, still read on a re-run
 CONSENT_WORD = {'MKT': 'MKT', 'ANL': 'ANL', 'FUNC': 'FUNC'}
 TAG_TYPE_SHORT = {'html': 'cHTML', 'img': 'Image Pixel', 'gaawe': 'Event', 'googtag': 'Google Tag', 'gaawc': 'Config', 'awct': 'Conversion', 'sp': 'Remarketing',
                   'gclidw': 'Conversion Linker', 'awud': 'User Data', 'flc': 'Counter', 'fls': 'Sales', 'baut': 'UET', 'crto': 'OneTag', 'pntr': 'Pixel',
@@ -358,22 +398,862 @@ JUNK = {'', 'undefined', 'true', 'false', 'null', '0', '1', '.*', 'none', 'no', 
 VAR_PREFIX += sorted(set(VAR_CODE.values()) - set(VAR_PREFIX))
 
 # ---------------------------------------------------------------- re-runs: names already in the standard format
-VENDOR_NAMES = sorted({v for v, _ in VENDORS} | {'Utility', 'Consent', 'Snapchat'}, key=len, reverse=True)
-TYPE_WORDS = sorted(set(TAG_TYPE_SHORT.values()) | {'Template', 'Tag', 'HTML'}, key=len, reverse=True)
+VENDOR_NAMES = sorted({v for v, _ in VENDORS} | {'Utility', 'Consent', 'Snapchat', 'Google'}, key=len, reverse=True)
+TYPE_WORDS = sorted(set(TAG_TYPE_SHORT.values()) | {'Template', 'Tag', 'HTML', 'Image'}, key=len, reverse=True)
 STD_TAG = re.compile(r'^(' + '|'.join(map(re.escape, VENDOR_NAMES)) + r') - (' + '|'.join(map(re.escape, TYPE_WORDS)) + r')(?: - |$)')
-STD_TRIG = re.compile(r'^(?:Exclude - )?(?:[^-]{2,40}? - )?(?:Consent Initialization|Initialization|' + '|'.join(sorted(set(TRIG_CODE.values()), key=len, reverse=True)) + r') - ')  # [Vendor - ]Type - 
+STD_TRIG = re.compile(r'^(?:Exclude - )?(?:[^-]{2,40}? - )?(?:Consent Initialization|Initialization|' + '|'.join(sorted(set(TRIG_CODE.values()) | set(OLD_TRIG_CODES), key=len, reverse=True)) + r') - ')  # [Vendor - ]Type - 
 NUM_SUFFIX = re.compile(r'\s*\(\d+\)$')
 STD_ANY = re.compile(r'^([^-]{2,40}?) - (cHTML|Image Pixel)(?: - |$)')   # '<any vendor> - cHTML - ...' (vendors not in the list)
 STD_UTIL = re.compile(r'^(cHTML|Image Pixel) - ')                     # 'cHTML - <name>' (no vendor)
 AGENCIES = ['iCrossing']                                              # agency names never kept in a tag name
-SMALL_WORDS = {'a', 'an', 'and', 'or', 'of', 'to', 'in', 'on', 'for', 'the', 'by', 'with', 'from', 'at'}
+SMALL_WORDS = set()   # every word starts with a capital ('Add To Cart', 'Sign Up For Alert')
 EVENT_WRAPPERS = r'\b(?:ecom_event|elysiumEvent|custom_event|customEvent|PageLoad)\b'
 
+# ---------------------------------------------------------------- reference names (Myprotein GTM-TLLKQLXB, Lookfantastic GTM-NHWTTFSL)
+# the names the team set by hand in these two containers, keyed by a short hash of the set-up (same hash as the brand library):
+# a tag, trigger or variable with exactly the same set-up in any container gets the same name. 'MP|' / 'LF|' / '*|' (both) = where it comes from.
+REFERENCE_LINES = r'''
+tag 032a0fe1 *|Criteo - cHTML - View Item
+tag 047b5540 *|Twitter - cHTML - Page View
+tag 04a5e873 *|Dynamic Yield - cHTML - Newsletter Subscription
+tag 075fd13a *|GA4 - Event - Filter
+tag 07bcc71c *|RTB House - cHTML - Basket Page
+tag 094e89c1 *|Listrak - cHTML - Cart Update - Remove From Cart
+tag 09863022 *|Dynamic Yield - cHTML - Login
+tag 0a4a0894 LF|Xandr - Image Pixel - Basket Page
+tag 0aaf11fd *|Dynamic Yield - cHTML - Remove From Cart
+tag 0b9342b2 LF|Meta - cHTML - Organic Search Visit
+tag 0c42eddf LF|Bazaarvoice - cHTML - bvLoader
+tag 0cf04883 LF|Bazaarvoice - cHTML - bvQuestions
+tag 0d761b77 LF|Dynamic Yield - cHTML - Add To Wishlist
+tag 0e53171d LF|OneLink - cHTML - Update App Banner
+tag 0fd6a285 LF|Floodlight - Counter - 2.Engage - KPI - Engage - Social Share
+tag 10e90648 MP|AppsFlyer - cHTML - Smart Banners
+tag 117458d1 LF|Floodlight - Counter - 5.Checkout Flow - Checkout - View Basket
+tag 117ba235 *|Dynamic Yield - cHTML - Context Update - PDP
+tag 150041d3 *|Pinterest - Pixel - Search
+tag 18c75152 *|Criteo - cHTML - View Home
+tag 1a881c47 LF|GA4 - Google Tag - Configuration - DC-4506810 || MP|GA4 - Google Tag - Configuration - DC-4507112
+tag 1b566b13 *|TikTok - cHTML - Create Account
+tag 1c2cdbec LF|Yahoo - cHTML - Retargeting (Display)
+tag 1c7b1190 LF|TTD - Template - Ecom Events
+tag 1cd79ae1 MP|Baidu - cHTML - Tongji UET
+tag 1d752327 *|Dynamic Yield - cHTML - Sync Cart
+tag 1dec959c MP|Listrak - cHTML - Manual Subscription - Email
+tag 1e35b925 *|RTB House - cHTML - Category Page
+tag 1ead422d *|Meta - cHTML - Base
+tag 202cd3ab LF|TikTok - cHTML - View Content (en_GB)
+tag 20d3b47a *|GA4 - Google Tag - Configuration
+tag 21269bbb LF|Meta - cHTML - Loyalty
+tag 21660cc7 *|Snapchat - Pixel - View Content
+tag 245b5e6a LF|Yahoo - cHTML - General Site Tag
+tag 24d0a945 *|Criteo - cHTML - All Pages
+tag 25a088a6 MP|GA4 - Event - Add To Wishlist
+tag 277aeb3f LF|Xandr - Image Pixel - Homepage
+tag 279ae4ba LF|Rokt - cHTML
+tag 27d45918 *|GA4 - Event - Login
+tag 28d41386 MP|SA360 - Floodlight - Counter - Account Log In
+tag 297d0f40 MP|Xandr - cHTML - Pageview
+tag 297d2a67 *|ChatGPT Ads - cHTML - Items Added
+tag 2a00308c LF|Listrak - cHTML - Sign Up For Alert
+tag 2af0dc62 MP|Xandr - cHTML - MiQ/iPinYou - Cart Page
+tag 2b6c3436 LF|Floodlight - Counter - 3.Micro - KPI - Micro - Newsletter
+tag 2c7b42fd MP|! Persist Campaign Data - Template
+tag 2ca3c4e3 *|Pinterest - Pixel - Signup
+tag 2d0b3238 *|Snapchat - Pixel - Add To Cart
+tag 2d5efdad MP|Listrak - cHTML - Supersize
+tag 2d782007 *|GA4 - Event - View Item
+tag 2e304ee6 MP|Line - cHTML - Pageview 10 Seconds
+tag 2f14db16 LF|L'Oreal US - Image Pixel - Redken Clean Maniac Programmatic Basket View
+tag 2f392904 MP|Pinterest - Pixel - Base
+tag 32f742ad LF|Regenerate Tag - cHTML
+tag 3305a63d *|Meta - cHTML - PageView
+tag 34c1be6d LF|Twitter - cHTML - Base
+tag 34cf93b2 *|RTB House - cHTML - Listing
+tag 3648deea *|Dynamic Yield - cHTML - Keyword Search
+tag 3741c5d6 LF|Narrativ - cHTML - All Pages
+tag 386494f5 MP|Xandr - cHTML - Product Page GB
+tag 393bb814 MP|SA360 - Floodlight - Counter - Pageview - Category
+tag 3a2a73b1 *|CHEQ - cHTML
+tag 3a7a69ce LF|Floodlight - Counter - 4.Pages - KPI - Pages - Product Detail Page Consent Mode || MP|SA360 - Floodlight - Counter - Pageview - Product
+tag 3aa1537f LF|Reddit - cHTML - Add To Cart
+tag 3ae3641e MP|Xandr - cHTML - Cart JP
+tag 3be8c603 MP|Line - cHTML - (Vector)
+tag 3e4e1207 MP|GA4 - Event - Ring Icon Viewed
+tag 3e82bf70 LF|RingCentral - cHTML - Hide RingCentral
+tag 3f300a78 LF|Floodlight - Counter - 2.Engage - KPI - Engage - Video Plays
+tag 3fff40f5 MP|Xandr - cHTML - MiQ/iPinYou - Pageview - Landing Pages
+tag 40609781 LF|Xandr - Image Pixel - Tracking
+tag 42ddbd5d LF|Floodlight - Counter - 3.Micro - KPI - Micro - User Login
+tag 439025b8 MP|Xandr - cHTML - Product Page US
+tag 441a9a30 MP|SA360 - Floodlight - Counter - Pageview - Homepage
+tag 444b2f4f MP|Listrak - cHTML - Loyalty Subscribe
+tag 44914da3 MP|Line - cHTML - Add To Cart
+tag 475e9cc5 LF|GA4 - Event - Widget Card
+tag 47617ba8 MP|Consent - cHTML - OneTrust - Cookie Popup Opt In OT CDN
+tag 4830ee49 LF|RingCentral - cHTML - Show RingCentral
+tag 48e8eaff LF|Xandr - Image Pixel - LF DM Home Page Tracking
+tag 496f9dcd LF|Pinterest - Pixel - Base
+tag 4a318139 LF|Bazaarvoice - cHTML - bvReviews
+tag 4c325934 MP|Xandr - cHTML - Product Page JP
+tag 4d10db2b *|Snapchat - Pixel - Pageview
+tag 4fc1ab33 *|Listrak - cHTML - Manual Subscription - SMS
+tag 505815cf MP|Xandr - cHTML - All Pages JP
+tag 513942d8 *|Dynamic Yield - cHTML - Base
+tag 51d669de *|GA4 - Event - Coupon Code
+tag 51f82c4e *|Criteo - cHTML - View Basket
+tag 52edb019 MP|Google Ads - Remarketing - All Pages (PL)
+tag 54646c43 LF|GA4 - Event - Organic Search Visit
+tag 5498436e MP|Xandr - cHTML - Homepage US
+tag 54d6fb8f *|RTB House - cHTML - Product Page
+tag 5644d890 MP|RingCentral - cHTML
+tag 57494cf0 *|GA4 - Event - Sign Up
+tag 58131246 *|Listrak - cHTML - Cart Update - Add To Cart
+tag 594ecec2 LF|HashPhoneNumber - Template
+tag 5ad72789 MP|Contentsquare - cHTML - All Pages
+tag 5b299467 LF|Yahoo - cHTML - Retargeting
+tag 5c71ba12 LF|SDK With Integrity - cHTML
+tag 5c8b288a MP|Dynamic Yield - cHTML - Add To Wishlist
+tag 5cdbc40b *|Awin - Master (journey)
+tag 5d8dbb98 LF|Google Ads - Remarketing - Smart Pixel - DRM Test
+tag 5e2d78a5 *|Meta - cHTML - View Content
+tag 5ee1a29d MP|Google Ads - cHTML - Cuponation Basket Remarketing
+tag 6028c553 *|TikTok - cHTML - Base
+tag 61e44ed4 *|TikTok - cHTML - Search
+tag 629d29ec MP|AppsFlyer - cHTML - Advanced SDK
+tag 63ce642a MP|SA360 - Floodlight - Counter - Pageview - Cart - ACM
+tag 640afc29 *|GA4 - Event - Generate Lead
+tag 64514482 LF|Provenance - cHTML - SDK With Integrity (PDPs)
+tag 64d01901 LF|SponsoredProductAddedToWishlist - cHTML
+tag 653d478d LF|Google Ads - Template - Conversion - 1067408938 - All Pages
+tag 6550a32a MP|A8 - cHTML - Affiliate Page Tag - JP Only
+tag 65cd5512 LF|Criteo - cHTML - SponsoredAdsPDPRendered
+tag 6758d457 MP|SA360 - Floodlight - Counter - Pageview ACM
+tag 6816b9ba *|Pinterest - Pixel - Page Visit
+tag 69386f15 MP|Google Ads - Remarketing - All Pages (PT)
+tag 69c4712e MP|Xandr - cHTML - All Pages US
+tag 69cdc01d MP|Listrak - cHTML - Email Capture
+tag 6a643cba *|Dynamic Yield - cHTML - Consent Update
+tag 6bb0094f MP|Xandr - cHTML - MiQ/iPinYou - Homepage
+tag 6d7af660 MP|Contentsquare - cHTML - Add To Cart Popup Dismissed
+tag 6d898eb5 LF|Listrak - cHTML - Manual Subscription - Email
+tag 6eb6d8ed MP|RTB House - cHTML - Wishlist
+tag 6eff8aa6 *|GA4 - Event - Page View - No Initial Consent For PV Then Consent
+tag 6f19217b MP|SA360 - Floodlight - Counter - Play Video
+tag 6f86f3e0 *|GA4 - Event - View Cart
+tag 6fd01a50 LF|Listrak - cHTML - Email Capture
+tag 708a5a2a *|CHEQ - cHTML - Meta
+tag 70961388 MP|Microsoft Ads - cHTML - Base w/ Consent Signal
+tag 713c3bb5 MP|Listrak - cHTML - Store SKU To Remove
+tag 715a3f43 LF|Google Ads - Remarketing - Smart Pixel - Master || MP|Google Ads - Remarketing
+tag 71c96fa2 LF|Meta - cHTML - Add To Wishlist
+tag 73700ae8 *|GA4 - Event - Empty List
+tag 739e4bff LF|Contentsquare - cHTML - All Pages
+tag 73c50995 *|GA4 - Event - Add To Cart
+tag 74307077 *|Dynamic Yield - cHTML - Signup
+tag 75cbdf0a LF|Consent - cHTML - OneTrust - Cookie Popup Opt In OT CDN
+tag 77041f51 MP|Google Ads - Remarketing - All Pages (HR)
+tag 7749683e *|Dynamic Yield - cHTML - Page Context, Consent
+tag 7763ed2b LF|Floodlight - Counter - 4.Pages - KPI - Pages - Collection
+tag 7826251c LF|Contentsquare - cHTML - Add To Wishlist
+tag 79163f30 *|Contentsquare - cHTML - Set Up
+tag 7c569d13 *|Listrak - cHTML - Base
+tag 7f48197a MP|GA4 - Event - Organic Search Visit
+tag 817ca91e *|Pinterest - Pixel - View Content
+tag 81f56d16 LF|Xandr - Image Pixel - LF DM Imedeen Brand Page Tracking
+tag 8234ab08 LF|Criteo - cHTML - SponsoredAdsBannerRendered
+tag 8255b93a *|CHEQ - Image Pixel - All Pages
+tag 82f95713 LF|Bazaarvoice - cHTML - bvRatingSummary
+tag 8377b632 MP|Google Ads - Template - Youtube Microconversion - 735897452 - Pageview
+tag 83d3f5f0 *|Contentsquare - cHTML - Base Tag (app)
+tag 84668880 LF|L'Oreal US - Image Pixel - Redken Clean Maniac Programmatic Add To Cart Button
+tag 84e0d79a LF|Microsoft Ads - cHTML - Base w/ Consent Signal
+tag 86d219bc LF|Floodlight - Counter - 4.Pages - KPI - Pages - Homepage
+tag 8acaeb88 MP|Google Ads - Template - YouTube Microconversion - 735897452 - Product Page
+tag 8b5edbd8 *|Contentsquare - cHTML - Add To Cart
+tag 8bb9acca *|Consent - cHTML - OneTrust - Consent Updated
+tag 8c21dbb0 *|GA4 - Event - Promotion Events
+tag 8d64cd01 *|Contentsquare - cHTML - Dynamic Variables
+tag 8f20ae91 *|GA4 - Event - Remove From Cart
+tag 8f583437 *|Criteo - cHTML - View Search Result
+tag 8fbba041 MP|Listrak - cHTML - Email Unsubscribe
+tag 90bb21d3 LF|Line - cHTML - UTM Pass v2
+tag 937e25d7 MP|Window Resize Tag - cHTML
+tag 94ea7a7a *|Consent Mode - Template - Update
+tag 965b2062 *|GA4 - Event - Page Not Found
+tag 968ae7a3 MP|Twitter - cHTML - Base
+tag 981269fa *|GA4 - Event - No Search Results
+tag 9a91eccf *|Contentsquare - cHTML - PII Masking
+tag 9af0b48d MP|Xandr - cHTML - Homepage GB
+tag 9bc5aefe LF|L'Oreal US - Image Pixel - Redken Clean Maniac Programmatic Page View
+tag 9ca2ef82 *|Meta - cHTML - Lead
+tag 9d19e531 *|Dynamic Yield - cHTML - Add To Cart
+tag 9f19fa06 *|Dynamic Yield - cHTML - Promo Code Entered
+tag 9f97a0df MP|Meta - cHTML - Add To Wishlist
+tag 9fad7a51 *|Google - Conversion Linker
+tag a36ccef8 LF|Google Ads - Template - Conversion - 719012514 - Product Page
+tag a3fdd344 *|Awin - Consent Signals
+tag a430f34b MP|Google Ads - Remarketing - All Pages (RU)
+tag a4c01f47 LF|Contentsquare - cHTML - Add To Cart Popup Dismissed
+tag a4c565b8 LF|Floodlight - Counter - 4.Pages - KPI - Pages - Category
+tag a62dc279 MP|Xandr - cHTML - MiQ/iPinYou - Pageview
+tag a972e8ca *|Consent - cHTML - Set Cookie - Actual Cookie Consent
+tag aa77781b LF|Floodlight - Counter - 1.Global - Global Collector - All Pages
+tag aa81c023 LF|GA4 - Event - Add To Wishlist
+tag aaa3ac82 LF|Listrak - cHTML - Loyalty Subscribe
+tag b18ce648 *|RTB House - cHTML - Add To Cart
+tag b1d85f54 LF|Floodlight - Counter - 3.Micro - KPI - Micro - Sign Up
+tag b2809539 *|ChatGPT Ads - cHTML - Base
+tag b2c79282 MP|Line - cHTML - Pageview - Product
+tag b2e46f0a MP|Xandr - cHTML - Homepage JP
+tag b2ebcec6 *|GA4 - Event - Ecommerce Events
+tag b3b4be12 MP|SA360 - Floodlight - Counter - Pageview - Product List Page
+tag b78cd66d MP|ChatGPT Ads - cHTML - Content Viewed
+tag b8188207 MP|Sightmill - cHTML - Blogs Page Only
+tag bbe08cc7 LF|Xandr - Image Pixel - All Pages
+tag bde4316f *|Contentsquare - cHTML - Begin Checkout (app)
+tag bedc329f *|GA4 - Event - Out Of Stock
+tag bfcc136e LF|ChatGPT Ads - cHTML - Content Viewed
+tag c01a950a *|Consent Mode - Template - Default
+tag c1642862 LF|SponsoredProductAddedToBasket - cHTML
+tag c216da4b LF|Provenance - cHTML - Brand Pages
+tag c23e1279 *|ChatGPT Ads - cHTML - Page Viewed
+tag c31b9257 MP|Google Ads - Remarketing - All Pages (RO)
+tag c4e48479 *|GA4 - Event - Page View
+tag c6ffee48 LF|RTB House - cHTML - Wishlist
+tag c7208dbc LF|TTD - Template - Add To Cart
+tag c7e23352 LF|TTD - Template - View Item
+tag c7fb0981 MP|Listrak - cHTML - Sign Up For Alert
+tag c86e0494 LF|TikTok - cHTML - Add To Cart (en_GB)
+tag c94f53a5 MP|Xandr - cHTML - All Pages GB
+tag c9575699 LF|Listrak - cHTML - Clear Items After Purchase
+tag cb41a419 LF|Xandr - Image Pixel - Product Page
+tag cbb220df MP|Line - cHTML - Complete Registration
+tag cd44573d LF|Floodlight - Counter - 5.Checkout Flow - Checkout - Add To Basket || MP|SA360 - Floodlight - Counter - Add To Cart
+tag cd671981 *|Criteo - cHTML - View List
+tag cde3614f LF|Bazaarvoice - cHTML - bvInlineRatings
+tag ce365a60 *|Pinterest - Pixel - Add To Cart
+tag cf7df8d7 MP|Xandr - cHTML - Cart GB
+tag cfa415bb LF|Criteo - cHTML - SponsoredAdsPLPRendered
+tag cfdd2c50 *|AppsFlyer - cHTML - Smart Script
+tag d08379a6 LF|Reddit - cHTML - View Content
+tag d111af6a *|Clear View Item DL - cHTML
+tag d2439dfc LF|A8 - cHTML - Affiliate Page Tag
+tag d3114d9b LF|RingCentral - cHTML
+tag d4e225bb *|RTB House - cHTML - Custom Brand Tag
+tag d57632f6 MP|SA360 - Floodlight - Counter - Create Account
+tag d6ea4baa *|GA4 - Event - View Home
+tag d7a776e7 LF|SDK - cHTML
+tag d971e032 *|Criteo - cHTML - Add To Cart
+tag d9b8072c *|TikTok - cHTML - View Content
+tag da692c64 MP|SA360 - Floodlight - Counter - Lead
+tag da847b28 *|GA4 - Event - View Item List
+tag da9e7e53 MP|Line - cHTML - Scroll Depth - 50
+tag dafeb237 *|RTB House - cHTML - Home Page
+tag dcc24b91 MP|Contentsquare - cHTML - Add To Wishlist
+tag df890394 LF|Criteo - cHTML - SponsoredAdsBasketRendered
+tag dfb2d781 LF|L'Oreal US - Image Pixel - Redken Clean Maniac Programmatic Shop Now Button
+tag dfd8eb42 LF|Reddit - cHTML - Page Visit
+tag e0deca67 MP|Google Ads - Remarketing - All Pages (NL)
+tag e28dbff5 *|CHEQ - cHTML - TikTok
+tag e2abcc82 LF|Intent.ly - Template - Intently
+tag e63f10c4 *|TikTok - cHTML - Pageview
+tag e8ac4438 MP|Listrak - cHTML - Clear Items After Purchase
+tag eb88b5fa LF|GA4 - Event - Ring Icon Viewed
+tag ebf9dcf1 *|Contentsquare - cHTML - Add To Cart (app)
+tag ec9e4d2f LF|TTD - Template - Page View
+tag edae4a38 MP|Apple Business Chat - cHTML
+tag ee175bdf *|Listrak - cHTML - Product Browse
+tag f35601d8 *|Meta - cHTML - Add To Cart
+tag f4437a05 *|RTB House - cHTML - Other Pages
+tag f6670ad9 *|TikTok - cHTML - Add To Cart
+tag f6f322a0 LF|Reddit - cHTML - Base
+tag fc3a5bba LF|Provenance - cHTML - Product Pages
+tag fc9be152 *|Dynamic Yield - cHTML - Context Update - Basket
+tag fdb1f1a1 LF|Flixmedia - cHTML - In-Page
+tag fe0927bd MP|Line - cHTML - Base
+tri 0009f64f *|CHEQ - CE - Response (bots)
+tri 0049440d *|CE - OneTrustGroupsUpdated - Page Category
+tri 0106f011 MP|Listrak - CE - customEvent - Loyalty Sign Up
+tri 02190268 *|CE - OneTrustGroupsUpdated - All Pages (except basket)
+tri 04c6761f *|CE - PageLoad - Page Path - Basket
+tri 052b91be MP|WL - All Pages - URL (RU)
+tri 062eef3b *|Listrak - CAE - Click - Page Path - Email Contact Preferences (opt in) - MKT
+tri 074cabf9 MP|Line - Scroll - 50
+tri 0b90948c LF|Xandr - CE - optanonConsentUpdated - Basket Page (UK, AU, US only) - MKT
+tri 0bb07a6a MP|RingCentral - Page Path - Account
+tri 0bd61656 MP|RingCentral - Page View - User Details - Excl. WL App & AI Exp
+tri 0c719bca MP|Listrak - CAE - Click - Page Path - Contact Preferences - Loyalty - MKT
+tri 0d93937b *|WL - All Pages Except PDP
+tri 0d95c729 *|Listrak - CAE - Click - Page Path - Login - MKT
+tri 0e2360b4 LF|Line - WL - Fbclid Is Not Undefined
+tri 0e310868 *|Exclude - CE - Visitor Location - CN
+tri 0f7a1247 LF|Xandr - WL - Page Category - Homepage (UK, AU, US Only) - MKT
+tri 12adba17 *|Exclude - CE - ecommerce.items.0.item_id s* - Basket
+tri 12c3f10c LF|CE - SponsoredAdsPLPRendered
+tri 132f20a3 *|CE - OneTrustGroupsUpdated - Page Category - Product
+tri 153e3473 MP|CE - OneTrustGroupsUpdated - URL (RO)
+tri 15bd5e16 LF|Xandr - CE - optanonConsentUpdated - Product Page (UK, AU, US only)
+tri 15d8f46e LF|CE - SponsoredProductAddedToWishlist
+tri 16d57769 MP|Xandr - WL - Page Path - Basket (CN only) - MKT
+tri 18170f76 LF|Contentsquare - CE - elysiumEvent - ATC Modal Closed
+tri 199787ea MP|CE - optanonConsentUpdated (zh_CN)
+tri 19b45ef3 MP|Line - Timer - 10 Seconds
+tri 1a1a6612 *|Exclude - CE - Bot
+tri 1aba134a LF|DOM - Page Category - Home - MKT
+tri 1c07c3c1 *|CE - Apply Coupon Success
+tri 1ca78bad *|CE - Page Not Found
+tri 1dfb1468 LF|RingCentral - Exclude - CE - userDetails - Channel ID Undefined - User Agent - ecom_whitelabel_app
+tri 1ee87a9c *|Exclude - CE - Microsoft Advertising ID Undefined
+tri 1f1d61ec LF|Exclude - CE - Locale (en_GB)
+tri 20552714 LF|CE - SponsoredAdsBannerRendered
+tri 20a55e6a *|Listrak - CAE - Click - Create Account - MKT
+tri 22e1ada4 MP|Xandr - WL (zh_CN) - MKT
+tri 24436f37 *|Exclude - CE - URL (.cn)
+tri 2468da48 LF|L'Oreal US - WL - Redken Clean Maniac List Page View - MKT
+tri 25026fb5 LF|Xandr - CE - optanonConsentUpdated - Homepage (UK, AU, US only) - MKT
+tri 254ef01d MP|WL - All Pages - URL (PL)
+tri 27108c73 *|CE - OneTrustGroupsUpdated
+tri 28a000a9 LF|Exclude - CE - Looks Like Social Circle Town Bot Traffic Undefined
+tri 296f5d8a *|Exclude - CE - optanonConsentUpdated - Is China
+tri 2a0a9ed8 MP|WL - All Pages - URL (NL)
+tri 2e4541ec *|Exclude - CE - Performance & Analytics Cookies Allowed (true)
+tri 2f29cfe5 LF|WL - Organic Search Visit
+tri 2fe9b591 LF|L'Oreal US - CE - Redken Clean Maniac Basket View - MKT
+tri 300b9276 LF|LINK - Social Outbound Click
+tri 305c6f2f *|CE - PageLoad - Category (brand name)
+tri 3069505c *|CE - gtm_consent_default - Listing (non-search)
+tri 30e5c3c1 *|CE - ecom_event (remove_from_cart)
+tri 32a5a149 LF|CE - SponsoredProductAddedToBasket
+tri 32e9e8e2 MP|Exclude - WL - URL - myprotein.jp
+tri 362b41fd MP|Xandr - WL - Page Category - Homepage (US only) - MKT
+tri 36d3fb0c MP|CE - form_submit - Page URL - Log In - ACM
+tri 37d6e379 LF|Yahoo - WL - All Pages (JP) - MKT
+tri 38bffa7c LF|Exclude - WL - Us.lookfantastic.com
+tri 39d934a3 MP|Xandr - WL - Page Category - Home (zh_CN only) - MKT
+tri 3c43d370 *|WL - Page Category - Home
+tri 3d70d651 MP|Line - CE - OneTrustGroupsUpdated - All Pages (JP only) - MKT
+tri 3f80aefa *|CE - elysiumEvent - Filter Applied
+tri 40b1045c LF|CE - SponsoredAdsBasketRendered
+tri 40c47cd0 LF|Exclude - CE - Experiment AI Chatbot True - Page Path - c/help-centre
+tri 417a4c91 MP|Exclude - CE - Content Square Tag ID Undefined
+tri 4319fc7f *|WL - All Pages
+tri 439950aa *|PV - No Consent
+tri 45f8ae3b LF|Exclude - WL - User Agent
+tri 4737dd52 MP|Xandr - WL - All Pages (GB only) - MKT
+tri 4766d886 LF|YT - Youtube Video
+tri 4a137db4 MP|Xandr - WL - Page Category - Product (GB only) - MKT
+tri 4a41fba0 *|Exclude - CE - Listrak Merchant ID Undefined
+tri 4aafc34f LF|DOM - All Pages - No Basket
+tri 4b00daf7 LF|OneLink - PV - /c/lookfantastic-app/
+tri 4cec78d3 MP|Listrak - CAE - Click - Page Path - Account (opt-out)
+tri 4f073715 LF|PV - All Pages (GB)
+tri 4ff557da LF|Exclude - CE - Www.lookfantastic.com - M.lookfantastic.com
+tri 51a07fa4 LF|CAE - Click - Email
+tri 51ce0fe6 *|Listrak - CAE - Click - Page Path - Contact Preferences - MKT
+tri 53021dbd *|CE - view_item_list (empty list)
+tri 53522c22 LF|CE - ecom_event - add_to_cart (en_GB)
+tri 54308a65 *|CE - custom_event - Login
+tri 543b1153 MP|A8 - CE (JP only) - MKT
+tri 5573f8f1 LF|Listrak - CAE - Click - Join The Waitlist Btn - MKT
+tri 558e1515 MP|Xandr - CE - optanonConsentUpdated - Page Category - Home (zh_CN Only ) - MKT
+tri 56566238 MP|Listrak - WL - Clear Cookie Flag
+tri 56f61af5 LF|Xandr - CE - optanonConsentUpdated (UK, AU, US only) - MKT
+tri 58b39538 MP|CE - OneTrustGroupsUpdated - URL (HR)
+tri 59867bf0 *|RTB House - CE - PageLoad - Category
+tri 5adcd699 MP|Xandr - WL - Page Category - Homepage (JP only) - MKT
+tri 5c4e9a4e LF|Exclude - Click - Marketing Cookies Allowed (true / granted)
+tri 5e0dc374 LF|A8 - CE (JP only) - MKT
+tri 5eeac83e *|CE - optanonConsentUpdated
+tri 5ff20204 LF|CE - SponsoredAdsPDPRendered
+tri 6033aa80 *|CE - ecom_event (view_item)
+tri 605dcdce LF|Contentsquare - CE - Initiate Checkout (app) || MP|Contentsquare - CE - Initiate Checkout (App)
+tri 60e0c4ae LF|CE - Brand Pages
+tri 634e48a1 LF|Xandr - CE - PageLoad - Basket Page (UK, AU, US Only) - MKT
+tri 65f33b2f *|CE - OneTrust - Cookie Notification Closed
+tri 665061a8 *|CHEQ - CE - Response (suspicious)
+tri 6799ca3f *|Listrak - CAE - Click - Page Path - Checkout (continue as guest btn) - MKT
+tri 690906a1 *|CE - custom_event - Sign Up
+tri 69e218ff LF|WL - Log In - MKT
+tri 6dd202a8 *|CE - ecom_event (add_to_cart) - Basket
+tri 6ff84499 LF|Listrak - WL - Clear Cookie Flag
+tri 705bed6b MP|RingCentral - PV - AI Shopping Assistant Experiment Present
+tri 70969499 LF|Exclude - Links - Marketing Cookies Allowed (true / granted)
+tri 70d8bbad MP|Listrak - CE - ecom_event (add_to_cart) - Supersize Button - MKT
+tri 738e902a MP|CE - OneTrustGroupsUpdated - Local (pt_PT)
+tri 74bc99f6 *|Exclude - CE - ecom_event (view_item$|add_to_cart$|remove_from_cart$|add_to_wishlist)
+tri 74bdd500 LF|RingCentral - CE - Ingenuity Chatbot Opened
+tri 74dff8f4 MP|WL - Page Path - Basket
+tri 7678a041 LF|Exclude - CE - .* - Page Path
+tri 7750a3e2 LF|Xandr - CE - optanonConsentUpdated - Page URL - Home Only - MKT
+tri 77b1daef LF|Xandr - WL - Page Category - Home Only - MKT
+tri 78a6dfbb *|CE - User Agent - ecom_whitelabel_app
+tri 7a7ada9a LF|CE - OneTrustGroupsUpdated - Category Page - MKT
+tri 7ab0f92a LF|Contentsquare - History Change - UserAgent (app) || MP|Contentsquare - History Change - UserAgent (App)
+tri 7c1df39f MP|CE - OneTrustGroupsUpdated - URL (NL)
+tri 7c49677b MP|WL - Functional - All Pages - Dom Ready - FUNC
+tri 7da72127 MP|Listrak - CAE - Click - Page Path - Email Contact Preferences (opt out)
+tri 7dd093cb *|CE - Zero Search Results
+tri 7e542678 LF|CE - ecom_event - select_item|view_search_results
+tri 7ec8811e LF|WL - Category Page - MKT
+tri 7f6cdb46 MP|Xandr - CE - Page Category - Basket (zh_CN only ) - MKT
+tri 7fa4a6ff MP|Exclude - DOM - Query String - disabledTag - Ga
+tri 807ee007 *|OneTrustGroupsUpdated - Home
+tri 80cacbcb *|WL - Page Path - Search
+tri 83f5c9a8 LF|CE - ecom_event (add_to_wishlist)
+tri 850cf964 *|CE - gtm_consent_default - Page Category - Other
+tri 873e51b3 LF|WL - SignUp - MKT
+tri 87a1d396 LF|Xandr - WL - Banner - Landing Pages
+tri 897f724d MP|CE - elysiumEvent (add_to_wishlist)
+tri 8b724ce1 LF|CE - PageLoad
+tri 8c33d955 MP|Sightmill - PV - Blog Page - ANL
+tri 8d26d5d0 LF|Rokt - WL - Page Path (all-products-new/v2/)
+tri 908c8c8a MP|Xandr - WL - Page Category - Homepage (GB only) - MKT
+tri 90ca4af2 LF|L'Oreal US - CE - Redken Clean Maniac Page View - MKT
+tri 917664e7 MP|Xandr - WL - Page Path - Basket (JP only) - MKT
+tri 919a85e4 *|CE - productView - Out Of Stock
+tri 92063986 *|CE - gtm_consent_default - Basket
+tri 95391d41 LF|Exclude - CE - OptanonConsentUpdated - Marketing Cookies Allowed True - Is Not UK
+tri 9569e3b7 *|Listrak - CAE - Click - Page Path - Account - MKT
+tri 95a8d591 MP|A8 - WL (JP only) - MKT
+tri 963205d7 LF|CE - optanonConsentUpdated (US only) - MKT
+tri 96a96318 LF|Flixmedia - CE - Content
+tri 98123956 *|CE - OneTrustGroupsUpdated - MKT
+tri 99e0b49b *|CE - gtm_consent_default - Page Category - Home
+tri 9b47dcdb LF|CAE - Click - registation_submit_form
+tri 9e3eafd1 MP|Xandr - WL - Page Category - Product (JP only) - MKT
+tri 9ef6f912 LF|WL - URL Query - Utm Source Is Not Undefined
+tri 9fdc5ade *|CE - elysiumEvent (apply_coupon_fail/success)
+tri a01e5885 LF|Xandr - WL - Page URL - Imedeen Only - MKT
+tri a05a4119 LF|CE - OneTrustGroupsUpdated - Page Category - Home - MKT
+tri a1ac8f2f *|CI - Page Category - Login
+tri a3c14841 MP|Sightmill - CE - Blog - ANL
+tri a405c171 MP|Xandr - WL - All Pages (JP GB US) - MKT
+tri a4901ab3 LF|WL - Page View - Checkout Start
+tri a4aa5dfb MP|WL - All Pages - URL (HR)
+tri a51f85c2 MP|WL - All Pages (JP only) - MKT
+tri a5387611 *|CE - ecom_event
+tri a6571229 LF|Xandr - WL - URL - Has Affil URL - MKT
+tri a69964cf LF|CE - ecom_event (view_item) (en_GB)
+tri a76d75d1 LF|Xandr - CE - optanonConsentUpdated - Page URL - Imedeen Only - MKT
+tri a7c79b84 MP|WL - All Pages (zh_CN)
+tri ac1fc7c5 MP|Xandr - WL - Page Category - Product (US only) - MKT
+tri ac7b4721 LF|Exclude - CE - Content Square Tag ID Undefined
+tri acb1fbb5 LF|WL - Gclid Is Not Undefined
+tri ad23cb04 MP|WL - All Pages - URL (RO)
+tri ad2848da MP|Xandr - CE - optanonConsentUpdated (zh_CN ) - MKT
+tri ade0b3aa MP|CE - gtm_consent_default - Page Category - Category
+tri aedc8cd4 *|CHEQ - TG - No Initial Consent For PV Then Consent + Cheq (sus)
+tri b0355ae5 LF|Listrak - CAE - Click - Click Text - Newsletter Signup - MKT
+tri b2b1ea10 MP|EV - Ring Central Icon Viewed
+tri b3740a11 LF|DOM - Category Page - MKT
+tri b41d3456 MP|Listrak - CAE - Click - Page Path - Contact Preferences (old opt out) - MKT
+tri b491393e *|WL - Page Category - Product
+tri b5117a2a LF|Exclude - CE - Lookfantastic - Debug Mode False
+tri b7ba77dc *|CE - gtm_consent_default - Page Category - Search
+tri b9755288 MP|CE - gtm_consent_default - Page Path - Home
+tri ba00fc42 LF|Regenerate Tag - WL - Regenerate Product Purchase
+tri bd352ac9 MP|Listrak - CAE - Click - Click ID - Newsletter Signup - MKT
+tri bd741dad *|Exclude - DYEnabled - False
+tri be581bef LF|L'Oreal US - WL - Basket Page Contains Redken Clean Maniac - MKT
+tri c0b62904 LF|Xandr - WL - Product Page (UK, AU, US Only)
+tri c0ffcf85 LF|EV - Ring Central Icon Viewed
+tri c16b70c1 LF|WL - Newsletter Sign Up - MKT
+tri c1aa113b LF|Exclude - CE - C/offers/all-products-new/v2
+tri c1d560af *|CE - customEvent - Email Sign Up
+tri c30fcd35 *|WL - Locale (US only) - MKT
+tri c3745d98 LF|Bazaarvoice - CE - Product Item Ratings
+tri c4b50aa8 LF|Meta - CE - Loyalty/Lead Sign Up
+tri c71b9586 LF|A8 - WL (JP only) - MKT
+tri c7aa08fb LF|Exclude - WL - URL - Lookfantastic.jp
+tri c83cbec6 *|RTB House - CE - OneTrustGroupsUpdated - Category
+tri c8e657e1 LF|WL - Create Account - MKT
+tri c986bb67 *|CE - Promotion
+tri cd8e8114 *|CE - OneTrustGroupsUpdated - Basket
+tri cd90bb58 LF|Xandr - CE - optanonConsentUpdated - AppNexus
+tri ce3195b1 MP|WL - All Pages - Locale (PT)
+tri d010eb8b *|CE - ecom_event (add_to_cart)
+tri d1d4f2c5 MP|Exclude - CE - Host - Myprotein
+tri d43dd756 *|Exclude - CE - Marketing Cookies Allowed (true / granted)
+tri d4e0621d *|CE - gtm_consent_default - Product Page
+tri d65bb94d *|CE - OneTrustLoaded
+tri d7617b4b LF|Xandr - WL - All Pages (UK, AU, US Only) - MKT
+tri da42ed17 MP|Contentsquare - CAE - Click - ATC Modal Closed
+tri da7b5c2d *|CHEQ - CE - Response (malicious)
+tri dc348e0f MP|CE - gtm_consent_default
+tri df5d9e00 *|CHEQ - Initialization - All Pages
+tri dfd278ba *|CE - view_item_list
+tri dff2f9ca LF|RingCentral - Page Path - Account
+tri e04d4ba9 MP|CE - OneTrustGroupsUpdated - URL (RU)
+tri e17209ae MP|CE - OneTrustGroupsUpdated - URL (PL)
+tri e19e9473 LF|CAE - L'Oreal US - CLICK - L'Oreal Redken Clean Maniac - Add To Cart Button - MKT
+tri e3264cfb *|WL - Page Path - /
+tri e4fb7a11 *|TG - No Initial Consent For PV Then Consent
+tri e5f6107a LF|CAE - L'Oreal US - CLICK - L'Oreal Redken Clean Maniac - Shop Now Button - MKT
+tri e7f96be0 LF|Provenance - CE - Product Pages
+tri ea6c43fa MP|Xandr - WL - Page Path - Basket (GB only) - MKT
+tri ea9b1fae LF|Contentsquare - CE - add_to_cart (app) || MP|Contentsquare - CE - add_to_cart (App)
+tri ec11aa63 LF|Bazaarvoice - CE - Product Item Ratings Update
+tri ed8b0d91 *|CE - OneTrustGroupsUpdated - Category (brand name)
+tri ededdc70 *|CI - OneTrust - Pop Up (opt in) CDN
+tri ee42cd4e LF|CE - elysiumEvent - Widget Card Click - ANL
+tri ef64ac6e MP|Listrak - CAE - Click - Join The Waitlist Btn - MKT
+tri ef8258da LF|CE - OnetrustGroupsUpdated (GB)
+tri efb4e769 LF|Link - Referral Outbound Click
+tri f1f3dc7d LF|Exclude - CE - .* - Server Side Google Ads
+tri f4419bbb LF|Bazaarvoice - CE - PDP Reviews
+tri f4bb9202 LF|Exclude Product - 12636601
+tri fb4d22c3 *|CE - OneTrustGroupsUpdated - Product Page
+tri fe8285ef MP|Listrak - CAE - Click - Loyalty (opt out)
+tri feb94d0c MP|WL - Organic Search Visit
+tri fef3321d *|CE - optanonConsentUpdated - MKT
+tri fefb513d LF|Xandr - CE - optanonConsentUpdated - Has Affil URL - MKT
+tri ff5da93b LF|RingCentral - CE - Ingenuity Chatbot Closed
+tri ff6c52d3 *|DOM - Listrak
+tri ffd38041 MP|YT - Youtube Video - ACM
+var 00914d46 *|COOKIE - LtkClear
+var 01593ad9 LF|DLV - shippingDestination
+var 01bec2e0 *|DLV - pageTitle
+var 0220366d *|JSV - window.location.href
+var 026b4cde LF|DLV - subsite
+var 05240cdc LF|DLV - enableSubscribeAndGain
+var 05d8380e *|DLV - pageAttributes.0.listPage
+var 05e95315 LF|CJS - Is Mobile Viewport
+var 062903b4 MP|CJS - Page Currency
+var 0a22a990 *|CJS - Event - Event Category
+var 0b702aab *|RT - Page Category
+var 10183283 *|DLV - transactionTotal
+var 12240a43 *|COOKIE - thgUserId
+var 126c5eb4 *|CJS - Child Product SKUs - RTB
+var 12b6bf05 *|CONST - Site Name_Site Locale
+var 12f7bb55 *|CJS - Page Category
+var 130ebcf9 MP|CONST - Google Ads - Label - ATC
+var 13874d78 LF|DLV - adsLimit
+var 141f59d8 *|CJS - Email Preference Toggle
+var 141fd390 *|CONST - FB Agent
+var 1428491a *|DLV - visitorLocation
+var 1478afb1 LF|CJS - Child Product SKUs
+var 17abd070 LF|CONST - OneLink - App Banner Selector
+var 181177f4 LF|URL - Host (Strip www.)
+var 18927461 *|CJS - Meta - Content IDs CSV
+var 191146e9 LF|CONST - sdkHash
+var 192265bc *|JSV - navigator.userAgent
+var 1935c541 MP|URL - Query - ranSiteID
+var 1a312420 LF|COOKIE - OptanonAlertBoxClosed
+var 1a53a3d6 LF|LT - first_party_collection
+var 1ca1f90c LF|LT - Looks Like Social Circle Town Bot Traffic
+var 21c72047 *|CJS - Meta - Content IDs
+var 21f3095b *|COOKIE - _dyid
+var 2362c8a4 MP|DOM - Loyalty Consent Value
+var 24df221c *|CJS - Meta - Contents Array
+var 258b1eb7 *|DLV - filter
+var 25a20d7a LF|CJS - Phone Number
+var 25d374d2 *|CJS - Google Ecomm Total Value
+var 2658fac7 *|CJS - DY - BasketItems
+var 270583bf *|CJS - Product Page Product Type
+var 271b1435 MP|CONST - GA4 - Measurement ID
+var 27693510 LF|URL - Query - fbclid
+var 27b9c66e *|DLV - pageCategory
+var 288e869d *|CJS - Product Page Product ID - ProdId From URL
+var 28dae443 *|CJS - Google Ecomm Pagetype
+var 2a25a06a *|DLV - pageAttributes.0.currency
+var 2a86c6a8 MP|CONST - Contentsquare Tag ID
+var 2b96a874 LF|CJS - Screenres
+var 2e403e67 *|DLV - gtm.start
+var 308bb59a MP|CJS - Non-Consent Radio Checked.
+var 31611145 *|DLV - ecommerce.items.0.item_category
+var 31a39cea *|DLV - productDetails
+var 31f7e290 MP|DLV - search_term - DY - Search Term
+var 3252a7b3 *|CJS - Event - Event Label
+var 3267c3f7 LF|CONST - bvInstance
+var 353328a3 LF|CJS - Criteo - Basket Array
+var 36cbcf93 LF|RT - ProdId From URL
+var 36e83214 MP|CJS - Event - Event Label Array
+var 36f5c18a LF|DLV - flixDistributorId
+var 3747de23 MP|DLV - pageAttributes
+var 3881fdee *|CJS - URL Snippet Start
+var 3961f152 *|DLV - optanonAction
+var 3a1b7946 *|CJS - Getting Brand Name
+var 3a65943a LF|DLV - brandContentTarget
+var 3c1c3db8 *|CJS - Event - Event Action
+var 3d459213 LF|COOKIE - chumewe_sess
+var 3fdeab3d *|CJS - Currency
+var 40a76f40 LF|DLV - productTrustBadgeTarget
+var 415cd5d8 *|CJS - ChatGPT Ads - Contents Array
+var 4220e6ae *|CJS - URL Snippet End
+var 4238ace4 LF|CONST - Contentsquare Tag ID
+var 43d53ad1 LF|CONST - GA4 - Measurement ID
+var 455e8d31 MP|DLV - pageAttributes.0.experiments.0
+var 4752db92 *|CE - Event
+var 477e94a1 MP|DLV - ecommerce.currencyCode
+var 4aefadd6 MP|CJS - Meta - Content IDs CSV (Only For Wishlist)
+var 4b199b26 LF|CJS - Add To Basket Sku
+var 4c3fc6c9 LF|CJS - Experiment AI Chatbot
+var 4d0716ab *|DLV - visitorLoginState
+var 4d091502 *|COOKIE - _derived_epik
+var 4f5143c4 *|COOKIE - en_currency_V6
+var 4fe46a33 LF|COOKIE - ab
+var 50143994 *|DLV - validation_errors
+var 5101e5b9 *|DLV - coupon_code
+var 5278042d *|RT - Listrak - Merchant ID
+var 56c3f25c *|CJS - items.length
+var 5703529b *|COOKIE - affil_V6
+var 581cade7 LF|DLV - reviewsTarget
+var 58b6696f LF|URL - Query - bvEnvironment
+var 59459310 LF|AEV - Url
+var 5dc3bb61 LF|LT - AppNexus - Banner Pixel ID
+var 5fd33f89 *|DLV - visitorType
+var 5fe862ad LF|CJS - AB Test Cookie
+var 62996151 LF|URL - Query - utm_campaign
+var 637c1178 LF|DLV - ATBOEnabled
+var 647033de *|LT - Meta - Lead Type
+var 65aed72a *|URL - Query - utm_source
+var 67346fa0 *|DLV - visitorExistingCustomer
+var 679707fd *|COOKIE - actualOptanonConsent
+var 68795ac5 *|DLV - OnetrustActiveGroups
+var 6a5f09f7 LF|DLV - pageAttributes.0.experiments
+var 6d68b122 *|DLV - ecommerce.items.0.item_name
+var 6e37c494 *|DLV - ecommerce.items.0.price
+var 726b28be LF|CJS - Marketing Cookies Allowed
+var 72dfbe13 *|LT - Coupon Code Event
+var 72e3af1a *|DLV - ecommerce.items.0.quantity
+var 73a1b358 MP|LT - Blog Subsite
+var 74dda251 *|COOKIE - nl_currency_V6
+var 765adc06 LF|CJS - Reddit Products
+var 76f88082 *|DOM - Marketing Consent Value
+var 78cebdf6 *|CJS - Event ID + Product ID
+var 7a87c48b *|DLV - ecommerce
+var 7fbc3acc *|COOKIE - de_currency_V6
+var 809cfdad *|CJS - Product Page Product Status
+var 811c0574 *|DLV - ecommerce.value
+var 81797ed0 *|DLV - pageAttributes[0].server
+var 8189317b LF|DLV - variantId
+var 83f50d6e LF|COOKIE - ab_GTM
+var 8597e4c1 *|DLV - visitorEmailAddress
+var 86eac013 *|DLV - basketTotal
+var 87b48ac8 *|LT - DY - Section ID Table
+var 8b937981 *|URL - Full URL
+var 8c8da82a *|DLV - pageAttributes.0.site
+var 8cd0391d MP|CJS - Experiment Values
+var 8d098170 LF|DLV - productProofPointsTarget
+var 8d113a18 *|DLV - search_results
+var 8dcd8233 *|DLV - pageAttributes.0.locale
+var 8e5e81ec *|CJS - DY - SDKUrl1
+var 8e6388fb *|DLV - basketProducts
+var 915e86a5 *|CJS - DY - SDKUrl2
+var 9330cc36 LF|CJS - DY - Context Data
+var 98ce1cec LF|DLV - siteSearchTerm
+var 9b889c8d MP|CJS - Site Subsite
+var 9e636516 LF|DLV - summaryTarget
+var a2f8e482 *|COOKIE - chumewe_user
+var a3cf9767 *|DLV - eventData
+var a45b480f LF|DLV - quickBuyButtonText
+var a54501df *|DLV - productDetails.1.productBrand
+var a5e75fd7 *|DLV - visitorId
+var a9c4f4cd LF|DLV - brandContentBarcode
+var af17fd5a LF|DLV - sku
+var af7b490e *|DLV - transactionId
+var b1144bac MP|CJS - Blog Short URL
+var b3c85554 *|CJS - Is JS Enabled
+var b3f0bdbb *|CJS - Visit ID
+var b519adcb MP|CJS - AI Shopping Assistant Experiment Present - fuel_coach_experiment_wave_01
+var b722a8dc MP|UNDEF - Undefined
+var b7c813b7 LF|CJS - User ID Top Domain v2 || MP|Custom JS - User ID Top Domain v2
+var b9944285 *|URL - Query - gclid
+var ba82570a MP|CJS - Search Page Rel - Max 5
+var bacec832 MP|URL - Query - disabledTag
+var bb029a39 LF|DLV - brandContentLanguage
+var c363060d *|DLV - threat_group
+var c3d51fcc *|CJS - Performance And Analytics Tracking Allowed
+var c582cb4c *|DLV - ecommerce.items.0.item_id
+var c8ac34ab LF|DLV - transactionProducts
+var cb869151 *|DLV - ecommerce.items
+var cd1e2b0d MP|RT - ProdId From URL
+var ce55c9a8 LF|DLV - loadReviewsFromGTM
+var d0090cc8 LF|CJS - Checkout Product Titles No Spaces
+var d1dc95e4 LF|CONST - accessToken
+var d2012474 MP|CJS - DY - Context Data
+var d2be5920 LF|DLV - quickBuyButtonClass
+var d4b3124b *|DLV - pageCrumbs
+var d532750b MP|URL - Query - rctxt
+var d697d91d *|DLV - reEngagementUserId
+var d72cc64c LF|DLV - productImageRatio
+var d83e1c0f LF|DLV - flexPayTagEnabled
+var d87ae193 LF|DLV - siteID
+var d909057d MP|CJS - Loyalty Preference Toggle
+var da680b0d *|CJS - User Agent Parser
+var dc1b2aaa MP|CJS - Criteo - Basket Array
+var dc71cbb4 *|CJS - Google Ecomm Prodid
+var dd7fe3c1 MP|RT - UserID Type
+var de31a5be *|DOM - Email Marketing Consent Value
+var de348482 *|DLV - ecommerce.items.0.item_brand
+var dfc4bdcb *|CJS - Event ID
+var dfe67bdf *|CJS - Product Page Product ID
+var e13ac8da MP|CJS - AI Shopping Assistant Experiment Present
+var e1e8de90 LF|CJS - Checkout Product Quantities
+var e210a8d7 LF|DLV - locale
+var e2f7a288 *|DLV - search_term
+var e6de8199 *|CJS - Main Domain
+var e8e23d9d LF|CONST - TTD - Tracker ID
+var ebd49e76 LF|DLV - path
+var ebe0a1f3 *|URL - Path
+var eddf5d1d MP|CJS - YouTube Is Present
+var ef5114c4 *|GA4 - Event Setting Variable
+var f071cfa3 LF|CJS - Checkout Product SKUs
+var f08fb354 LF|CJS - Is Regenerate Product
+var f15ce1c1 LF|DLV - ecommerce.currencyCode
+var f2562ebf MP|COOKIE - platformTypeGTM
+var f32005c0 *|DLV - pageCrumbs.0
+var f3423303 LF|DLV - questionsTarget
+var f4200753 *|DLV - pageCrumbs.1
+var f456b903 *|DLV - event_name
+var f56e9adc *|CJS - visitorEmailAddress - SHA256
+var f5e69208 *|CJS - TikTok Product Details
+var f8982cd7 LF|DLV - inlineRatingsTarget
+var fa0b6d10 *|DLV - pageAttributes.0.pageTemplatePrefix
+var fa996830 MP|DLV - transactionCurrency
+var fbe6423a *|CJS - ecommerce.items.0.price
+var fd8c6cdf *|CJS - Basket Items QTY
+var fed13bc3 LF|DLV - vipPricingEnabled
+var ffca573b *|DLV - eventData.eventAction
+'''   # <tag|tri|var> <set-up hash> <MP|LF|*>|<name>  (two brands with different names: ' || ' between them)
+REFERENCE = {}
+for _l in REFERENCE_LINES.strip().splitlines():
+    _k, _h, _v = _l.split(' ', 2)
+    REFERENCE.setdefault({'tag': 'tag', 'tri': 'trigger', 'var': 'variable'}[_k], {})[_h] = _v
+REFERENCE_BRAND = {'MP': 'Myprotein', 'LF': 'Lookfantastic', '*': 'Myprotein and Lookfantastic'}
+
+def split_camel(w):
+    """'viewBasket' -> 'view Basket', 'AddToCart' -> 'Add To Cart'; 4+ humps stay as written (SponsoredAdsBannerRendered)"""
+    w = str(w)
+    if not re.fullmatch(r'[A-Za-z]+', w) or w.isupper() or not re.search(r'[a-z][A-Z]', w): return w
+    parts = re.findall(r'[A-Z]+(?![a-z])|[A-Z]?[a-z]+', w)
+    return w if len(parts) >= 4 or ''.join(parts) != w else ' '.join(parts)
+
+def tc_word(x):
+    """one word in Title Case: plain words get a capital first letter; codes, keys and acronyms stay as written"""
+    if not x or re.search(r'[_.\d/@#:=$*\\|\[\]{}]', x) or (len(x) > 1 and x.isupper()) or re.search(r'[a-z][A-Z]', x): return x
+    if x.lower() == 'id': return 'ID'
+    m = re.search(r'[A-Za-z]', x)
+    return x[:m.start()] + x[m.start()].upper() + x[m.start() + 1:] if m else x
+
+def title_case(s):
+    """'Sign up for alert - add to cart (opt in)' -> 'Sign Up For Alert - Add To Cart (opt in)': text inside brackets is kept as written"""
+    s = str(s).replace('–', '-').replace('—', '-')
+    out = []
+    for part in re.split(r'(\([^()]*\))', s):
+        if part.startswith('(') and part.endswith(')'): out.append(part)
+        else: out.append(re.sub(r'[^\s]+', lambda m: tc_word(m.group(0)), part))
+    return ''.join(out)
+
 def nice(s):
-    """event-style text -> 'Add to Cart': no underscores, first letters capital, small words lower"""
-    w = str(s).replace('_', ' ').split()
-    return ' '.join(x if (len(x) > 1 and x.isupper()) else (x.lower() if i and x.lower() in SMALL_WORDS else x[:1].upper() + x[1:])
-                    for i, x in enumerate(w))
+    """event-style text -> 'Add To Cart': no underscores, camelCase split, every word with a capital first letter"""
+    w = [y for x in str(s).replace('_', ' ').split() for y in (split_camel(x) if split_camel(x).split()[0].lower() in EVENT_VERBS else x).split()]
+    return title_case(' '.join(w))
+
+TAG_WORDS = [(r'(?i)^ATC$', 'Add To Cart'), (r'(?i)\bATC\b(?=\s*\(|$)', 'Add To Cart'), (r'(?i)\bCat Page\b', 'Category Page'),
+             (r'(?i)^Base - PageView$', 'PageView')]
+EVENT_VERBS = {'view', 'add', 'page', 'remove', 'begin', 'complete', 'initiate', 'search', 'sign', 'start', 'select', 'apply', 'submit', 'click',
+               'purchase', 'subscribe', 'contact', 'find', 'schedule', 'customize', 'donate', 'place', 'organic', 'items', 'contents', 'checkout', 'lead'}
+KEEP_TOKENS = {'PageView', 'cHTML'}   # Meta's standard event name stays as written
+
+def tidy_tag_action(act):
+    """tag action: event names from code in plain words ('viewBasket' -> 'View Basket', 'items_added' -> 'Items Added'),
+    'ATC' -> 'Add To Cart', 'App (add_to_cart)' -> 'Add To Cart (app)', the same words said twice only once"""
+    a = str(act)
+    for rx, to in TAG_WORDS: a = re.sub(rx, to, a)
+    a = re.sub(r'(?i)^App\s*\(([^()]+)\)$', lambda m: nice(m.group(1)) + ' (app)', a)
+    a = re.sub(r'(?i)^App (.+)$', lambda m: m.group(1) + ' (app)', a) if re.match(r'(?i)^App Base', a) else a
+    segs, keys = [], []
+    for seg in re.split(r'\s+-\s+', a):
+        words = []
+        for w in re.split(r'(\([^()]*\)|\s+)', seg):
+            if not w or w.isspace() or w.startswith('('): words.append(w); continue
+            if w in KEEP_TOKENS: words.append(w)
+            elif re.fullmatch(r'[a-z]+(?:_[a-zA-Z]+)+', w): words.append(nice(w))
+            elif re.fullmatch(r'[A-Za-z]+', w) and split_camel(w).split()[0].lower() in EVENT_VERBS: words.append(title_case(split_camel(w)))
+            else: words.append(w)
+        seg = re.sub(r'\s{2,}', ' ', ''.join(words)).strip()
+        k = re.sub(r'[\W_]+', '', seg.lower())
+        if seg and k not in keys: segs.append(seg); keys.append(k)
+    return ' - '.join(segs)
+
+GA4_ECOM = {'add_to_cart', 'remove_from_cart', 'view_item', 'view_item_list', 'select_item', 'view_cart', 'begin_checkout', 'add_shipping_info',
+            'add_payment_info', 'purchase', 'refund', 'add_to_wishlist', 'view_promotion', 'select_promotion', 'view_search_results', 'search', 'login', 'sign_up'}
+SUB_EVENT_VAR = re.compile(r'(?i)event.?name|event.?action|event.?category|ecommerce.?event|optanonAction|\baction\b')
+PAGE_VAR = re.compile(r'(?i)page|path|url|host|categor|template|crumb|listpage|search|user.?agent|location|query|referrer|click|utm|gclid|fbclid')
+GATE_VAR = re.compile(r'(?i)\bID\b|\bId\b|account|merchant|pixel|enabled|_used|\bOT\b')
+
+def var_words(l):
+    """'{{DLV - pageCategory}}' -> 'Page Category', '{{LT - TikTok - ID}}' -> 'TikTok ID', '{{DLV - pageAttributes.0.locale}}' -> 'Locale'"""
+    s = norm(strip_prefix(str(l).replace('{', '').replace('}', ''), VAR_PREFIX))
+    if re.search(r'(?i)locale', s): return 'Locale'
+    if re.search(r'(?i)user\s*agent', s): return 'User Agent'
+    if re.fullmatch(r'(?i)url|url - url|full url', s): return 'URL'
+    s = re.sub(r'(?i)^Query - ', 'URL Query - ', s) if re.match(r'(?i)^Query - ', s) else s
+    s = re.sub(r'(?i)\s+-\s+(ID)\b', r' \1', s)
+    if '.' in s and ' ' not in s: s = s.rsplit('.', 1)[-1]
+    return title_case(' '.join(split_camel(w) for w in s.replace('_', ' ').split()))
+
+def value_words(r, keep_raw=False):
+    """a condition value in words, or '' when it is a pattern too complex to read ('^/basket$' -> 'Basket')"""
+    v = re.sub(r'^\^|\$$', '', str(r).strip()).strip().replace('\\', '')
+    if not v: return ''
+    v = short(v, 45)
+    if keep_raw: return v
+    if '|' in v and not (v.startswith('(') and v.endswith(')')): v = f'({v})'   # alternatives stay together: '(/search/|/c/)'
+    return v
+
+def vendor_own(conds, vendor):
+    """the trigger is the vendor's own: its event, its ID / cookie / variable, or a value only it uses names the vendor"""
+    if not vendor: return False
+    text = ' '.join(str(x) for c in conds for x in cond_parts(c)[1:3])
+    rx = next((r for v, r in VENDOR_RX if v == vendor), None)
+    if rx and rx.search(text): return True
+    words = [w for w in [vendor] + ALIASES.get(vendor, []) if len(w) > 1]
+    return any(re.search(r'(?i)(?<![A-Za-z])' + re.escape(w) + r'(?![a-z])', text) for w in words)
+
+def compose_trigger(conds, t, exc):
+    """(event, [parts]) read from the conditions: 'ecom_event (add_to_cart)', ['Page Category - Home', 'Locale (en_GB)']"""
+    ev, sub, parts, loc, npage = '', '', [], '', 0
+    for c in conds:
+        op, l, r, neg = cond_parts(c)
+        if '_event' in l:
+            if r not in ('.*', '.+') and not neg: ev = re.sub(r'^\^|\$$', '', str(r))
+            continue
+    for c in conds:
+        op, l, r, neg = cond_parts(c)
+        if '_event' in l: continue
+        rv = str(r).strip(); lw = var_words(l)
+        cc = consent_cat(l, r)
+        if cc and not exc: continue                              # consent is the ending, not the action
+        if not sub and not neg and op in ('EQUALS', 'CONTAINS', 'MATCH_REGEX', 'STARTS_WITH') and SUB_EVENT_VAR.search(l) and rv:
+            sub = re.sub(r'^\^|\$$', '', rv); continue
+        if rv.lower() == 'undefined':
+            if not exc and GATE_VAR.search(lw): continue        # 'TikTok ID is not undefined' only switches the tag on
+            parts.append(f'{lw} Is Not Undefined' if (neg != (op not in ('EQUALS', 'CONTAINS', 'MATCH_REGEX'))) else f'{lw} Undefined'); continue
+        if rv.lower() in ('true', 'false') or (cc and exc):
+            if not exc and (GATE_VAR.search(lw) or not PAGE_VAR.search(lw)): continue
+            if '|' in rv: parts.append(f"{lw} ({' / '.join(x.strip(' ()^$') for x in rv.split('|'))})"); continue
+            pos = (rv.lower() == 'true') != neg
+            parts.append(lw if pos else f'{lw} False'); continue
+        if neg: continue
+        if lw == 'Locale':
+            val = value_words(rv, keep_raw=True)
+            if val and not loc: loc = val
+            continue
+        if not exc and (GATE_VAR.search(lw) or not PAGE_VAR.search(lw)): continue
+        val = value_words(rv)
+        if val and (exc or npage == 0): parts.append(f'{lw} {val}' if val.startswith('(') else f'{lw} - {val}'); npage += 1
+    if loc:
+        if exc: parts.append(f'Locale ({loc})')
+        else:
+            cc_ = loc.split('_')[-1] if re.fullmatch(r'[a-z]{2}_[A-Z]{2}', loc) and not loc.startswith('zh_') else loc   # 'en_GB' -> 'GB'
+            if parts: parts[-1] += f' ({cc_} only)'
+            else: parts.append(f'Locale ({cc_} only)')
+    if sub:
+        ev = f'{ev} ({sub})' if (sub in GA4_ECOM and sub != 'sign_up' and sub != 'login') or not ev else f'{ev} - {nice(sub)}'
+    return ev, parts
 
 def clean_event_text(s):
     """'errors - ecom_event (view_item) - ecom_event - view_item' -> 'View Item' (no wrappers, no brackets, no repeats)"""
@@ -389,6 +1269,7 @@ CONSENT_TAIL = re.compile(r'(?:(?:^|\s*-\s*)(?:MKT|ANL|FUNC))+$')
 def std_core(old, kind):
     """strip the parts this script adds, so a renamed file renamed again gives the same names"""
     s = NUM_SUFFIX.sub('', str(old)).strip()
+    if kind == 'tag': s = re.sub(r'^([^-]{1,39}[^-\s])- (?=\S)', r'\1 - ', s)
     if kind == 'tag':
         m = STD_TAG.match(s)
         if m: s = s[m.end():]
@@ -401,8 +1282,40 @@ def std_core(old, kind):
     if kind == 'variable': return s
     return re.sub(r'\s*-\s*(?:MKT|ANL|FUNC)(?=\s*-)', '', CONSENT_TAIL.sub('', s)).strip()
 
+def split_std_trig(s):
+    """'Xandr - WL - Page Path - Basket - MKT' -> (False, 'Xandr', 'WL'); None when not in the standard format"""
+    m = STD_TRIG.match(s)
+    if not m: return None
+    g = m.group(0)[:-3]; exc = g.lower().startswith('exclude - '); g = g[10:] if exc else g
+    for c in sorted(set(TRIG_CODE.values()) | set(OLD_TRIG_CODES) | {'Consent Initialization', 'Initialization'}, key=len, reverse=True):
+        if g.lower() == c.lower() or g.lower().endswith(' - ' + c.lower()):
+            return exc, g[:len(g) - len(c)].strip(' -'), c
+    return None
+
+def std_trig_kept(old, new):
+    """re-run: the old trigger name is already in the standard format with the same type (and same vendor, or no vendor) - the user's own
+    words are kept (Title Case only); not when it claims a consent ending the set-up does not have"""
+    o = NUM_SUFFIX.sub('', str(old)).strip()
+    po, pn = split_std_trig(o), split_std_trig(str(new))
+    if not po or not pn or po[0] != pn[0] or po[2].lower() != pn[2].lower(): return ''
+    if po[1] and pn[1] and po[1].lower() != pn[1].lower(): return ''
+    tail = lambda s: set(re.findall(r'\b(MKT|ANL|FUNC)\b', s))
+    if tail(o) - tail(str(new)): return ''
+    return title_case(o)
+
+def std_tag_kept(old, new, vendor):
+    """re-run: an old tag name already in the standard format with the same 'Vendor - Type - ' start keeps the user's words
+    (event words tidied: 'viewItem' -> 'View Item'); 'SA360 - Floodlight - ...' (a vendor alias in front) is kept too"""
+    o = std_tag_name(NUM_SUFFIX.sub('', str(old)).strip())
+    for al in ALIASES.get(vendor, []):
+        if al.lower() != str(vendor).lower() and o.lower() == f'{al} - {new}'.lower(): return title_case(o)
+    mo, mn = STD_TAG.match(o), STD_TAG.match(str(new))
+    if not mo or not mn or mo.group(0).rstrip(' -').lower() != mn.group(0).rstrip(' -').lower() or len(o) <= len(mo.group(0)): return ''
+    return mo.group(0) + tidy_tag_action(title_case(o[len(mo.group(0)):]))
+
 def std_tag_name(name):
     """an older standard tag name brought up to date: HTML -> cHTML, no consent ending"""
+    name = re.sub(r'^([^-]{1,39}[^-\s])- (?=\S)', r'\1 - ', str(name))
     s = re.sub(r'^([^-]{2,40}?) - (?:HTML|cHTML)(?= - |$)', lambda m: m.group(1) + ' - ' + TAG_TYPE_SHORT['html'], str(name))
     return re.sub(r'\s*-\s*(?:MKT|ANL|FUNC)(?=\s*-|\s*\(\d+\)$|$)', '', s).strip()
 
@@ -555,6 +1468,7 @@ def merge_identical(cv):
 
 # ---------------------------------------------------------------- helpers
 def norm(s):
+    s = str(s).replace('–', '-').replace('—', '-')   # long dashes count as '-'
     s = re.sub(r'\s*\|\s*(?![^()]*\))', ' - ', str(s)).replace(' > ', ' - ')  # '|' inside (...) is kept
     for a, b in NORM:
         s = re.sub(a, b, s)
@@ -677,7 +1591,12 @@ def tag_action(tag, vendor, ttype, tname, old_rest):
         return (clean_event_text(a) if re.search(r'_|' + EVENT_WRAPPERS, a) else a), 'config'
     if t == 'awct':
         cid = str(p.get('conversionId', '') or '')
-        return 'Conversion' + (f' - {cid}' if cid.isdigit() else ''), 'config'
+        yt = re.search(r'(?i)youtube\s*micro\s*conversion', old_rest)
+        what = re.sub(r'(?i)\(?\s*youtube\s*micro\s*conversion\s*\)?|\(\s*ID\s*\d+\s*\)|\b(?:Template|Conversion|Google Ads)\b|\b\d{6,}\b|\bPage ?view\s*>?', ' ', old_rest)
+        what = norm(re.sub(r'\s*-\s*(?:-\s*)+', ' - ', what)).strip(' ->')
+        what = re.sub(r'(?i)^Product$', 'Product Page', what)
+        kind = 'YouTube Microconversion' if yt else 'Conversion'
+        return kind + (f' - {cid}' if cid.isdigit() else '') + (f' - {nice(what) if "_" in what else what}' if what else ''), 'config'
     if t in ('flc', 'fls'):
         a = strip_prefix(old_rest, ['Counter', 'Sales', 'Sales Tag'] + AGENCIES)
         for ag in AGENCIES: a = re.sub(r'\s*-?\s*\b' + re.escape(ag) + r'\b\s*-?\s*', ' - ', a).strip(' -')
@@ -695,6 +1614,9 @@ def tag_action(tag, vendor, ttype, tname, old_rest):
             e = cev[0]
             if old_rest.lower() == e.lower(): return old_rest, 'code'
             return {'viewPage': 'All pages', 'trackTransaction': 'trackTransaction (Conversion)'}.get(e, e), 'code'
+    if vendor == 'CHEQ':
+        other = next((v for v, rx in VENDOR_RX if v not in ('CHEQ', 'Utility') and rx.search(code)), '')
+        if other: return other, 'code'
     evs = []
     for rx in TRACK_RX:
         evs += rx.findall(code)
@@ -816,7 +1738,7 @@ def set_vendors(custom):
         VENDOR_RX.append((name, re.compile('|'.join(map(word_rx, words)), re.I)))
         ALIASES[name] = list(dict.fromkeys(ALIASES.get(name, []) + words))
     VENDOR_RX.extend(BASE_VENDOR_RX)
-    VENDOR_NAMES = sorted({v for v, _ in VENDOR_RX} | {'Utility', 'Consent', 'Snapchat'}, key=len, reverse=True)
+    VENDOR_NAMES = sorted({v for v, _ in VENDOR_RX} | {'Utility', 'Consent', 'Snapchat', 'Google'}, key=len, reverse=True)
     STD_TAG = re.compile(r'^(' + '|'.join(map(re.escape, VENDOR_NAMES)) + r') - (' + '|'.join(map(re.escape, TYPE_WORDS)) + r')(?: - |$)')
 
 RULES = {}
@@ -831,7 +1753,7 @@ def set_rules(r):
     words = list(dict.fromkeys([w.strip() for w in DEFAULT_RULES['removeWords'] + list(r.get('removeWords') or []) if str(w).strip()]))
     RULES.clear(); RULES.update({'labels': lab, 'folders': fol, 'removeWords': words})
     TAG_TYPE_SHORT['html'] = lab['html']; TAG_TYPE_SHORT['img'] = lab['img']
-    TYPE_WORDS = sorted(set(TAG_TYPE_SHORT.values()) | {lab['template'], 'Template', 'Tag', 'HTML', 'cHTML', 'Image Pixel'}, key=len, reverse=True)
+    TYPE_WORDS = sorted(set(TAG_TYPE_SHORT.values()) | {lab['template'], 'Template', 'Tag', 'HTML', 'cHTML', 'Image Pixel', 'Image'}, key=len, reverse=True)
     pix = '|'.join(map(re.escape, sorted(set(TYPE_WORDS) - {'Tag'}, key=len, reverse=True)))
     STD_ANY = re.compile(r'^([^-]{2,40}?) - (' + pix + r')(?: - |$)')
     STD_UTIL = re.compile(r'^(' + pix + r') - ')
@@ -850,6 +1772,7 @@ def main():
     ap.add_argument('--cleanup', action='store_true', help='delete triggers and variables that nothing in use depends on')
     ap.add_argument('--no-merge', action='store_true', help='keep items that have exactly the same set-up (by default they are merged into one)')
     ap.add_argument('--rules', help='JSON with the team rules: {"labels": {"html": "cHTML", "img": "Image Pixel", "template": "Template"}, "removeWords": ["iCrossing"], "folders": {"consent": "...", "shared": "...", "novendor": "..."}}')
+    ap.add_argument('--no-reference', action='store_true', help='do not reuse the Myprotein / Lookfantastic reference names')
     ap.add_argument('--library', help='brand library JSON from an earlier run (<name>_library.json): the same set-up gets the same name as in the other brands')
     ap.add_argument('--vendors', help='CSV with columns Vendor,Match (comma-separated words that identify the vendor in names, template names or code)')
     a = ap.parse_args()
@@ -880,8 +1803,8 @@ def main():
     for tg in tags:
         t = tg.get('type', ''); tn = tmpl_name(t)
         tag_type_name[tg['tagId']] = TAG_TYPES.get(t) or (f'Template: {tn}' if tn else t)
-        fixed = {'gaawe': 'GA4', 'googtag': 'GA4', 'gaawc': 'GA4', 'awct': 'Google Ads', 'sp': 'Google Ads', 'gclidw': 'Google Ads', 'awud': 'Google Ads',
-                 'flc': 'Floodlight', 'fls': 'Floodlight', 'baut': 'Microsoft Ads', 'crto': 'Criteo', 'twitter_website_tag': 'X', 'hjtc': 'Hotjar', 'bzi': 'LinkedIn'}.get(t)
+        fixed = {'gaawe': 'GA4', 'googtag': 'GA4', 'gaawc': 'GA4', 'awct': 'Google Ads', 'sp': 'Google Ads', 'gclidw': 'Google', 'awud': 'Google Ads',
+                 'flc': 'Floodlight', 'fls': 'Floodlight', 'baut': 'Microsoft Ads', 'crto': 'Criteo', 'twitter_website_tag': 'Twitter', 'hjtc': 'Hotjar', 'bzi': 'LinkedIn'}.get(t)
         code = ' '.join(all_strings(tg.get('parameter', [])))[:20000]
         mstd = STD_TAG.match(tg['name'])
         many = STD_ANY.match(tg['name']) if not mstd else None
@@ -909,17 +1832,20 @@ def main():
     for vr in vars_:
         t = vr.get('type', ''); p = params(vr); old = std_core(vr['name'], 'variable')
         code = 'TPL' if t.startswith('cvt_') else VAR_CODE.get(t, 'VAR')
-        rest = norm(strip_prefix(re.sub(r'^Lookup\s*\(([^)]*)\)\s*-\s*', r'\1 - ', old), VAR_PREFIX))
+        rest = norm(old[len(code) + 3:]) if old.startswith(code + ' - ') and len(old) > len(code) + 3 else norm(strip_prefix(re.sub(r'^Lookup\s*\(([^)]*)\)\s*-\s*', r'\1 - ', old), VAR_PREFIX))
         basis = 'name'
         if t == 'v' and p.get('name'): rest, basis = str(p['name']), 'config'
         elif t == 'k' and p.get('name'): rest, basis = str(p['name']), 'config'
         elif t == 'u':
             comp = str(p.get('component', 'URL')).title().replace('_', ' ')
+            comp = {'Url': 'Full URL'}.get(comp, comp) + (' (Strip www.)' if comp == 'Host' and str(p.get('stripWww', '')).lower() == 'true' else '')
             q = p.get('queryKey'); rest, basis = (f'Query - {q}' if q else comp), 'config'
+        elif t == 'aev' and p.get('varType') == 'ATTRIBUTE' and p.get('attribute'): rest, basis = f"Element Attribute - {p['attribute']}", 'config'
         elif t == 'aev' and p.get('varType'): rest, basis = str(p['varType']).title().replace('_', ' '), 'config'
         elif t == 'j' and p.get('name'): rest, basis = str(p['name']), 'config'
         elif t == 'ed' and p.get('keyPath'): rest, basis = str(p['keyPath']), 'config'
         if t == 'jsm' and re.search(r'marketing cookies allowed', old, re.I): rest = 'Marketing Cookies Allowed'
+        if t not in ('v', 'k', 'j', 'ed'): rest = re.sub(r'(?i)\s+-\s+(ID)\b', r' \1', rest)   # 'TikTok - ID' -> 'TikTok ID'
         new_var[vr['variableId']] = [f'{code} - {rest}', basis, norm(strip_prefix(old, VAR_PREFIX))]
 
     # ---- tags (before triggers: a trigger's vendor is the vendor of the tags that use it)
@@ -932,8 +1858,20 @@ def main():
         act = norm(act)
         if t in ('flc', 'fls') and not old and STD_TAG.match(tg['name']): act = ''
         act = strip_words(re.sub(r'\s*-\s*(?:MKT|ANL|FUNC)(?=\s*-|$)', '', act).strip(' -'))   # consent endings live on triggers only
+        if t in ('googtag', 'gaawc'): act = re.sub(r'(?i)\bGoogle Tag\s*', '', act).strip(' -')
+        act = tidy_tag_action(act)
+        if v != 'Meta': act = re.sub(r'\bPageView\b', 'Page View', act)
         typ = 'Pixel' if t.startswith('cvt_') and re.search(r'\bpixel\b', tmpl_name(t), re.I) else \
             RULES['labels']['template'] if t.startswith('cvt_') or t == 'awct' else TAG_TYPE_SHORT.get(t, 'Tag')  # a pixel template (Snap Pixel) is a Pixel
+        if t.startswith('cvt_') and re.search(r'consent mode', tmpl_name(t) + ' ' + tg['name'], re.I) and v in ('Consent', 'GA4', 'Utility'):
+            mode = 'Update' if re.search(r'update', tg['name'] + ' ' + ' '.join(all_strings(tg.get('parameter', []))), re.I) and not re.search(r'default', tg['name'], re.I) else 'Default'
+            new_tag[tg['tagId']] = [f"Consent Mode - {RULES['labels']['template']} - {mode}", 'config', old_rest]; continue
+        if v == 'Awin' and (t == 'awj' or (t.startswith('cvt_') and re.search(r'master|journey', tmpl_name(t), re.I))):
+            new_tag[tg['tagId']] = ['Awin - Master (journey)', 'config', old_rest]; continue
+        if v == 'Awin' and t.startswith('cvt_') and act == 'Consent Signals':
+            new_tag[tg['tagId']] = ['Awin - Consent Signals', 'config', old_rest]; continue
+        if v == 'CHEQ' and t == 'img':
+            new_tag[tg['tagId']] = [f"CHEQ - Image Pixel - {act or 'All Pages'}", 'config', old_rest]; continue
         if v == 'Utility':  # no vendor found: the old name's first part is the vendor ('Hearst - cHTML - Add To Cart')
             first, _, more = act.partition(' - ')
             name = (f'{first} - {typ} - {more}' if more else f'{act} - {typ}') if act else typ
@@ -974,7 +1912,7 @@ def main():
     for tr in trigs:
         tid = str(tr['triggerId']); t = tr.get('type', ''); old = std_core(tr['name'], 'trigger')
         exc = bool((not fire_by.get(tid)) and block_by.get(tid) and tid not in in_group)
-        label = TRIG_LABEL[t] if t in ('INIT', 'CONSENT_INIT') else TRIG_CODE.get(t, t[:5] or 'TRG')
+        label = TRIG_LABEL[t] if t == 'INIT' else TRIG_CODE.get(t, t[:5] or 'TRG')
         conds = (tr.get('customEventFilter', []) or []) + (tr.get('filter', []) or []) + (tr.get('autoEventFilter', []) or [])
         cats, ev, detail, basis = set(), '', '', 'name'
         for c in tr.get('customEventFilter', []) or []:
@@ -990,7 +1928,10 @@ def main():
                 detail = str(r).strip('/').replace('|', '/'); basis = 'config'
         oc = clean_old(old)
         has_plain = any(not consent_cat(cond_parts(c)[1], cond_parts(c)[2]) and not is_any_event(cond_parts(c)) for c in conds)
-        if exc:
+        xev, xparts = compose_trigger(conds, t, True) if exc else ('', [])
+        if exc and (xev or xparts):
+            core = ' - '.join(([xev] if xev else []) + xparts); basis = 'config'
+        elif exc:
             what = []
             for c in [c for c in conds if not is_any_event(cond_parts(c))][:2]:
                 op, l, r, neg = cond_parts(c)
@@ -1002,25 +1943,28 @@ def main():
             if what: basis = 'config'
         elif t == 'TRIGGER_GROUP':
             core = norm(strip_prefix(old, OLD_PREFIX))
-        elif good_old(oc, label, t):  # the old name says what the trigger is for: keep its words, only fit them into the format
-            core = oc
-        elif t == 'CUSTOM_EVENT':
-            core = (ev or oc) + (f' ({detail})' if detail else '')
-            if detail and not ev and detail.lower() in oc.lower(): core = oc
-        elif t in ('PAGEVIEW', 'DOM_READY', 'WINDOW_LOADED', 'INIT', 'CONSENT_INIT'):
-            if not has_plain: core = 'All Pages'
-            elif detail and detail.lower() in oc.lower(): core = oc
-            else: core = detail or oc
-        else:
-            core = detail if detail and detail.lower() not in oc.lower() else oc
+        else:  # the set-up says what the trigger is for; the old name only fills in what the set-up cannot say
+            cev, cparts = compose_trigger(conds, t, False)
+            okey = lambda x: re.sub(r'[\W_]+', '', str(x).lower())
+            rest_old = oc
+            if cev:
+                base_ev = re.split(r' [-(]', cev)[0]
+                rest_old = norm(re.sub(r'(?i)(?<![\w])' + re.escape(base_ev) + r'(?![\w])', '', oc)) if base_ev else oc
+            if cparts: core = ' - '.join(([cev] if cev else []) + cparts); basis = 'config'
+            elif cev:
+                extra = rest_old if (good_old(rest_old, label, t) and okey(rest_old) not in okey(cev) and ' (' not in cev and ' - ' not in cev) else ''
+                core = cev + (f' - {title_case(extra)}' if extra else ''); basis = 'config'
+            elif good_old(oc, label, t): core = oc
+            elif t in ('PAGEVIEW', 'DOM_READY', 'WINDOW_LOADED', 'INIT', 'CONSENT_INIT'): core = 'All Pages'
+            else: core = oc
         users = {owner[x] for x in fire_by.get(tid, []) + block_by.get(tid, [])}
         vend = next(iter(users)) if len(users) == 1 else ''
         cond_text = ' '.join(all_strings(conds))
         # a trigger used only by one vendor's tags belongs to that vendor (Vendor - Type - Action)
-        vpart = vend if not exc and vend and vend not in GOOGLE | {'Utility', 'Consent'} else ''
+        vpart = vend if not exc and vend and vend not in GOOGLE | {'Utility', 'Consent'} and vendor_own(conds, vend) else ''   # generic triggers have no vendor: they can be reused
         others = tuple(sorted(users - {'Utility', 'Consent'})) if len(users) > 1 and not exc else ()  # shared by several vendors: Type - Action, no vendor words
         core = strip_words(core) or core
-        if t != 'TRIGGER_GROUP':
+        if t != 'TRIGGER_GROUP' and basis != 'config':
             act = tidy_action(core, vpart, label, TRIG_LABEL.get(t, ''), others)
             if vpart and act == norm(core) and not tidy_action(core, '', label, TRIG_LABEL.get(t, '')).replace(vpart, '').strip(' -'):
                 vpart = ''  # the action is only the vendor's name: keep it as the action, no vendor in front
@@ -1032,7 +1976,9 @@ def main():
         if re.search(r'marketing|performance|\bOT\b', old, re.I) and not cats and t != 'TRIGGER_GROUP' and not exc:
             note = 'NO CONSENT: old name implied a consent gate but no consent condition was found – renamed without a consent ending'
         if tid in in_group and not fire_by.get(tid): note = (note + '; ' if note else '') + 'Member of a trigger group'
-        nm = f'Exclude - {label} - {norm(core)}' if exc else (f'{vpart} - ' if vpart else '') + f'{label} - {norm(core)}{suf}'  # Vendor - Type - Action - Consent
+        if t == 'YOU_TUBE_VIDEO' and not exc and 'youtube video' not in norm(core).lower():
+            core = 'Youtube Video' + (f' - {norm(core)}' if norm(core) and norm(core).lower() not in ('yt', 'youtube') else '')
+        nm = f'Exclude - {EXC_CODE.get(t, label)} - {norm(core)}' if exc else (f'{vpart} - ' if vpart else '') + f'{label} - {norm(core)}{suf}'  # Vendor - Type - Action - Consent
         new_trig[tid] = [nm, basis, oc, note]
         trig_parts[tid] = (vpart, label, core, suf, exc, TRIG_LABEL.get(t, ''), others)
 
@@ -1130,11 +2076,15 @@ def main():
         for x in src:
             v = items[str(x[idk]) if idk == 'triggerId' else x[idk]]
             if v[1] == 'override': continue
-            if idk == 'triggerId' and not trig_parts[str(x[idk])][4] and trig_parts[str(x[idk])][1] != 'TG':
+            if idk == 'triggerId' and rerun and trig_parts[str(x[idk])][1] != 'TG' and std_trig_kept(x['name'], v[0]):
+                v[0] = std_trig_kept(x['name'], v[0])
+            elif idk == 'triggerId' and not trig_parts[str(x[idk])][4] and trig_parts[str(x[idk])][1] != 'TG':
                 v[0] = keep_trigger(str(x[idk]), x['name'], v[0])  # Vendor - Type - Action - Consent, nothing repeated
             elif idk == 'triggerId' and trig_parts[str(x[idk])][4]:
                 o_, n_ = NUM_SUFFIX.sub('', x['name']).strip().split(' - '), v[0].split(' - ')  # re-run: an Exclude name made by an earlier run is kept
-                v[0] = ' - '.join(o_) if len(o_) == len(n_) >= 4 and o_[:2] == n_[:2] and o_[-1].lower() == n_[-1].lower() else keep_existing(x['name'], v[0])
+                v[0] = ' - '.join(o_) if rerun and len(o_) == len(n_) >= 4 and o_[:2] == n_[:2] and o_[-1].lower() == n_[-1].lower() else keep_existing(x['name'], v[0])
+            elif idk == 'tagId' and rerun and std_tag_kept(x['name'], v[0], tag_vendor[x['tagId']]):
+                v[0] = std_tag_kept(x['name'], v[0], tag_vendor[x['tagId']])
             elif idk == 'tagId' and trig_text_added(x, v[0]):
                 pass  # an earlier run added the trigger's name to tell copies apart: dropped, duplicates are numbered instead
             else:
@@ -1195,6 +2145,7 @@ def main():
     fps = {'tag': {tg['tagId']: tag_fp(tg) for tg in tags}, 'trigger': {str(t['triggerId']): trig_fp(t['triggerId']) for t in trigs},
            'variable': {vr['variableId']: var_fp[vr['name']] for vr in vars_}}
     LIB = json.load(open(a.library, encoding='utf-8')) if a.library else {}
+    REF = {} if a.no_reference else REFERENCE
     brand_id = cv.get('container', {}).get('publicId', '') or os.path.splitext(os.path.basename(a.export))[0]
     for kind, items in (('tag', new_tag), ('trigger', new_trig), ('variable', new_var)):
         n_fp = collections.Counter(fps[kind].values())
@@ -1204,6 +2155,21 @@ def main():
             if kind == 'variable' and bool(CONSENT_VAR.search(it[0])) != bool(CONSENT_VAR.search(e['name'])): continue  # a consent variable keeps a consent name
             it[0] = e['name']; it[1] = 'library'
             msg = f"LIBRARY: same set-up as in {e.get('brand') or 'another brand'} – name reused"
+            if kind == 'trigger': it[3] = (it[3] + '; ' if it[3] else '') + msg
+            else: it.append(msg)
+        for k, it in items.items():  # reference names (Myprotein / Lookfantastic) for set-ups the brand library did not name
+            f = fps[kind][k]; r_ = (REF.get(kind) or {}).get(fnv(f))
+            if it[1] in ('override', 'library') or not r_ or n_fp[f] > 1: continue
+            cands = dict(x.split('|', 1) for x in r_.split(' || '))
+            own = {'GTM-TLLKQLXB': 'MP', 'GTM-NHWTTFSL': 'LF'}.get(brand_id)
+            if own: src_, rname = (own, cands[own]) if own in cands else ('*', cands.get('*', ''))   # Myprotein / Lookfantastic: their own names
+            else:
+                src_, rname = next(iter(cands.items()))
+                if re.search(r'\b(?:DC|G|AW|GTM|UA)-[A-Z0-9-]+|\b\d{6,}\b', rname): continue  # a name with an account ID belongs to that brand only
+            if not rname or rname == it[0]: continue
+            if kind == 'variable' and bool(CONSENT_VAR.search(it[0])) != bool(CONSENT_VAR.search(rname)): continue
+            it[0] = rname; it[1] = 'library'
+            msg = f"REFERENCE: same set-up as in {REFERENCE_BRAND.get(src_, src_)} – name reused"
             if kind == 'trigger': it[3] = (it[3] + '; ' if it[3] else '') + msg
             else: it.append(msg)
     paused_tag = {x['tagId']: bool(x.get('paused')) for x in tags}
@@ -1260,6 +2226,14 @@ def main():
         return (props or uniq or [''])[0]
     dedupe(new_var, lambda k: new_var[k][2], {x['variableId']: x['name'] for x in vars_}, None, lambda k: fps['variable'][k], var_rank, var_detail)
     builtin = {b.get('name', '').lower() for b in cv.get('builtInVariable', []) or []}
+    RAW_VAR = {'v', 'k', 'j', 'ed'}   # the key is the name: dataLayer key, cookie, JS variable, event data path
+    var_type = {x['variableId']: x.get('type', '') for x in vars_}
+    for k, v in new_tag.items(): v[0] = re.sub(r'( - Configuration - )Google Tag\s+', r'\1', title_case(v[0]))
+    for k, v in new_trig.items(): v[0] = title_case(v[0])
+    for k, v in new_var.items():
+        t = var_type.get(k, '')
+        if t in RAW_VAR or (t == 'u' and params(var_by_id[k]).get('queryKey')) or (t == 'aev' and params(var_by_id[k]).get('attribute')): v[0] = v[0].replace('–', '-')
+        else: v[0] = title_case(v[0])
     for items in (new_tag, new_trig, new_var):
         for v in items.values(): v[0] = safe_name(v[0])
     for v in new_var.values():
